@@ -224,7 +224,7 @@ document.addEventListener('DOMContentLoaded', function() {
     // Language Control
     // ========================================
 
-    let currentLanguage = 'id'; // Default to Indonesian
+    let currentLanguage = 'en'; // Default to English
 
     // Translation dictionary
     const translations = {
@@ -257,7 +257,7 @@ document.addEventListener('DOMContentLoaded', function() {
             'section-skills-tag': 'Keahlian Saya',
             'section-skills-title': 'Teknologi & Keahlian',
             'section-projects-tag': 'Proyek Saya',
-            'section-projects-title': 'Project-E',
+            'section-projects-title': 'Project KIRA',
             'section-creative-tag': 'Portofolio',
             'section-creative-title': 'Proyek Kreatif',
             'section-contact': 'Hubungi Saya',
@@ -283,7 +283,12 @@ document.addEventListener('DOMContentLoaded', function() {
             'modal-photo-title': 'Galeri Foto',
             'modal-video-title': 'Galeri Video',
             'modal-logo-title': 'Galeri Logo',
-            'modal-detail-title': 'Detail'
+            'modal-detail-title': 'Detail',
+            'project-view-more': 'Lihat Selengkapnya',
+            'hirevista-desc': 'Aplikasi cerdas yang menggunakan AI untuk menganalisis CV dan resume, menyediakan screening otomatis, peringkat kandidat, dan insight mendalam untuk recruiter. Fitur parsing NLP dan ekstraksi skill.',
+            'warehouse-desc': 'Aplikasi web untuk penyimpanan data gudang yang mudah dan cepat. Fitur termasuk pelacakan inventaris, kontrol stok, dan laporan operasional.',
+            'analytics-desc': 'Proyek analisis data untuk metrik performa bisnis dari TikTok Analytics dan Shopee Seller Center. Termasuk visualisasi data dan pelaporan.',
+            'egedung-desc': 'Platform manajemen gedung komprehensif untuk mengelola fasilitas, jadwal maintenance, informasi tenant, dan tracking utilitas. Termasuk monitoring real-time dan reporting otomatis.'
         },
         en: {
             'nav-home': 'Home',
@@ -314,7 +319,7 @@ document.addEventListener('DOMContentLoaded', function() {
             'section-skills-tag': 'My Skills',
             'section-skills-title': 'Technologies & Expertise',
             'section-projects-tag': 'My Projects',
-            'section-projects-title': 'Project-E',
+            'section-projects-title': 'Project KIRA',
             'section-creative-tag': 'Portfolio',
             'section-creative-title': 'Creative Project',
             'section-contact': 'Get In Touch',
@@ -340,7 +345,12 @@ document.addEventListener('DOMContentLoaded', function() {
             'modal-photo-title': 'Photo Gallery',
             'modal-video-title': 'Video Gallery',
             'modal-logo-title': 'Logo Gallery',
-            'modal-detail-title': 'Detail'
+            'modal-detail-title': 'Detail',
+            'project-view-more': 'View More',
+            'hirevista-desc': 'An intelligent application using AI to analyze CVs and resumes, providing automatic screening, candidate ranking, and deep insights for recruiters. Features NLP parsing and skill extraction.',
+            'warehouse-desc': 'Web application for easy and fast warehouse data storage management. Features include inventory tracking, stock control, and operational reporting.',
+            'analytics-desc': 'Data analysis project for business performance metrics from TikTok Analytics and Shopee Seller Center. Includes data visualization and reporting.',
+            'egedung-desc': 'Comprehensive building management platform for managing facilities, maintenance schedules, tenant information, and utility tracking. Includes real-time monitoring and automated reporting.'
         }
     };
 
