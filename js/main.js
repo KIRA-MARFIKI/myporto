@@ -224,7 +224,7 @@ document.addEventListener('DOMContentLoaded', function() {
     // Language Control
     // ========================================
 
-    let currentLanguage = 'en'; // Default to English
+    let currentLanguage = 'id'; // Default to Indonesian
 
     // Translation dictionary
     const translations = {
@@ -359,7 +359,7 @@ document.addEventListener('DOMContentLoaded', function() {
         languageToggle.addEventListener('click', () => {
             currentLanguage = currentLanguage === 'id' ? 'en' : 'id';
             if (currentLangSpan) {
-                currentLangSpan.textContent = currentLanguage.toUpperCase();
+                currentLangSpan.textContent = currentLanguage === 'id' ? 'EN' : 'ID';
             }
             updateLanguage();
         });
@@ -1519,29 +1519,7 @@ function addReadMoreButtons() {
         desc.parentNode.insertBefore(btn, desc.nextSibling);
     });
 
-    // Project cards
-    document.querySelectorAll('.project-card').forEach(card => {
-        const desc = card.querySelector('.project-description');
-        const titleEl = card.querySelector('.project-title');
-        const subtitleEl = card.querySelector('.project-subtitle');
-        if (!desc || !titleEl) return;
 
-        const textLength = desc.textContent.trim().length;
-        if (!isMobile && textLength <= 180) return;
-
-        const existingBtn = card.querySelector('.read-more-btn');
-        if (existingBtn) existingBtn.remove();
-
-        const btn = document.createElement('button');
-        btn.className = 'read-more-btn';
-        btn.innerHTML = 'Lihat Selengkapnya <i class="fas fa-chevron-right"></i>';
-        btn.type = 'button';
-        btn.addEventListener('click', () => {
-            openDetailModal(titleEl.textContent, subtitleEl ? subtitleEl.textContent : '', desc.textContent.trim());
-        });
-
-        desc.parentNode.insertBefore(btn, desc.nextSibling);
-    });
 }
 
 addReadMoreButtons();
