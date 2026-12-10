@@ -760,6 +760,8 @@
 
             if (type === 'video') {
                 const videoEl = document.createElement('video');
+                const poster = triggerBtn.getAttribute('data-media-poster');
+                if (poster) videoEl.poster = poster;
                 videoEl.controls = true;
                 videoEl.autoplay = true;
                 videoEl.playsInline = true;

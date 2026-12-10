@@ -3,4 +3,4 @@ Allow: /
 Disallow: /dev/
 Disallow: /informasi.md
 
-Sitemap: /sitemap.xml
+Sitemap: https://mubdi-marfiki-ikhsan.pages.dev/sitemap.xml
