@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /dev/
+Disallow: /informasi.md
+
+Sitemap: /sitemap.xml

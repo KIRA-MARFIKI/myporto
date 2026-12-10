@@ -1,1874 +1,1218 @@
+'use strict';
+
 /**
- * Portfolio Multi-Page Navigation - Main JavaScript
- * Handles page navigation, animations, and interactions
+ * Mubdi Marfiki Ikhsan | Portfolio Main Script
+ * Features: GSAP Motion + ScrollTrigger + ScrollToPlugin, 3D Exploded View,
+ * View Transitions API, Scroll-driven Image Expansion fallback,
+ * Synced EN/ID i18n, Accessible Modals, and Hardened Web3Forms submission.
  */
 
-// Prevent browser from restoring scroll position on refresh
-if ('scrollRestoration' in history) {
-    history.scrollRestoration = 'manual';
-}
+(function initPortfolio() {
+    const prefersReducedMotion = () =>
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-document.addEventListener('DOMContentLoaded', function() {
-    // DOM Elements
-    const navLinks = document.querySelectorAll('.nav-link');
-    const mobileToggle = document.getElementById('mobileToggle');
-    const navCenter = document.querySelector('.nav-center');
-    const contactForm = document.getElementById('contactForm');
-    const mainContent = document.querySelector('.main-content');
-
-    // Language Control Elements
-    const languageToggle = document.getElementById('languageToggle');
-    const currentLangSpan = document.getElementById('currentLang');
-
-    // Scroll to top immediately on load
-    if (mainContent) {
-        mainContent.scrollTop = 0;
-    }
-    window.scrollTo(0, 0);
-
-    // ========================================
-    // Page Transition Animation
-    // ========================================
-    
-    // Add page enter animation
-    document.body.style.opacity = '0';
-    document.body.style.transition = 'opacity 0.5s ease-in-out';
-    
-    setTimeout(() => {
-        document.body.style.opacity = '1';
-    }, 100);
-
-    // ========================================
-    // Navigation Logic
-    // ========================================
-    
-    // Set active nav link based on current page
-    const currentPage = window.location.pathname.split('/').pop() || 'home.html';
-    navLinks.forEach(link => {
-        const linkPage = link.getAttribute('href');
-        if (linkPage === currentPage) {
-            link.classList.add('active');
-        } else {
-            link.classList.remove('active');
-        }
-    });
-
-    // Mobile toggle
-    if (mobileToggle) {
-        mobileToggle.addEventListener('click', () => {
-            navCenter.classList.toggle('open');
-        });
-    }
-
-    // Close mobile menu when clicking nav link
-    navLinks.forEach(link => {
-        link.addEventListener('click', () => {
-            if (window.innerWidth <= 768) {
-                navCenter.classList.remove('open');
+    const runViewTransition = (updateFn) => {
+        if (typeof document.startViewTransition === 'function' && !prefersReducedMotion()) {
+            try {
+                return document.startViewTransition(() => updateFn());
+            } catch (_err) {
+                updateFn();
+                return null;
             }
-        });
-    });
-
-    // Contact form submission (Netlify Forms)
-    const contactToast = document.getElementById('contactToast');
-    const toastClose = document.getElementById('toastClose');
-
-    function showToast(message, subMessage, isError = false) {
-        if (!contactToast) return;
-        const icon = contactToast.querySelector('i');
-        const title = contactToast.querySelector('h4');
-        const desc = contactToast.querySelector('p');
-
-        if (icon) {
-            icon.className = isError ? 'fas fa-exclamation-circle' : 'fas fa-check-circle';
-            icon.style.color = isError ? '#ef4444' : '#22c55e';
         }
-        if (title) title.textContent = message;
-        if (desc) desc.textContent = subMessage;
-
-        contactToast.classList.add('active');
-
-        // Auto hide after 5 seconds
-        setTimeout(() => {
-            contactToast.classList.remove('active');
-        }, 5000);
-    }
-
-    if (toastClose && contactToast) {
-        toastClose.addEventListener('click', () => {
-            contactToast.classList.remove('active');
-        });
-    }
-
-    if (contactForm) {
-        contactForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-
-            const formData = new FormData(contactForm);
-            const submitBtn = contactForm.querySelector('.btn-submit');
-            const originalContent = submitBtn.innerHTML;
-
-            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
-            submitBtn.disabled = true;
-
-            fetch('https://api.web3forms.com/submit', {
-                method: 'POST',
-                body: formData
-            })
-            .then(async (response) => {
-                const data = await response.json();
-                if (response.ok && data.success) {
-                    submitBtn.innerHTML = '<i class="fas fa-check"></i> Message Sent!';
-                    submitBtn.style.background = '#22c55e';
-                    contactForm.reset();
-                    showToast('Message Sent!', 'Thank you for reaching out. I will get back to you soon.', false);
-                } else {
-                    throw new Error(data.message || 'Submission failed');
-                }
-                setTimeout(() => {
-                    submitBtn.innerHTML = originalContent;
-                    submitBtn.style.background = '';
-                    submitBtn.disabled = false;
-                }, 3000);
-            })
-            .catch(() => {
-                submitBtn.innerHTML = '<i class="fas fa-times"></i> Failed';
-                submitBtn.style.background = '#ef4444';
-                showToast('Failed to Send', 'Please try again or contact directly at xeonfiki@gmail.com', true);
-                setTimeout(() => {
-                    submitBtn.innerHTML = originalContent;
-                    submitBtn.style.background = '';
-                    submitBtn.disabled = false;
-                }, 3000);
-            });
-        });
-    }
-
-    // ========================================
-    // Scroll Animations
-    // ========================================
-
-    const animationObserverOptions = {
-        root: null,
-        rootMargin: '-10% 0px -10% 0px',
-        threshold: 0.15
+        updateFn();
+        return null;
     };
 
-    const animationObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                const target = entry.target;
-                
-                // Add visible class for animations
-                if (target.classList.contains('skill-item') ||
-                    target.classList.contains('project-card') ||
-                    target.classList.contains('timeline-item') ||
-                    target.classList.contains('contact-info') ||
-                    target.classList.contains('contact-form') ||
-                    target.classList.contains('creative-item') ||
-                    target.classList.contains('section-header')) {
-                    target.classList.add('visible');
-                }
-                
-                // Animate skill categories
-                if (target.classList.contains('skill-category')) {
-                    target.style.opacity = '1';
-                    target.style.transform = 'translateX(0)';
-                    
-                    const skillItems = target.querySelectorAll('.skill-item');
-                    skillItems.forEach((item, index) => {
-                        setTimeout(() => {
-                            item.classList.add('visible');
-                        }, index * 50);
-                    });
-                }
-            }
-        });
-    }, animationObserverOptions);
-
-    // Observe elements for animations
-    document.querySelectorAll('.skill-category, .skill-item, .project-card, .timeline-item, .contact-info, .contact-form, .creative-item, .section-header').forEach(el => {
-        animationObserver.observe(el);
-    });
-
-    // ========================================
-    // Utility Functions
-    // ========================================
-    
-    // Debounce function for performance
-    function debounce(func, wait) {
-        let timeout;
-        return function executedFunction(...args) {
-            const later = () => {
-                clearTimeout(timeout);
-                func(...args);
-            };
-            clearTimeout(timeout);
-            timeout = setTimeout(later, wait);
-        };
-    }
-
-    // Throttle function for scroll events
-    function throttle(func, limit) {
-        let inThrottle;
-        return function(...args) {
-            if (!inThrottle) {
-                func.apply(this, args);
-                inThrottle = true;
-                setTimeout(() => inThrottle = false, limit);
-            }
-        };
-    }
-
-    // ========================================
-    // Language Control
-    // ========================================
-
-    let currentLanguage = 'id'; // Default to Indonesian
-
-    // Translation dictionary
+    // =========================================================================
+    // 1. Synced Bilingual Dictionary (Single Source of Truth: EN & ID)
+    // =========================================================================
     const translations = {
-        id: {
-            'nav-home': 'Beranda',
-            'nav-about': 'Tentang',
-            'nav-experience': 'Pengalaman',
-            'nav-skills': 'Keahlian',
-            'nav-projects': 'Proyek',
-            'nav-creative': 'Kreatif',
-            'nav-contact': 'Kontak',
-            'hero-greeting': 'Halo, saya',
-            'hero-subtitle': 'Data Analyst & Software Engineer & AI Enthusiast',
-            'hero-description': 'Mengubah data menjadi wawasan dan membangun solusi cerdas yang mendorong inovasi dan pertumbuhan bisnis.',
-            'hero-btn-projects': 'Lihat Proyek',
-            'hero-btn-contact': 'Hubungi Saya',
-            'section-about-tag': 'Tentang Saya',
-            'section-about-title': 'Bergairah Tentang Data & Teknologi',
-            'about-para-1': 'Saya adalah <strong>Data Analyst</strong> dan <strong>Software Engineer</strong> yang berdedikasi dengan hasrat mendalam terhadap kecerdasan buatan dan pembelajaran mesin. Perjalanan saya dalam teknologi dimulai dengan rasa ingin tahu tentang bagaimana data dapat bercerita dan mendorong keputusan yang bermakna.',
-            'about-para-2': 'Dengan keahlian yang mencakup analisis data, pengembangan perangkat lunak, dan implementasi AI, saya membawa pendekatan multidisiplin yang unik untuk memecahkan masalah kompleks. Saya percaya dalam menciptakan solusi yang tidak hanya secara teknis sound tetapi juga praktis dan user-friendly.',
-            'about-para-3': 'Tujuan saya adalah memanfaatkan teknologi untuk membuat dampak positif, baik melalui mengoptimalkan proses bisnis, mengungkap wawasan tersembunyi dalam data, atau membangun sistem cerdas yang meningkatkan kemampuan manusia.',
-            'stat-years': 'Tahun Pengalaman',
-            'stat-projects': 'Proyek Selesai',
-            'stat-clients': 'Klien Bahagia',
-            'section-experience-tag': 'Perjalanan Saya',
-            'section-experience-title': 'Pengalaman',
-            'subsection-education': 'PENDIDIKAN',
-            'subsection-nonformal': 'PENDIDIKAN NON-FORMAL',
-            'subsection-work': 'PENGALAMAN KERJA',
-            'section-skills-tag': 'Keahlian Saya',
-            'section-skills-title': 'Teknologi & Keahlian',
-            'section-projects-tag': 'Proyek Saya',
-            'section-projects-title': 'Project KIRA',
-            'section-creative-tag': 'Portofolio',
-            'section-creative-title': 'Proyek Kreatif',
-            'section-contact': 'Hubungi Saya',
-            'contact-title': 'Mari Bekerja Sama',
-            'contact-description': 'Saya selalu tertarik mendengar tentang proyek dan peluang baru. Baik Anda memiliki pertanyaan atau hanya ingin menyapa, jangan ragu untuk menghubungi!',
-            'contact-label-email': 'Email',
-            'contact-label-phone': 'Telepon',
-            'contact-label-location': 'Lokasi',
-            'contact-name': 'Nama Anda',
-            'contact-email': 'Email Anda',
-            'contact-subject': 'Subjek',
-            'contact-message': 'Pesan Anda',
-            'contact-send': 'Kirim Pesan',
-            'contact-name-placeholder': 'Nama Anda',
-            'contact-email-placeholder': 'Email Anda',
-            'contact-subject-placeholder': 'Subjek',
-            'contact-message-placeholder': 'Pesan Anda',
-            'creative-logo': 'Desain Logo',
-            'creative-photo': 'Fotografi',
-            'creative-video': 'Video Kreatif',
-            'toast-success-title': 'Pesan Terkirim!',
-            'toast-success-message': 'Terima kasih telah menghubungi. Kami akan segera menghubungi Anda.',
-            'modal-photo-title': 'Galeri Foto',
-            'modal-video-title': 'Galeri Video',
-            'modal-logo-title': 'Galeri Logo',
-            'modal-detail-title': 'Detail',
-            'project-view-more': 'Lihat Selengkapnya',
-            'hirevista-desc': 'Aplikasi cerdas yang menggunakan AI untuk menganalisis CV dan resume, menyediakan screening otomatis, peringkat kandidat, dan insight mendalam untuk recruiter. Fitur parsing NLP dan ekstraksi skill.',
-            'warehouse-desc': 'Aplikasi web untuk penyimpanan data gudang yang mudah dan cepat. Fitur termasuk pelacakan inventaris, kontrol stok, dan laporan operasional.',
-            'analytics-desc': 'Proyek analisis data untuk metrik performa bisnis dari TikTok Analytics dan Shopee Seller Center. Termasuk visualisasi data dan pelaporan.',
-            'egedung-desc': 'Platform manajemen gedung komprehensif untuk mengelola fasilitas, jadwal maintenance, informasi tenant, dan tracking utilitas. Termasuk monitoring real-time dan reporting otomatis.'
-        },
         en: {
+            'skip-link': 'Skip to main content',
             'nav-home': 'Home',
             'nav-about': 'About',
             'nav-experience': 'Experience',
             'nav-skills': 'Skills',
             'nav-projects': 'Projects',
+            'nav-photography': 'Photography',
             'nav-creative': 'Creative',
             'nav-contact': 'Contact',
-            'hero-greeting': 'Hello, I\'m',
-            'hero-subtitle': 'Data Analyst & Software Engineer & AI Enthusiast',
-            'hero-description': 'Transforming data into insights and building intelligent solutions that drive innovation and business growth.',
+
+            'hero-subtitle': 'Graduate D4 Software Engineering | Machine Learning | AI Development',
             'hero-btn-projects': 'View Projects',
             'hero-btn-contact': 'Get In Touch',
+            'metric-gpa-label': 'GPA',
+            'metric-engagement-label': 'Engagement',
+            'metric-workflow-label': 'Workflow',
+            'metric-sales-label': 'Sales Growth',
+            'node-data': 'Software Engineering',
+            'node-ml': 'Machine Learning',
+            'node-eng': 'Python, Laravel & Django',
+            'btn-explode-toggle': 'Inspect Layers',
+            'btn-explode-active': 'Reset Layers',
+            'stage-hint': 'Move cursor or scroll to separate layers',
+
             'section-about-tag': 'About Me',
-            'section-about-title': 'Passionate About Data & Technology',
-            'about-para-1': 'I am a dedicated <strong>Data Analyst</strong> and <strong>Software Engineer</strong> with a deep passion for artificial intelligence and machine learning. My journey in technology began with a curiosity about how data can tell stories and drive meaningful decisions.',
-            'about-para-2': 'With expertise spanning data analysis, software development, and AI implementation, I bring a unique multidisciplinary approach to solving complex problems. I believe in creating solutions that are not only technically sound but also practical and user-friendly.',
-            'about-para-3': 'My goal is to leverage technology to make a positive impact, whether through optimizing business processes, uncovering hidden insights in data, or building intelligent systems that enhance human capabilities.',
-            'stat-years': 'Years Experience',
-            'stat-projects': 'Projects Completed',
-            'stat-clients': 'Happy Clients',
+            'section-about-title': 'Passionate About Creative & Technology',
+            'about-para-1': 'Graduate D4 Software Engineering (GPA 3.65) with expertise in machine learning and AI-based application development using Python, Laravel, and Django.',
+            'about-para-2': 'Experienced in analyzing business performance metrics from TikTok Analytics and Shopee Seller Center which contribute to increasing audience engagement by 20%, as well as building digitization solutions that increase workflow efficiency by up to 40%.',
+            'ledger-gpa': 'D4 Software Engineering GPA',
+            'ledger-engagement': 'Audience Engagement (TikTok & Shopee)',
+            'ledger-workflow': 'Workflow Efficiency via Digitization',
+            'ledger-sales': 'Sales Growth',
+
             'section-experience-tag': 'My Journey',
-            'section-experience-title': 'Experience',
-            'subsection-education': 'EDUCATION',
-            'subsection-nonformal': 'NON-FORMAL EDUCATION',
-            'subsection-work': 'WORK EXPERIENCE',
+            'section-experience-title': 'Experience & Education',
+            'exp-filter-all': 'All',
+            'subsection-work': 'Work',
+            'subsection-education': 'Education',
+            'subsection-nonformal': 'Training',
+            'badge-work': 'WORK',
+            'badge-education': 'EDUCATION',
+            'badge-training': 'TRAINING',
+            'btn-read-detail': 'Read Full Details',
+
+            'work-0-date': 'July 2026 - Present',
+            'work-0-company': 'Menara Agung Padang Panjang',
+            'work-0-title': 'Warehouse Admin, Spare Parts & Apparel Sales',
+            'work-0-desc': 'Managing warehouse stock control as well as spare parts and apparel sales operations at Menara Agung Padang Panjang.',
+
+            'work-1-date': 'March 2026 - May 2026',
+            'work-1-company': 'Yayasan Alam Bakti Utama (SPPG)',
+            'work-1-title': 'Warehouse Admin',
+            'work-1-desc': 'Data Recording & Stock Control (Precision Data Entry), ensures that every movement of physical goods is recorded precisely into the system (Excel/ERP) in real-time. Difference & Stock Opname Analysis (Data Reconciliation & Problem Solving), physically counts items with a team, and uses analytical skills to trace any anomalies or differences between system records and real stocks. Operational Reporting & Insight (Data Reporting & Storytelling), accustomed to converting raw data on goods mutations into reports that tell management about the real condition of the warehouse.',
+
+            'work-4-date': 'August 2025 - March 2026',
+            'work-4-company': 'Muth Studio',
+            'work-4-title': 'Social Media Specialist & Content Creator',
+            'work-4-desc': 'Independently managed and grew Muth Studio\'s digital presence across TikTok and Instagram, building a consistent "Modern & Aesthetic" brand identity from scratch. Produced conversion-driven visual content that consistently reached TikTok\'s For You Page (FYP) and Instagram trending feed, contributing to 30% sales growth since the studio\'s opening. Designed visual assets using Canva and CapCut, maintaining brand consistency across all platforms.',
+
+            'work-2-date': 'August 2024 - January 2025',
+            'work-2-company': 'Abbauf Tech, TMSC',
+            'work-2-title': 'Project Management and Social Media Specialist Division Lead (Internship)',
+            'work-2-desc': 'Exported and analyzed performance data from TikTok Analytics and Shopee Seller Center to identify engagement patterns and affiliate product conversion trends. Compiled and presented metric-based reports (reach, CTR, conversion rate, GMV) to management, directly informing strategic decisions on content and product portfolio. Proposed and successfully convinced management to reconfigure live streaming setup and affiliate product selection based on historical data analysis - recommendation was approved and implemented. Achieved 20% increase in audience engagement across TikTok, Instagram, and Shopee. Led and directed a social media team in executing data-validated content plans.',
+
+            'work-3-date': 'March 2022 - August 2025',
+            'work-3-company': 'Politeknik Negeri Padang',
+            'work-3-title': 'Information Technology Laboratory Assistant',
+            'work-3-desc': 'Managed and maintained technical infrastructure of the IT Laboratory for 3+ years, covering hardware, software, and network systems supporting daily academic operations. Performed systematic troubleshooting and technical documentation, reducing recurring issues through structured problem solving logs. Assisted 100+ students per semester in operating lab systems, demonstrating strong communication and technical support skills.',
+
+            'edu-1-date': 'August 2021 - August 2025',
+            'edu-1-company': 'Politeknik Negeri Padang | GPA: 3.65/4.00',
+            'edu-1-title': 'Sarjana Terapan (D4) Teknologi Rekayasa Perangkat Lunak',
+            'edu-1-desc': 'This major equips students with skills in software development, digital project management, and the application of data-driven and AI-driven technologies to support modern business solutions. Developed HireVista, a CV screening platform using NLP as final year project. Completed internship at PT TMSC (GLU Agency) as Division Lead, Social Media & Data Analytics. Participated in Pertukaran Mahasiswa Merdeka Batch 4 student exchange program at Politeknik Negeri Manado, Sulawesi Utara (selected nationally by KEMENDIKBUDRISTEK). Built E-Gedung, a Laravel-based facility booking system adopted for administrative use. Managed university student press organization (UKM Pers Jempol) as active member.',
+
+            'nonformal-1-date': '22-26 April 2024',
+            'nonformal-1-company': 'KOMINFO',
+            'nonformal-1-title': 'Operator Komputer Madya',
+            'nonformal-1-desc': 'Achieved proficiency in Microsoft Office (Word, Excel, PowerPoint), improving productivity by 30%. Produced reports, official correspondence, data management, data visualization, and presentations.',
+
+            'nonformal-2-date': 'August 2023 - December 2023',
+            'nonformal-2-company': 'PT. Hacktivate Teknologi Indonesia',
+            'nonformal-2-title': 'MSIB at Hacktiv8',
+            'nonformal-2-desc': 'Certified Independent Study and Internship program (MSIB) focused on software engineering and modern web development.',
+
+            'nonformal-3-date': 'August 2023 - October 2023',
+            'nonformal-3-company': 'BPVP KOTA PADANG',
+            'nonformal-3-title': 'Work-Ready Coffee Roasting Training',
+            'nonformal-3-desc': 'Completed professional coffee roasting training with a 90% success rate over 3 months, roasting green coffee beans into aromatic, brew-ready batches within 12 minutes.',
+
             'section-skills-tag': 'My Skills',
             'section-skills-title': 'Technologies & Expertise',
-            'section-projects-tag': 'My Projects',
+            'skill-cat-data': 'Data Analysis',
+            'skill-cat-ml': 'Machine Learning',
+            'skill-cat-prog': 'Programming',
+            'skill-cat-db': 'Database & Version Control',
+            'skill-cat-design': 'Design & Creative',
+            'skill-cat-tools': 'Project Tools',
+            'skill-cat-soft': 'Soft Skills',
+            'skill-vibe-coding': 'Vibe Coding Enthusiast',
+
+            'section-projects-tag': 'Selected Engineering',
             'section-projects-title': 'Project KIRA',
-            'section-creative-tag': 'Portfolio',
-            'section-creative-title': 'Creative Project',
+            'btn-live-demo': 'Live Demo',
+            'hirevista-sub': 'Automated CV Analyzer',
+            'hirevista-demo-notice': 'Not yet compatible for live demo',
+            'hirevista-demo-tooltip': 'Temporary tunnel URL: demo may be offline or incompatible.',
+            'hirevista-desc': 'An intelligent application that analyzes CVs and resumes using NLP, delivering automated screening, candidate ranking, skill extraction, and structured recruiter insights.',
+            'proj-hirevista-date': 'PROJECT 01',
+            'proj-hirevista-title': 'HireVista',
+            'proj-hirevista-company': 'Automated CV Analyzer',
+            'proj-hirevista-desc': 'HireVista is a CV screening and candidate ranking platform built with Python, OpenAI API, FastAPI, and React. It parses resumes via NLP, extracts core skills, and generates structured evaluations for recruiters.',
+            'mybengkel-sub': 'Workshop Booking, Warehouse & Parts Sales Platform',
+            'mybengkel-desc': 'A unified workshop platform covering customer service booking, Service Admin (SA) workflows, warehouse stock management, and spare parts and apparel sales.',
+            'proj-mybengkel-date': 'PROJECT 02',
+            'proj-mybengkel-title': 'MyBengkel Center System',
+            'proj-mybengkel-company': 'Workshop Booking, Warehouse & Parts Sales Platform',
+            'proj-mybengkel-desc': 'MyBengkel Center System combines four core workshop operations in one platform: service booking for customers, administration for Service Admins (SA), warehouse inventory tracking, and spare parts and apparel sales. Booking records, warehouse stock, and counter sales operate inside one connected system instead of separate tools.',
+            'papasist-sub': 'Spare Parts & Apparel Search System (Menara Agung Padang Panjang)',
+            'papasist-desc': 'A dedicated AI search system for Menara Agung Padang Panjang\'s spare parts and apparel catalog that converts local workshop terms into standard international part names for sales staff.',
+            'proj-papasist-date': 'PROJECT 03',
+            'proj-papasist-title': 'PAP Asist',
+            'proj-papasist-company': 'Spare Parts & Apparel Search System (Menara Agung Padang Panjang)',
+            'proj-papasist-desc': 'Built exclusively for the spare parts and apparel catalog at Menara Agung Padang Panjang, PAP Asist uses AI search to translate everyday workshop language into standard international terminology. When a customer asks for a component using informal local terms, sales staff can locate the exact spare part or apparel item directly without manually guessing catalog names.',
+            'warehouse-sub': 'Warehouse Management System',
+            'warehouse-desc': 'Web application for fast, structured warehouse storage operations. Includes inventory tracking, real-time stock control, and operational reporting.',
+            'egedung-sub': 'Building Management System',
+            'egedung-desc': 'Facility booking and building management platform covering maintenance schedules, tenant records, utility tracking, and automated administrative reporting.',
+
+            'section-photo-tag': 'Visual Studies',
+            'section-photo-title': 'Selected Photography',
+            'photo-gallery-hint': 'Select any frame to open fullscreen lightbox',
+
+            'section-creative-tag': 'Visual & Motion',
+            'section-creative-title': 'Creative Archive',
+            'creative-filter-all': 'All',
+            'creative-logo': 'Logo Design',
+            'creative-video': 'Video Creative',
+
             'section-contact': 'Get In Touch',
             'contact-title': 'Let\'s Work Together',
-            'contact-description': 'I\'m always interested in hearing about new projects and opportunities. Whether you have a question or just want to say hi, feel free to reach out!',
+            'contact-description': 'Open to software engineering, machine learning, AI development, and creative collaboration. Send a message directly or reach out through the channels below.',
             'contact-label-email': 'Email',
-            'contact-label-phone': 'Phone',
             'contact-label-location': 'Location',
             'contact-name': 'Your Name',
             'contact-email': 'Your Email',
             'contact-subject': 'Subject',
             'contact-message': 'Your Message',
             'contact-send': 'Send Message',
-            'contact-name-placeholder': 'Your Name',
-            'contact-email-placeholder': 'Your Email',
-            'contact-subject-placeholder': 'Subject',
-            'contact-message-placeholder': 'Your Message',
-            'creative-logo': 'Logo Design',
-            'creative-photo': 'Photography',
-            'creative-video': 'Video Creative',
-            'toast-success-title': 'Message Sent!',
-            'toast-success-message': 'Thank you for reaching out. We\'ll get back to you soon.',
-            'modal-photo-title': 'Photo Gallery',
-            'modal-video-title': 'Video Gallery',
-            'modal-logo-title': 'Logo Gallery',
-            'modal-detail-title': 'Detail',
-            'project-view-more': 'View More',
-            'hirevista-desc': 'An intelligent application using AI to analyze CVs and resumes, providing automatic screening, candidate ranking, and deep insights for recruiters. Features NLP parsing and skill extraction.',
-            'warehouse-desc': 'Web application for easy and fast warehouse data storage management. Features include inventory tracking, stock control, and operational reporting.',
-            'analytics-desc': 'Data analysis project for business performance metrics from TikTok Analytics and Shopee Seller Center. Includes data visualization and reporting.',
-            'egedung-desc': 'Comprehensive building management platform for managing facilities, maintenance schedules, tenant information, and utility tracking. Includes real-time monitoring and automated reporting.'
+            'contact-sending': 'Sending...',
+            'contact-name-placeholder': 'Mubdi Marfiki',
+            'contact-email-placeholder': 'name@example.com',
+            'contact-subject-placeholder': 'Project inquiry',
+            'contact-message-placeholder': 'Share project details or questions...',
+            'footer-meta': 'Software Engineering | Machine Learning | AI Development',
+            'btn-top': 'Top',
+
+            'err-name': 'Please enter your name (2 to 100 characters).',
+            'err-email': 'Please enter a valid email address.',
+            'err-subject': 'Please enter a subject (3 to 150 characters).',
+            'err-message': 'Please enter a message (at least 10 characters).',
+            'err-cooldown': 'Please wait a few seconds before sending another message.',
+            'toast-success-title': 'Message Sent',
+            'toast-success-message': 'Thank you for reaching out. I will respond shortly.',
+            'toast-error-title': 'Delivery Failed',
+            'toast-error-message': 'Could not send right now. Please try again or email xeonfiki@gmail.com.'
+        },
+        id: {
+            'skip-link': 'Lewati ke konten utama',
+            'nav-home': 'Beranda',
+            'nav-about': 'Tentang',
+            'nav-experience': 'Pengalaman',
+            'nav-skills': 'Keahlian',
+            'nav-projects': 'Proyek',
+            'nav-photography': 'Fotografi',
+            'nav-creative': 'Kreatif',
+            'nav-contact': 'Kontak',
+
+            'hero-subtitle': 'Lulusan D4 Rekayasa Perangkat Lunak | Machine Learning | Pengembangan AI',
+            'hero-btn-projects': 'Lihat Proyek',
+            'hero-btn-contact': 'Hubungi Saya',
+            'metric-gpa-label': 'IPK',
+            'metric-engagement-label': 'Engagement',
+            'metric-workflow-label': 'Efisiensi Kerja',
+            'metric-sales-label': 'Pertumbuhan Sales',
+            'node-data': 'Rekayasa Perangkat Lunak',
+            'node-ml': 'Machine Learning',
+            'node-eng': 'Python, Laravel & Django',
+            'btn-explode-toggle': 'Bedah Layer',
+            'btn-explode-active': 'Reset Layer',
+            'stage-hint': 'Gerakkan kursor atau scroll untuk memisahkan layer',
+
+            'section-about-tag': 'Tentang Saya',
+            'section-about-title': 'Fokus pada Kreatif & Teknologi',
+            'about-para-1': 'Lulusan D4 Teknologi Rekayasa Perangkat Lunak (IPK 3.65) dengan keahlian di machine learning dan pengembangan aplikasi berbasis AI menggunakan Python, Laravel, dan Django.',
+            'about-para-2': 'Berpengalaman menganalisis metrik performa bisnis dari TikTok Analytics dan Shopee Seller Center yang berkontribusi meningkatkan engagement audiens sebesar 20%, serta membangun solusi digitalisasi yang meningkatkan efisiensi alur kerja hingga 40%.',
+            'ledger-gpa': 'IPK D4 Rekayasa Perangkat Lunak',
+            'ledger-engagement': 'Peningkatan Engagement (TikTok & Shopee)',
+            'ledger-workflow': 'Efisiensi Alur Kerja via Digitalisasi',
+            'ledger-sales': 'Pertumbuhan Penjualan',
+
+            'section-experience-tag': 'Perjalanan Saya',
+            'section-experience-title': 'Pengalaman & Pendidikan',
+            'exp-filter-all': 'Semua',
+            'subsection-work': 'Kerja',
+            'subsection-education': 'Pendidikan',
+            'subsection-nonformal': 'Pelatihan',
+            'badge-work': 'KERJA',
+            'badge-education': 'PENDIDIKAN',
+            'badge-training': 'PELATIHAN',
+            'btn-read-detail': 'Lihat Detail Lengkap',
+
+            'work-0-date': 'Juli 2026 - Sekarang',
+            'work-0-company': 'Menara Agung Padang Panjang',
+            'work-0-title': 'Admin Gudang, Penjualan Part Sparepart & Apparel',
+            'work-0-desc': 'Mengelola pencatatan stok gudang serta operasional penjualan suku cadang dan apparel di Menara Agung Padang Panjang.',
+
+            'work-1-date': 'Maret 2026 - Mei 2026',
+            'work-1-company': 'Yayasan Alam Bakti Utama (SPPG)',
+            'work-1-title': 'Warehouse Admin',
+            'work-1-desc': 'Pencatatan Data & Kontrol Stok (Precision Data Entry), memastikan setiap pergerakan barang fisik tercatat tepat ke sistem (Excel/ERP) secara real-time. Analisis Selisih & Stock Opname (Rekonsiliasi Data & Problem Solving), menghitung barang fisik bersama tim serta melacak anomali antara catatan sistem dan stok riil. Pelaporan Operasional & Insight (Data Reporting & Storytelling), mengubah data mentah mutasi barang menjadi laporan kondisi gudang bagi manajemen.',
+
+            'work-4-date': 'Agustus 2025 - Maret 2026',
+            'work-4-company': 'Muth Studio',
+            'work-4-title': 'Social Media Specialist & Content Creator',
+            'work-4-desc': 'Mengelola dan mengembangkan kehadiran digital Muth Studio secara mandiri di TikTok dan Instagram, membangun identitas brand "Modern & Aesthetic" yang konsisten dari awal. Memproduksi konten visual berorientasi konversi yang rutin masuk FYP TikTok dan trending Instagram, berkontribusi pada pertumbuhan penjualan 30% sejak pembukaan studio. Merancang aset visual menggunakan Canva dan CapCut.',
+
+            'work-2-date': 'Agustus 2024 - Januari 2025',
+            'work-2-company': 'Abbauf Tech, TMSC',
+            'work-2-title': 'Project Management & Social Media Specialist Division Lead (Magang)',
+            'work-2-desc': 'Mengekspor dan menganalisis data performa dari TikTok Analytics dan Shopee Seller Center untuk mengidentifikasi pola engagement dan tren konversi produk afiliasi. Menyusun dan mempresentasikan laporan berbasis metrik (reach, CTR, conversion rate, GMV) ke manajemen. Mengusulkan rekonfigurasi live streaming dan seleksi produk afiliasi berbasis analisis data historis hingga disetujui dan diterapkan. Mencapai peningkatan engagement 20% di TikTok, Instagram, dan Shopee, serta memimpin tim media sosial.',
+
+            'work-3-date': 'Maret 2022 - Agustus 2025',
+            'work-3-company': 'Politeknik Negeri Padang',
+            'work-3-title': 'Asisten Laboratorium Teknologi Informasi',
+            'work-3-desc': 'Mengelola dan memelihara infrastruktur teknis Laboratorium TI selama 3+ tahun mencakup perangkat keras, perangkat lunak, dan jaringan akademik harian. Melakukan troubleshooting sistematis dan dokumentasi teknis sehingga menekan gangguan berulang. Membantu 100+ mahasiswa per semester dalam mengoperasikan sistem laboratorium.',
+
+            'edu-1-date': 'Agustus 2021 - Agustus 2025',
+            'edu-1-company': 'Politeknik Negeri Padang | IPK: 3.65/4.00',
+            'edu-1-title': 'Sarjana Terapan (D4) Teknologi Rekayasa Perangkat Lunak',
+            'edu-1-desc': 'Program studi yang membekali keahlian pengembangan perangkat lunak, manajemen proyek digital, serta penerapan teknologi berbasis data dan AI untuk solusi bisnis modern. Membangun HireVista sebagai platform screening CV berbasis NLP untuk tugas akhir. Menyelesaikan magang di PT TMSC (GLU Agency) sebagai Division Lead. Mengikuti Pertukaran Mahasiswa Merdeka Batch 4 di Politeknik Negeri Manado (seleksi nasional KEMENDIKBUDRISTEK). Membangun sistem pemesanan fasilitas E-Gedung berbasis Laravel dan aktif di UKM Pers Jempol.',
+
+            'nonformal-1-date': '22-26 April 2024',
+            'nonformal-1-company': 'KOMINFO',
+            'nonformal-1-title': 'Operator Komputer Madya',
+            'nonformal-1-desc': 'Mencapai keahlian Microsoft Office (Word, Excel, PowerPoint), meningkatkan produktivitas 30%. Membuat laporan, surat menyurat, pengelolaan data, visualisasi data, dan presentasi.',
+
+            'nonformal-2-date': 'Agustus 2023 - Desember 2023',
+            'nonformal-2-company': 'PT. Hacktivate Teknologi Indonesia',
+            'nonformal-2-title': 'MSIB di Hacktiv8',
+            'nonformal-2-desc': 'Program Magang Studi Independen Bersertifikat dengan fokus pada pengembangan perangkat lunak dan teknologi web modern.',
+
+            'nonformal-3-date': 'Agustus 2023 - Oktober 2023',
+            'nonformal-3-company': 'BPVP KOTA PADANG',
+            'nonformal-3-title': 'Pelatihan Siap Kerja Coffee Roasting',
+            'nonformal-3-desc': 'Menjadi roaster profesional dengan tingkat keberhasilan 90% selama 3 bulan. Mengolah biji kopi hijau menjadi biji kopi siap seduh dalam 12 menit.',
+
+            'section-skills-tag': 'Keahlian Saya',
+            'section-skills-title': 'Teknologi & Keahlian',
+            'skill-cat-data': 'Analisis Data',
+            'skill-cat-ml': 'Machine Learning',
+            'skill-cat-prog': 'Pemrograman',
+            'skill-cat-db': 'Database & Kontrol Versi',
+            'skill-cat-design': 'Desain & Kreatif',
+            'skill-cat-tools': 'Perangkat Proyek',
+            'skill-cat-soft': 'Soft Skills',
+            'skill-vibe-coding': 'Vibe Coding Enthusiast',
+
+            'section-projects-tag': 'Rekayasa Terpilih',
+            'section-projects-title': 'Project KIRA',
+            'btn-live-demo': 'Live Demo',
+            'hirevista-sub': 'Penganalisis CV Otomatis',
+            'hirevista-demo-notice': 'Belum kompatibel untuk live demo',
+            'hirevista-demo-tooltip': 'Tautan tunnel sementara: demo mungkin offline atau belum kompatibel.',
+            'hirevista-desc': 'Aplikasi cerdas yang menganalisis CV dan resume menggunakan NLP, menyediakan screening otomatis, pemeringkatan kandidat, ekstraksi keahlian, dan insight terstruktur untuk rekruter.',
+            'proj-hirevista-date': 'PROYEK 01',
+            'proj-hirevista-title': 'HireVista',
+            'proj-hirevista-company': 'Penganalisis CV Otomatis',
+            'proj-hirevista-desc': 'HireVista adalah platform screening CV dan pemeringkatan kandidat yang dibangun dengan Python, OpenAI API, FastAPI, dan React. Sistem memproses resume melalui NLP, mengekstrak keahlian inti, dan menyusun evaluasi terstruktur untuk rekruter.',
+            'mybengkel-sub': 'Platform Booking Bengkel, Gudang & Penjualan Part',
+            'mybengkel-desc': 'Platform operasional bengkel terpadu untuk sistem booking pelanggan, pengelolaan Service Admin (SA), sistem gudang, serta penjualan suku cadang dan apparel.',
+            'proj-mybengkel-date': 'PROYEK 02',
+            'proj-mybengkel-title': 'MyBengkel Center System',
+            'proj-mybengkel-company': 'Platform Booking Bengkel, Gudang & Penjualan Part',
+            'proj-mybengkel-desc': 'MyBengkel Center System menyatukan empat alur kerja utama bengkel dalam satu platform: pemesanan servis oleh pelanggan, pengelolaan oleh Service Admin (SA), pencatatan sistem gudang, serta penjualan suku cadang dan apparel. Data booking, stok gudang, dan penjualan produk berjalan dalam satu sistem yang saling terhubung.',
+            'papasist-sub': 'Sistem Pencarian Suku Cadang & Apparel (Menara Agung Padang Panjang)',
+            'papasist-desc': 'Sistem pencarian berbasis AI khusus katalog suku cadang dan apparel Menara Agung Padang Panjang yang mengubah istilah bengkel menjadi istilah standar internasional untuk tim sales.',
+            'proj-papasist-date': 'PROYEK 03',
+            'proj-papasist-title': 'PAP Asist',
+            'proj-papasist-company': 'Sistem Pencarian Suku Cadang & Apparel (Menara Agung Padang Panjang)',
+            'proj-papasist-desc': 'Dibuat khusus untuk katalog suku cadang dan apparel di Menara Agung Padang Panjang, PAP Asist memanfaatkan pencarian berbasis AI untuk menerjemahkan bahasa bengkel sehari-hari ke dalam nama standar internasional. Saat pelanggan menyebutkan komponen dengan istilah lokal, tim sales dapat langsung menemukan suku cadang atau apparel yang dicari tanpa kesulitan mencocokkan nama di katalog.',
+            'warehouse-sub': 'Sistem Manajemen Gudang',
+            'warehouse-desc': 'Aplikasi web untuk pengelolaan penyimpanan data gudang yang cepat dan terstruktur. Mencakup pelacakan inventaris, kontrol stok real-time, dan laporan operasional.',
+            'egedung-sub': 'Sistem Manajemen Gedung',
+            'egedung-desc': 'Platform pemesanan fasilitas dan manajemen gedung mencakup jadwal perawatan, data tenant, pelacakan utilitas, dan pelaporan administratif otomatis.',
+
+            'section-photo-tag': 'Studi Visual',
+            'section-photo-title': 'Fotografi Pilihan',
+            'photo-gallery-hint': 'Pilih foto untuk membuka lightbox layar penuh',
+
+            'section-creative-tag': 'Visual & Gerak',
+            'section-creative-title': 'Arsip Kreatif',
+            'creative-filter-all': 'Semua',
+            'creative-logo': 'Desain Logo',
+            'creative-video': 'Video Kreatif',
+
+            'section-contact': 'Hubungi Saya',
+            'contact-title': 'Mari Bekerja Sama',
+            'contact-description': 'Terbuka untuk kolaborasi rekayasa perangkat lunak, machine learning, pengembangan AI, dan produksi kreatif. Kirim pesan langsung atau hubungi melalui kanal berikut.',
+            'contact-label-email': 'Email',
+            'contact-label-location': 'Lokasi',
+            'contact-name': 'Nama Anda',
+            'contact-email': 'Email Anda',
+            'contact-subject': 'Subjek',
+            'contact-message': 'Pesan Anda',
+            'contact-send': 'Kirim Pesan',
+            'contact-sending': 'Mengirim...',
+            'contact-name-placeholder': 'Nama lengkap Anda',
+            'contact-email-placeholder': 'nama@contoh.com',
+            'contact-subject-placeholder': 'Diskusi proyek',
+            'contact-message-placeholder': 'Tuliskan detail proyek atau pertanyaan Anda...',
+            'footer-meta': 'Rekayasa Perangkat Lunak | Machine Learning | Pengembangan AI',
+            'btn-top': 'Atas',
+
+            'err-name': 'Masukkan nama Anda (2 hingga 100 karakter).',
+            'err-email': 'Masukkan alamat email yang valid.',
+            'err-subject': 'Masukkan subjek pesan (3 hingga 150 karakter).',
+            'err-message': 'Masukkan pesan minimal 10 karakter.',
+            'err-cooldown': 'Mohon tunggu beberapa detik sebelum mengirim pesan lagi.',
+            'toast-success-title': 'Pesan Terkirim',
+            'toast-success-message': 'Terima kasih telah menghubungi. Saya akan segera membalas.',
+            'toast-error-title': 'Gagal Mengirim',
+            'toast-error-message': 'Pengiriman gagal saat ini. Coba lagi atau kirim email ke xeonfiki@gmail.com.'
         }
     };
 
-    // Toggle language
-    if (languageToggle) {
-        languageToggle.addEventListener('click', () => {
-            currentLanguage = currentLanguage === 'id' ? 'en' : 'id';
-            if (currentLangSpan) {
-                currentLangSpan.textContent = currentLanguage === 'id' ? 'EN' : 'ID';
-            }
-            updateLanguage();
-        });
-    }
+    let currentLang = 'en';
 
-    // Update all translatable elements
-    function updateLanguage() {
-        document.querySelectorAll('[data-lang]').forEach(el => {
+    const t = (key) => {
+        const dict = translations[currentLang] || translations.en;
+        return dict[key] || translations.en[key] || '';
+    };
+
+    const applyTranslations = () => {
+        document.documentElement.lang = currentLang;
+
+        document.querySelectorAll('[data-lang]').forEach((el) => {
             const key = el.getAttribute('data-lang');
-            if (translations[currentLanguage][key]) {
-                // Use innerHTML for elements that may contain HTML tags
-                if (translations[currentLanguage][key].includes('<')) {
-                    el.innerHTML = translations[currentLanguage][key];
+            const value = t(key);
+            if (value) {
+                el.textContent = value;
+            }
+        });
+
+        document.querySelectorAll('[data-placeholder-lang]').forEach((el) => {
+            const key = el.getAttribute('data-placeholder-lang');
+            const value = t(key);
+            if (value) {
+                el.setAttribute('placeholder', value);
+            }
+        });
+
+        const currentLangLabel = document.getElementById('currentLang');
+        if (currentLangLabel) {
+            currentLangLabel.textContent = currentLang === 'en' ? 'ID' : 'EN';
+        }
+
+        const heroExplodeToggle = document.getElementById('heroExplodeToggle');
+        if (heroExplodeToggle) {
+            const isPressed = heroExplodeToggle.getAttribute('aria-pressed') === 'true';
+            const span = heroExplodeToggle.querySelector('span');
+            if (span) {
+                span.textContent = t(isPressed ? 'btn-explode-active' : 'btn-explode-toggle');
+            }
+        }
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const header = document.getElementById('siteHeader');
+        const primaryNav = document.getElementById('primaryNav');
+        const mobileToggle = document.getElementById('mobileToggle');
+        const languageToggle = document.getElementById('languageToggle');
+        const navLinks = Array.from(document.querySelectorAll('.nav-link'));
+        const sections = Array.from(document.querySelectorAll('main section[id]'));
+        const scrollToTopBtn = document.getElementById('scrollToTop');
+
+        // Initialize translations without overwriting HTML defaults (starts in EN)
+        applyTranslations();
+
+        // Language Toggle with View Transitions API
+        if (languageToggle) {
+            languageToggle.addEventListener('click', () => {
+                runViewTransition(() => {
+                    currentLang = currentLang === 'en' ? 'id' : 'en';
+                    applyTranslations();
+                });
+            });
+        }
+
+        // =====================================================================
+        // 2. Navigation, Mobile Drawer & GSAP ScrollTo
+        // =====================================================================
+        const setMobileMenu = (open) => {
+            if (!primaryNav || !mobileToggle) return;
+            primaryNav.classList.toggle('is-open', open);
+            mobileToggle.setAttribute('aria-expanded', String(open));
+            document.body.style.overflow = open ? 'hidden' : '';
+        };
+
+        if (mobileToggle) {
+            mobileToggle.addEventListener('click', () => {
+                const isOpen = mobileToggle.getAttribute('aria-expanded') === 'true';
+                setMobileMenu(!isOpen);
+            });
+        }
+
+        const scrollToSection = (targetSelector) => {
+            const targetEl = document.querySelector(targetSelector);
+            if (!targetEl) return;
+            const offsetY = (header ? header.offsetHeight : 76) + 8;
+
+            if (window.gsap && window.ScrollToPlugin && !prefersReducedMotion()) {
+                window.gsap.to(window, {
+                    duration: 0.65,
+                    ease: 'power3.out',
+                    scrollTo: { y: targetEl, offsetY, autoKill: true }
+                });
+            } else {
+                const top = targetEl.getBoundingClientRect().top + window.scrollY - offsetY;
+                window.scrollTo({ top: Math.max(0, top), behavior: 'auto' });
+            }
+        };
+
+        document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+            anchor.addEventListener('click', (e) => {
+                const href = anchor.getAttribute('href');
+                if (!href || href.length <= 1) return;
+                if (document.querySelector(href)) {
+                    e.preventDefault();
+                    setMobileMenu(false);
+                    scrollToSection(href);
+                }
+            });
+        });
+
+        if (scrollToTopBtn) {
+            scrollToTopBtn.addEventListener('click', () => {
+                if (window.gsap && window.ScrollToPlugin && !prefersReducedMotion()) {
+                    window.gsap.to(window, {
+                        duration: 0.65,
+                        ease: 'power3.out',
+                        scrollTo: { y: 0, autoKill: true }
+                    });
                 } else {
-                    el.textContent = translations[currentLanguage][key];
+                    window.scrollTo({ top: 0, behavior: 'auto' });
+                }
+            });
+        }
+
+        const setActiveNav = (sectionId) => {
+            navLinks.forEach((link) => {
+                const isMatch = link.getAttribute('data-section') === sectionId;
+                link.classList.toggle('active', isMatch);
+                if (isMatch) {
+                    link.setAttribute('aria-current', 'location');
+                } else {
+                    link.removeAttribute('aria-current');
+                }
+            });
+        };
+
+        // =====================================================================
+        // 3. Hero 3D Exploded View (Pointer Tilt + Toggle + GSAP ScrollTrigger)
+        // =====================================================================
+        const heroStage = document.getElementById('heroExplodedStage');
+        const heroExplodeToggle = document.getElementById('heroExplodeToggle');
+        let isHeroExplodeLocked = false;
+
+        const updateHeroExplodeState = (locked) => {
+            isHeroExplodeLocked = locked;
+            if (heroStage) {
+                heroStage.setAttribute('data-exploded', String(locked));
+                if (locked) {
+                    heroStage.style.setProperty('--exp', '1');
+                    heroStage.style.setProperty('--rx', '18deg');
+                    heroStage.style.setProperty('--ry', '-24deg');
+                } else {
+                    heroStage.style.setProperty('--exp', '0.25');
+                    heroStage.style.setProperty('--rx', '10deg');
+                    heroStage.style.setProperty('--ry', '-14deg');
                 }
             }
-        });
-
-        // Update placeholder attributes
-        document.querySelectorAll('[data-placeholder-lang]').forEach(el => {
-            const key = el.getAttribute('data-placeholder-lang');
-            if (translations[currentLanguage][key]) {
-                el.setAttribute('placeholder', translations[currentLanguage][key]);
+            if (heroExplodeToggle) {
+                heroExplodeToggle.setAttribute('aria-pressed', String(locked));
+                const label = heroExplodeToggle.querySelector('span');
+                if (label) {
+                    label.textContent = t(locked ? 'btn-explode-active' : 'btn-explode-toggle');
+                }
             }
-        });
-    }
+        };
 
-    // Initialize language
-    updateLanguage();
+        if (heroExplodeToggle) {
+            heroExplodeToggle.addEventListener('click', () => {
+                updateHeroExplodeState(!isHeroExplodeLocked);
+            });
+        }
 
-// ========================================
-// Project Slider
-// ========================================
-    
-const projectsSlider = document.getElementById('projectsSlider');
-const prevBtn = document.getElementById('prevBtn');
-const nextBtn = document.getElementById('nextBtn');
-const indicators = document.querySelectorAll('.indicator');
-const projectCards = document.querySelectorAll('.project-card');
-    
-let currentSlide = 0;
-const totalSlides = projectCards.length;
-    
-function updateSlider() {
-    if (!projectCards.length || !projectCards[0]) return;
+        if (heroStage && !prefersReducedMotion()) {
+            heroStage.addEventListener('pointermove', (e) => {
+                if (e.pointerType !== 'mouse') return;
+                const rect = heroStage.getBoundingClientRect();
+                const normX = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+                const normY = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+                const rx = (-normY * 16).toFixed(2);
+                const ry = (normX * 18).toFixed(2);
+                heroStage.style.setProperty('--rx', `${rx}deg`);
+                heroStage.style.setProperty('--ry', `${ry}deg`);
+                if (!isHeroExplodeLocked) {
+                    heroStage.style.setProperty('--exp', '0.88');
+                }
+            });
 
-    const computedGap = parseInt(window.getComputedStyle(projectsSlider).gap || window.getComputedStyle(projectsSlider).columnGap);
-    const gap = isNaN(computedGap) ? 30 : computedGap;
-    const cardWidth = projectCards[0].offsetWidth + gap;
-    if (cardWidth === gap) return; // Card not rendered yet
-    
-    const offset = -currentSlide * cardWidth;
-    projectsSlider.style.transform = `translateX(${offset}px)`;
-    
-    // Update indicators
-    indicators.forEach((indicator, index) => {
-        indicator.classList.toggle('active', index === currentSlide);
-    });
-    
-    // Show/hide buttons based on total items
-    const shouldShowButtons = totalSlides > 3;
-    if (prevBtn) {
-        prevBtn.style.display = shouldShowButtons ? 'flex' : 'none';
-        prevBtn.style.opacity = currentSlide === 0 ? '0.5' : '1';
-        prevBtn.style.cursor = currentSlide === 0 ? 'not-allowed' : 'pointer';
-    }
-    if (nextBtn) {
-        nextBtn.style.display = shouldShowButtons ? 'flex' : 'none';
-        nextBtn.style.opacity = currentSlide === totalSlides - 1 ? '0.5' : '1';
-        nextBtn.style.cursor = currentSlide === totalSlides - 1 ? 'not-allowed' : 'pointer';
-    }
-}
+            heroStage.addEventListener('pointerleave', () => {
+                if (isHeroExplodeLocked) {
+                    heroStage.style.setProperty('--rx', '18deg');
+                    heroStage.style.setProperty('--ry', '-24deg');
+                } else {
+                    heroStage.style.setProperty('--rx', '10deg');
+                    heroStage.style.setProperty('--ry', '-14deg');
+                    heroStage.style.setProperty('--exp', '0.25');
+                }
+            });
+        }
 
-function goToSlide(slideIndex) {
-    if (slideIndex >= 0 && slideIndex < totalSlides) {
-        currentSlide = slideIndex;
-        updateSlider();
-    }
-}
+        // =====================================================================
+        // 4. GSAP Motion, ScrollTrigger & Scroll-driven Image Expansion Fallback
+        // =====================================================================
+        const initGSAP = () => {
+            if (!window.gsap || !window.ScrollTrigger) return;
+            const { gsap, ScrollTrigger, ScrollToPlugin } = window;
 
-function nextSlide() {
-    if (currentSlide < totalSlides - 1) {
-        currentSlide++;
-        updateSlider();
-    }
-}
-
-function prevSlide() {
-    if (currentSlide > 0) {
-        currentSlide--;
-        updateSlider();
-    }
-}
-
-// Event listeners
-if (prevBtn) prevBtn.addEventListener('click', prevSlide);
-if (nextBtn) nextBtn.addEventListener('click', nextSlide);
-
-indicators.forEach((indicator, index) => {
-    indicator.addEventListener('click', () => goToSlide(index));
-});
-
-// Keyboard navigation for slider
-document.addEventListener('keydown', (e) => {
-    const projectsSection = document.getElementById('projects');
-    if (projectsSection) {
-        const isInProjectsSection = projectsSection.getBoundingClientRect().top < window.innerHeight && 
-                                  projectsSection.getBoundingClientRect().bottom > 0;
-
-        if (isInProjectsSection) {
-            if (e.key === 'ArrowLeft') {
-                e.preventDefault();
-                prevSlide();
-            } else if (e.key === 'ArrowRight') {
-                e.preventDefault();
-                nextSlide();
+            if (ScrollToPlugin) {
+                gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
+            } else {
+                gsap.registerPlugin(ScrollTrigger);
             }
-        }
-    }
-});
 
-// Touch/swipe support
-let touchStartX = 0;
-let touchEndX = 0;
+            // Active navigation sync via ScrollTrigger
+            sections.forEach((sec) => {
+                ScrollTrigger.create({
+                    trigger: sec,
+                    start: 'top 42%',
+                    end: 'bottom 42%',
+                    onEnter: () => setActiveNav(sec.id),
+                    onEnterBack: () => setActiveNav(sec.id)
+                });
+            });
 
-if (projectsSlider) {
-    projectsSlider.addEventListener('touchstart', (e) => {
-        touchStartX = e.changedTouches[0].screenX;
-    });
+            if (prefersReducedMotion()) return;
 
-    projectsSlider.addEventListener('touchend', (e) => {
-        touchEndX = e.changedTouches[0].screenX;
-        handleSwipe();
-    });
-}
+            // Hero entrance
+            gsap.from('[data-gsap="hero"]', {
+                y: 22,
+                opacity: 0,
+                duration: 0.7,
+                stagger: 0.08,
+                ease: 'power3.out',
+                clearProps: 'transform,opacity'
+            });
 
-function handleSwipe() {
-    const swipeThreshold = 50;
-    const diff = touchStartX - touchEndX;
-
-    if (Math.abs(diff) > swipeThreshold) {
-        if (diff > 0) {
-            nextSlide(); // Swipe left
-        } else {
-            prevSlide(); // Swipe right
-        }
-    }
-}
-
-// Initialize slider
-setTimeout(() => {
-    updateSlider();
-    // Make first card visible
-    if (projectCards[0]) {
-        projectCards[0].classList.add('visible');
-    }
-}, 100);
-
-// ========================================
-// Skills Slider
-// ========================================
-
-const skillsSlider = document.getElementById('skillsSlider');
-const skillsPrevBtn = document.getElementById('skillsPrevBtn');
-const skillsNextBtn = document.getElementById('skillsNextBtn');
-const skillsIndicators = document.querySelectorAll('[data-skills-slide]');
-const skillCategories = document.querySelectorAll('.skill-category');
-
-let currentSkillsSlide = 0;
-const totalSkillsSlides = skillCategories.length;
-
-function updateSkillsSlider() {
-    if (!skillCategories.length || !skillCategories[0]) return;
-    
-    const cardWidth = skillCategories[0].offsetWidth + 30; // card width + gap
-    if (cardWidth === 30) return; // Card not rendered yet
-    
-    const offset = -currentSkillsSlide * cardWidth;
-    skillsSlider.style.transform = `translateX(${offset}px)`;
-
-    // Update indicators
-    skillsIndicators.forEach((indicator, index) => {
-        indicator.classList.toggle('active', index === currentSkillsSlide);
-    });
-
-    // Update button states
-    if (skillsPrevBtn) {
-        skillsPrevBtn.style.opacity = currentSkillsSlide === 0 ? '0.5' : '1';
-        skillsPrevBtn.style.cursor = currentSkillsSlide === 0 ? 'not-allowed' : 'pointer';
-    }
-    if (skillsNextBtn) {
-        skillsNextBtn.style.opacity = currentSkillsSlide === totalSkillsSlides - 1 ? '0.5' : '1';
-        skillsNextBtn.style.cursor = currentSkillsSlide === totalSkillsSlides - 1 ? 'not-allowed' : 'pointer';
-    }
-}
-
-function goToSkillsSlide(slideIndex) {
-    if (slideIndex >= 0 && slideIndex < totalSkillsSlides) {
-        currentSkillsSlide = slideIndex;
-        updateSkillsSlider();
-    }
-}
-
-function nextSkillsSlide() {
-    if (currentSkillsSlide < totalSkillsSlides - 1) {
-        currentSkillsSlide++;
-        updateSkillsSlider();
-    }
-}
-
-function prevSkillsSlide() {
-    if (currentSkillsSlide > 0) {
-        currentSkillsSlide--;
-        updateSkillsSlider();
-    }
-}
-
-// Event listeners for skills slider
-if (skillsPrevBtn) skillsPrevBtn.addEventListener('click', prevSkillsSlide);
-if (skillsNextBtn) skillsNextBtn.addEventListener('click', nextSkillsSlide);
-
-skillsIndicators.forEach((indicator, index) => {
-    indicator.addEventListener('click', () => goToSkillsSlide(index));
-});
-
-// Keyboard navigation for skills slider
-document.addEventListener('keydown', (e) => {
-    const skillsSection = document.getElementById('skills');
-    if (skillsSection) {
-        const isInSkillsSection = skillsSection.getBoundingClientRect().top < window.innerHeight && 
-                                  skillsSection.getBoundingClientRect().bottom > 0;
-
-        if (isInSkillsSection) {
-            if (e.key === 'ArrowLeft') {
-                e.preventDefault();
-                prevSkillsSlide();
-            } else if (e.key === 'ArrowRight') {
-                e.preventDefault();
-                nextSkillsSlide();
+            // Hero Exploded View scroll-driven Z-axis separation
+            if (heroStage) {
+                ScrollTrigger.create({
+                    trigger: '#home',
+                    start: 'top top',
+                    end: 'bottom 30%',
+                    scrub: true,
+                    onUpdate: (self) => {
+                        if (isHeroExplodeLocked) return;
+                        const expVal = (0.25 + self.progress * 0.85).toFixed(3);
+                        heroStage.style.setProperty('--exp', expVal);
+                    }
+                });
             }
-        }
-    }
-});
 
-// Touch/swipe support for skills slider
-let touchStartXSkills = 0;
-let touchEndXSkills = 0;
-
-if (skillsSlider) {
-    skillsSlider.addEventListener('touchstart', (e) => {
-        touchStartXSkills = e.changedTouches[0].screenX;
-    });
-
-    skillsSlider.addEventListener('touchend', (e) => {
-        touchEndXSkills = e.changedTouches[0].screenX;
-        handleSkillsSwipe();
-    });
-}
-
-function handleSkillsSwipe() {
-    const swipeThreshold = 50;
-    const diff = touchStartXSkills - touchEndXSkills;
-
-    if (Math.abs(diff) > swipeThreshold) {
-        if (diff > 0) {
-            nextSkillsSlide(); // Swipe left
-        } else {
-            prevSkillsSlide(); // Swipe right
-        }
-    }
-}
-
-// Initialize skills slider
-setTimeout(() => {
-    updateSkillsSlider();
-    // Make first category visible
-    if (skillCategories[0]) {
-        skillCategories[0].classList.add('visible');
-    }
-}, 100);
-
-// ========================================
-// Photo Slider
-// ========================================
-
-const photoSlider = document.getElementById('photoSlider');
-const photoPrevBtn = document.getElementById('photoPrevBtn');
-const photoNextBtn = document.getElementById('photoNextBtn');
-const photoIndicators = document.querySelectorAll('[data-photo-slide]');
-const photoCards = document.querySelectorAll('.photo-card');
-
-let currentPhotoSlide = 0;
-const totalPhotoSlides = photoCards.length;
-let photoAutoSlideInterval;
-let isPhotoPaused = false;
-
-function updatePhotoSlider() {
-    if (!photoCards.length || !photoCards[0]) return;
-    
-    const cardWidth = photoCards[0].offsetWidth + 30; // card width + gap
-    if (cardWidth === 30) return; // Card not rendered yet
-    
-    const offset = -currentPhotoSlide * cardWidth;
-    photoSlider.style.transform = `translateX(${offset}px)`;
-
-    // Update indicators
-    photoIndicators.forEach((indicator, index) => {
-        indicator.classList.toggle('active', index === currentPhotoSlide);
-    });
-
-    // Make current card visible
-    photoCards.forEach((card, index) => {
-        card.classList.toggle('visible', index === currentPhotoSlide);
-    });
-
-    // Show/hide buttons based on total items
-    const shouldShowButtons = totalPhotoSlides > 3;
-    if (photoPrevBtn) {
-        photoPrevBtn.style.display = shouldShowButtons ? 'flex' : 'none';
-    }
-    if (photoNextBtn) {
-        photoNextBtn.style.display = shouldShowButtons ? 'flex' : 'none';
-    }
-}
-
-function goToPhotoSlide(slideIndex) {
-    if (slideIndex >= 0 && slideIndex < totalPhotoSlides) {
-        currentPhotoSlide = slideIndex;
-        updatePhotoSlider();
-    }
-}
-
-function nextPhotoSlide() {
-    currentPhotoSlide = (currentPhotoSlide + 1) % totalPhotoSlides; // Looping
-    updatePhotoSlider();
-}
-
-function prevPhotoSlide() {
-    currentPhotoSlide = (currentPhotoSlide - 1 + totalPhotoSlides) % totalPhotoSlides; // Looping
-    updatePhotoSlider();
-}
-
-function startPhotoAutoSlide() {
-    if (!isPhotoPaused) {
-        photoAutoSlideInterval = setInterval(() => {
-            nextPhotoSlide();
-        }, 3000); // Change slide every 3 seconds
-    }
-}
-
-function stopPhotoAutoSlide() {
-    clearInterval(photoAutoSlideInterval);
-}
-
-function pausePhotoAutoSlide() {
-    isPhotoPaused = true;
-    stopPhotoAutoSlide();
-}
-
-function resumePhotoAutoSlide() {
-    isPhotoPaused = false;
-    startPhotoAutoSlide();
-}
-
-// Event listeners for photo slider
-if (photoPrevBtn) {
-    photoPrevBtn.addEventListener('click', () => {
-        pausePhotoAutoSlide();
-        prevPhotoSlide();
-        setTimeout(resumePhotoAutoSlide, 5000); // Resume after 5 seconds
-    });
-}
-
-if (photoNextBtn) {
-    photoNextBtn.addEventListener('click', () => {
-        pausePhotoAutoSlide();
-        nextPhotoSlide();
-        setTimeout(resumePhotoAutoSlide, 5000); // Resume after 5 seconds
-    });
-}
-
-photoIndicators.forEach((indicator, index) => {
-    indicator.addEventListener('click', () => {
-        pausePhotoAutoSlide();
-        goToPhotoSlide(index);
-        setTimeout(resumePhotoAutoSlide, 5000); // Resume after 5 seconds
-    });
-});
-
-// Touch/swipe support for photo slider
-let touchStartXPhoto = 0;
-let touchEndXPhoto = 0;
-
-if (photoSlider) {
-    photoSlider.addEventListener('touchstart', (e) => {
-        touchStartXPhoto = e.changedTouches[0].screenX;
-        pausePhotoAutoSlide();
-    });
-
-    photoSlider.addEventListener('touchend', (e) => {
-        touchEndXPhoto = e.changedTouches[0].screenX;
-        handlePhotoSwipe();
-        setTimeout(resumePhotoAutoSlide, 5000); // Resume after 5 seconds
-    });
-}
-
-function handlePhotoSwipe() {
-    const swipeThreshold = 50;
-    const diff = touchStartXPhoto - touchEndXPhoto;
-
-    if (Math.abs(diff) > swipeThreshold) {
-        if (diff > 0) {
-            nextPhotoSlide(); // Swipe left
-        } else {
-            prevPhotoSlide(); // Swipe right
-        }
-    }
-}
-
-// Pause on hover
-if (photoSlider) {
-    photoSlider.addEventListener('mouseenter', pausePhotoAutoSlide);
-    photoSlider.addEventListener('mouseleave', resumePhotoAutoSlide);
-}
-
-// Initialize photo slider
-setTimeout(() => {
-    updatePhotoSlider();
-    startPhotoAutoSlide();
-}, 100);
-
-// ========================================
-// Video Slider
-// ========================================
-
-const videoSlider = document.getElementById('videoSlider');
-const videoPrevBtn = document.getElementById('videoPrevBtn');
-const videoNextBtn = document.getElementById('videoNextBtn');
-const videoIndicators = document.querySelectorAll('[data-video-slide]');
-const videoCards = document.querySelectorAll('.video-card');
-
-let currentVideoSlide = 0;
-const totalVideoSlides = videoCards.length;
-let videoAutoSlideInterval;
-let isVideoPaused = false;
-
-function updateVideoSlider() {
-    if (!videoCards.length || !videoCards[0]) return;
-    
-    const cardWidth = videoCards[0].offsetWidth + 30; // card width + gap
-    if (cardWidth === 30) return; // Card not rendered yet
-    
-    const offset = -currentVideoSlide * cardWidth;
-    videoSlider.style.transform = `translateX(${offset}px)`;
-
-    // Update indicators
-    videoIndicators.forEach((indicator, index) => {
-        indicator.classList.toggle('active', index === currentVideoSlide);
-    });
-
-    // Make current card visible
-    videoCards.forEach((card, index) => {
-        card.classList.toggle('visible', index === currentVideoSlide);
-    });
-
-    // Show/hide buttons based on total items
-    const shouldShowButtons = totalVideoSlides > 3;
-    if (videoPrevBtn) {
-        videoPrevBtn.style.display = shouldShowButtons ? 'flex' : 'none';
-    }
-    if (videoNextBtn) {
-        videoNextBtn.style.display = shouldShowButtons ? 'flex' : 'none';
-    }
-}
-
-function goToVideoSlide(slideIndex) {
-    if (slideIndex >= 0 && slideIndex < totalVideoSlides) {
-        currentVideoSlide = slideIndex;
-        updateVideoSlider();
-    }
-}
-
-function nextVideoSlide() {
-    currentVideoSlide = (currentVideoSlide + 1) % totalVideoSlides; // Looping
-    updateVideoSlider();
-}
-
-function prevVideoSlide() {
-    currentVideoSlide = (currentVideoSlide - 1 + totalVideoSlides) % totalVideoSlides; // Looping
-    updateVideoSlider();
-}
-
-function startVideoAutoSlide() {
-    if (!isVideoPaused) {
-        videoAutoSlideInterval = setInterval(() => {
-            nextVideoSlide();
-        }, 4000); // Change slide every 4 seconds
-    }
-}
-
-function stopVideoAutoSlide() {
-    clearInterval(videoAutoSlideInterval);
-}
-
-function pauseVideoAutoSlide() {
-    isVideoPaused = true;
-    stopVideoAutoSlide();
-}
-
-function resumeVideoAutoSlide() {
-    isVideoPaused = false;
-    startVideoAutoSlide();
-}
-
-// Event listeners for video slider
-if (videoPrevBtn) {
-    videoPrevBtn.addEventListener('click', () => {
-        pauseVideoAutoSlide();
-        prevVideoSlide();
-        setTimeout(resumeVideoAutoSlide, 5000); // Resume after 5 seconds
-    });
-}
-
-if (videoNextBtn) {
-    videoNextBtn.addEventListener('click', () => {
-        pauseVideoAutoSlide();
-        nextVideoSlide();
-        setTimeout(resumeVideoAutoSlide, 5000); // Resume after 5 seconds
-    });
-}
-
-videoIndicators.forEach((indicator, index) => {
-    indicator.addEventListener('click', () => {
-        pauseVideoAutoSlide();
-        goToVideoSlide(index);
-        setTimeout(resumeVideoAutoSlide, 5000); // Resume after 5 seconds
-    });
-});
-
-// Touch/swipe support for video slider
-let touchStartXVideo = 0;
-let touchEndXVideo = 0;
-
-if (videoSlider) {
-    videoSlider.addEventListener('touchstart', (e) => {
-        touchStartXVideo = e.changedTouches[0].screenX;
-        pauseVideoAutoSlide();
-    });
-
-    videoSlider.addEventListener('touchend', (e) => {
-        touchEndXVideo = e.changedTouches[0].screenX;
-        handleVideoSwipe();
-        setTimeout(resumeVideoAutoSlide, 5000); // Resume after 5 seconds
-    });
-}
-
-function handleVideoSwipe() {
-    const swipeThreshold = 50;
-    const diff = touchStartXVideo - touchEndXVideo;
-
-    if (Math.abs(diff) > swipeThreshold) {
-        if (diff > 0) {
-            nextVideoSlide(); // Swipe left
-        } else {
-            prevVideoSlide(); // Swipe right
-        }
-    }
-}
-
-// Pause on hover
-if (videoSlider) {
-    videoSlider.addEventListener('mouseenter', pauseVideoAutoSlide);
-    videoSlider.addEventListener('mouseleave', resumeVideoAutoSlide);
-}
-
-// Initialize video slider
-setTimeout(() => {
-    updateVideoSlider();
-    startVideoAutoSlide();
-}, 100);
-
-// ========================================
-// Logo Design Slider
-// ========================================
-
-const logoSlider = document.getElementById('logoSlider');
-const logoPrevBtn = document.getElementById('logoPrevBtn');
-const logoNextBtn = document.getElementById('logoNextBtn');
-const logoIndicators = document.querySelectorAll('[data-logo-slide]');
-const logoCards = document.querySelectorAll('.logo-card');
-
-let currentLogoSlide = 0;
-const totalLogoSlides = logoCards.length;
-let logoAutoSlideInterval;
-let isLogoPaused = false;
-
-function updateLogoSlider() {
-    if (!logoCards.length || !logoCards[0]) return;
-    
-    const cardWidth = logoCards[0].offsetWidth + 30; // card width + gap
-    if (cardWidth === 30) return; // Card not rendered yet
-    
-    const offset = -currentLogoSlide * cardWidth;
-    logoSlider.style.transform = `translateX(${offset}px)`;
-
-    // Update indicators
-    logoIndicators.forEach((indicator, index) => {
-        indicator.classList.toggle('active', index === currentLogoSlide);
-    });
-
-    // Make current card visible
-    logoCards.forEach((card, index) => {
-        card.classList.toggle('visible', index === currentLogoSlide);
-    });
-
-    // Show/hide buttons based on total items
-    const shouldShowButtons = totalLogoSlides > 3;
-    if (logoPrevBtn) {
-        logoPrevBtn.style.display = shouldShowButtons ? 'flex' : 'none';
-    }
-    if (logoNextBtn) {
-        logoNextBtn.style.display = shouldShowButtons ? 'flex' : 'none';
-    }
-}
-
-function goToLogoSlide(slideIndex) {
-    if (slideIndex >= 0 && slideIndex < totalLogoSlides) {
-        currentLogoSlide = slideIndex;
-        updateLogoSlider();
-    }
-}
-
-function nextLogoSlide() {
-    currentLogoSlide = (currentLogoSlide + 1) % totalLogoSlides; // Looping
-    updateLogoSlider();
-}
-
-function prevLogoSlide() {
-    currentLogoSlide = (currentLogoSlide - 1 + totalLogoSlides) % totalLogoSlides; // Looping
-    updateLogoSlider();
-}
-
-function startLogoAutoSlide() {
-    if (!isLogoPaused) {
-        logoAutoSlideInterval = setInterval(() => {
-            nextLogoSlide();
-        }, 3500); // Change slide every 3.5 seconds
-    }
-}
-
-function stopLogoAutoSlide() {
-    clearInterval(logoAutoSlideInterval);
-}
-
-function pauseLogoAutoSlide() {
-    isLogoPaused = true;
-    stopLogoAutoSlide();
-}
-
-function resumeLogoAutoSlide() {
-    isLogoPaused = false;
-    startLogoAutoSlide();
-}
-
-// Event listeners for logo slider
-if (logoPrevBtn) {
-    logoPrevBtn.addEventListener('click', () => {
-        pauseLogoAutoSlide();
-        prevLogoSlide();
-        setTimeout(resumeLogoAutoSlide, 5000); // Resume after 5 seconds
-    });
-}
-
-if (logoNextBtn) {
-    logoNextBtn.addEventListener('click', () => {
-        pauseLogoAutoSlide();
-        nextLogoSlide();
-        setTimeout(resumeLogoAutoSlide, 5000); // Resume after 5 seconds
-    });
-}
-
-logoIndicators.forEach((indicator, index) => {
-    indicator.addEventListener('click', () => {
-        pauseLogoAutoSlide();
-        goToLogoSlide(index);
-        setTimeout(resumeLogoAutoSlide, 5000); // Resume after 5 seconds
-    });
-});
-
-// Touch/swipe support for logo slider
-let touchStartXLogo = 0;
-let touchEndXLogo = 0;
-
-if (logoSlider) {
-    logoSlider.addEventListener('touchstart', (e) => {
-        touchStartXLogo = e.changedTouches[0].screenX;
-        pauseLogoAutoSlide();
-    });
-
-    logoSlider.addEventListener('touchend', (e) => {
-        touchEndXLogo = e.changedTouches[0].screenX;
-        handleLogoSwipe();
-        setTimeout(resumeLogoAutoSlide, 5000); // Resume after 5 seconds
-    });
-}
-
-function handleLogoSwipe() {
-    const swipeThreshold = 50;
-    const diff = touchStartXLogo - touchEndXLogo;
-
-    if (Math.abs(diff) > swipeThreshold) {
-        if (diff > 0) {
-            nextLogoSlide(); // Swipe left
-        } else {
-            prevLogoSlide(); // Swipe right
-        }
-    }
-}
-
-// Pause on hover
-if (logoSlider) {
-    logoSlider.addEventListener('mouseenter', pauseLogoAutoSlide);
-    logoSlider.addEventListener('mouseleave', resumeLogoAutoSlide);
-}
-
-// Add click listener to logo title to open logo gallery modal
-const logoTitle = document.getElementById('logoTitle');
-if (logoTitle) {
-    logoTitle.style.cursor = 'pointer';
-    logoTitle.addEventListener('click', (e) => {
-        e.preventDefault();
-        openLogoModal();
-    });
-}
-
-// Add click listeners to logo cards to show individual fullscreen logos
-document.querySelectorAll('.logo-card').forEach((card, index) => {
-    card.style.cursor = 'pointer';
-    card.addEventListener('click', (e) => {
-        e.preventDefault();
-        // Stop auto-slide when user clicks on logo
-        pauseLogoAutoSlide();
-        // Get logo source from card
-        const img = card.querySelector('img');
-        if (img) {
-            const logoSrc = img.src;
-            const logoAlt = img.alt;
-            viewLogoInFullscreen(logoSrc, logoAlt);
-        }
-    });
-});
-
-// Initialize logo slider
-setTimeout(() => {
-    updateLogoSlider();
-    startLogoAutoSlide();
-}, 100);
-
-// ========================================
-// Initialize
-// ========================================
-
-// Ensure we start at top
-if (mainContent) {
-    mainContent.scrollTop = 0;
-}
-window.scrollTo(0, 0);
-
-// Trigger initial animations
-setTimeout(() => {
-    document.querySelectorAll('.section-header').forEach(el => {
-        el.classList.add('visible');
-    });
-}, 200);
-
-// ========================================
-// Modal Gallery Functionality
-// ========================================
-
-const photoModal = document.getElementById('photoModal');
-const videoModal = document.getElementById('videoModal');
-const logoModal = document.getElementById('logoModal');
-const photoModalClose = document.getElementById('photoModalClose');
-const videoModalClose = document.getElementById('videoModalClose');
-const logoModalClose = document.getElementById('logoModalClose');
-const photoGalleryGrid = document.getElementById('photoGalleryGrid');
-const videoGalleryGrid = document.getElementById('videoGalleryGrid');
-const logoGalleryGrid = document.getElementById('logoGalleryGrid');
-
-// Photo, video, and logo data from galery folders
-const photoFiles = [
-    '1foto.jpg', '2foto.jpg', '3foto.jpg', '4foto.jpg', '5foto.jpg',
-    '6foto.jpg', '7foto.jpg', '8foto.jpg', '9foto.jpg', '10foto.jpg',
-    '11foto.jpeg', '12foto.jpg', '13foto.jpg'
-];
-
-const videoFiles = [
-    'video1.mp4', 'video2.mp4', 'video3.mp4'
-];
-
-const logoFiles = [
-    'marfiki_1.png', 'hirevista.png', 'e-gedung.png', 'speranzs.jpg'
-];
-
-// Open photo modal
-function openPhotoModal() {
-    photoModal.classList.add('active');
-    loadPhotoGallery();
-    document.body.style.overflow = 'hidden';
-}
-
-// Open video modal
-function openVideoModal() {
-    videoModal.classList.add('active');
-    loadVideoGallery();
-    document.body.style.overflow = 'hidden';
-}
-
-// Open logo modal
-function openLogoModal() {
-    logoModal.classList.add('active');
-    loadLogoGallery();
-    document.body.style.overflow = 'hidden';
-}
-
-// Close modals
-function closeModal(modal) {
-    modal.classList.remove('active');
-    document.body.style.overflow = '';
-}
-
-// Expose modal functions globally for onclick handlers
-window.openPhotoModal = openPhotoModal;
-window.openVideoModal = openVideoModal;
-window.openLogoModal = openLogoModal;
-
-// Load photo gallery
-function loadPhotoGallery() {
-    photoGalleryGrid.innerHTML = '';
-    
-    photoFiles.forEach((filename, index) => {
-        const galleryItem = document.createElement('div');
-        galleryItem.className = 'gallery-item';
-        galleryItem.innerHTML = `
-            <img src="galery/photo/${filename}" alt="Photo ${index + 1}" loading="lazy">
-        `;
-        
-        galleryItem.addEventListener('click', () => {
-            viewPhotoInFullscreen(`galery/photo/${filename}`, `Photo ${index + 1}`);
-        });
-        
-        photoGalleryGrid.appendChild(galleryItem);
-    });
-}
-
-// Load video gallery
-function loadVideoGallery() {
-    videoGalleryGrid.innerHTML = '';
-    
-    videoFiles.forEach((filename, index) => {
-        const galleryItem = document.createElement('div');
-        galleryItem.className = 'video-gallery-item';
-        galleryItem.innerHTML = `
-            <video controls preload="metadata">
-                <source src="galery/video/${filename}" type="video/mp4">
-                Your browser does not support the video tag.
-            </video>
-            <div class="video-overlay-icon">
-                <i class="fas fa-play"></i>
-            </div>
-        `;
-        
-        videoGalleryGrid.appendChild(galleryItem);
-    });
-}
-
-// Load logo gallery
-function loadLogoGallery() {
-    logoGalleryGrid.innerHTML = '';
-    
-    logoFiles.forEach((filename, index) => {
-        const galleryItem = document.createElement('div');
-        galleryItem.className = 'gallery-item';
-        galleryItem.innerHTML = `
-            <img src="galery/logo/${filename}" alt="Logo ${index + 1}" loading="lazy">
-        `;
-        
-        galleryItem.addEventListener('click', () => {
-            viewLogoInFullscreen(`galery/logo/${filename}`, `Logo ${index + 1}`);
-        });
-        
-        logoGalleryGrid.appendChild(galleryItem);
-    });
-}
-
-// View photo in fullscreen
-function viewPhotoInFullscreen(src, title) {
-    const fullscreenOverlay = document.createElement('div');
-    fullscreenOverlay.style.cssText = `
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background: rgba(0, 0, 0, 0.95);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        z-index: 200000;
-        cursor: pointer;
-    `;
-    
-    const img = document.createElement('img');
-    img.src = src;
-    img.alt = title;
-    img.style.cssText = `
-        max-width: 90vw;
-        max-height: 90vh;
-        object-fit: contain;
-        border-radius: 10px;
-        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
-    `;
-    
-    fullscreenOverlay.appendChild(img);
-    document.body.appendChild(fullscreenOverlay);
-    
-    fullscreenOverlay.addEventListener('click', () => {
-        document.body.removeChild(fullscreenOverlay);
-    });
-    
-    // Close on Escape key
-    const handleEscape = (e) => {
-        if (e.key === 'Escape') {
-            document.body.removeChild(fullscreenOverlay);
-            document.removeEventListener('keydown', handleEscape);
-        }
-    };
-    document.addEventListener('keydown', handleEscape);
-}
-
-// View video in fullscreen
-function viewVideoInFullscreen(src, title) {
-    const fullscreenOverlay = document.createElement('div');
-    fullscreenOverlay.style.cssText = `
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background: rgba(0, 0, 0, 0.95);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        z-index: 200000;
-        cursor: pointer;
-    `;
-    
-    const video = document.createElement('video');
-    video.src = src;
-    video.controls = true;
-    video.autoplay = true;
-    video.style.cssText = `
-        max-width: 90vw;
-        max-height: 90vh;
-        object-fit: contain;
-        border-radius: 10px;
-        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
-    `;
-    
-    fullscreenOverlay.appendChild(video);
-    document.body.appendChild(fullscreenOverlay);
-    
-    // Stop video when clicking outside
-    fullscreenOverlay.addEventListener('click', (e) => {
-        if (e.target === fullscreenOverlay) {
-            video.pause();
-            document.body.removeChild(fullscreenOverlay);
-        }
-    });
-    
-    // Close on Escape key
-    const handleEscape = (e) => {
-        if (e.key === 'Escape') {
-            video.pause();
-            document.body.removeChild(fullscreenOverlay);
-            document.removeEventListener('keydown', handleEscape);
-        }
-    };
-    document.addEventListener('keydown', handleEscape);
-}
-
-// View logo in fullscreen
-function viewLogoInFullscreen(src, title) {
-    const fullscreenOverlay = document.createElement('div');
-    fullscreenOverlay.style.cssText = `
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background: rgba(0, 0, 0, 0.95);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        z-index: 200000;
-        cursor: pointer;
-    `;
-    
-    const img = document.createElement('img');
-    img.src = src;
-    img.alt = title;
-    img.style.cssText = `
-        max-width: 80vw;
-        max-height: 80vh;
-        object-fit: contain;
-        border-radius: 10px;
-        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
-    `;
-    
-    fullscreenOverlay.appendChild(img);
-    document.body.appendChild(fullscreenOverlay);
-    
-    fullscreenOverlay.addEventListener('click', () => {
-        document.body.removeChild(fullscreenOverlay);
-    });
-    
-    // Close on Escape key
-    const handleEscape = (e) => {
-        if (e.key === 'Escape') {
-            document.body.removeChild(fullscreenOverlay);
-            document.removeEventListener('keydown', handleEscape);
-        }
-    };
-    document.addEventListener('keydown', handleEscape);
-}
-
-// Event listeners for modal controls
-if (photoModalClose && photoModal) {
-    photoModalClose.addEventListener('click', () => closeModal(photoModal));
-}
-if (videoModalClose && videoModal) {
-    videoModalClose.addEventListener('click', () => closeModal(videoModal));
-}
-if (logoModalClose && logoModal) {
-    logoModalClose.addEventListener('click', () => closeModal(logoModal));
-}
-
-// Close modal when clicking outside
-if (photoModal) {
-    photoModal.addEventListener('click', (e) => {
-        if (e.target === photoModal) {
-            closeModal(photoModal);
-        }
-    });
-}
-
-if (videoModal) {
-    videoModal.addEventListener('click', (e) => {
-        if (e.target === videoModal) {
-            closeModal(videoModal);
-        }
-    });
-}
-
-if (logoModal) {
-    logoModal.addEventListener('click', (e) => {
-        if (e.target === logoModal) {
-            closeModal(logoModal);
-        }
-    });
-}
-
-// Close modal on Escape key
-document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-        if (photoModal && photoModal.classList.contains('active')) {
-            closeModal(photoModal);
-        }
-        if (videoModal && videoModal.classList.contains('active')) {
-            closeModal(videoModal);
-        }
-        if (logoModal && logoModal.classList.contains('active')) {
-            closeModal(logoModal);
-        }
-    }
-});
-
-// ========================================
-// Read More Functionality
-// ========================================
-
-const detailModal = document.getElementById('detailModal');
-const detailModalClose = document.getElementById('detailModalClose');
-const detailModalTitle = document.getElementById('detailModalTitle');
-const detailModalSubtitle = document.getElementById('detailModalSubtitle');
-const detailModalDescription = document.getElementById('detailModalDescription');
-
-function openDetailModal(title, subtitle, description) {
-    if (detailModalTitle) detailModalTitle.textContent = title || 'Detail';
-    if (detailModalSubtitle) detailModalSubtitle.textContent = subtitle || '';
-    if (detailModalDescription) detailModalDescription.textContent = description || '';
-    if (detailModal) {
-        detailModal.classList.add('active');
-        document.body.style.overflow = 'hidden';
-    }
-}
-
-function closeDetailModal() {
-    if (detailModal) {
-        detailModal.classList.remove('active');
-        document.body.style.overflow = '';
-    }
-}
-
-if (detailModalClose && detailModal) {
-    detailModalClose.addEventListener('click', closeDetailModal);
-}
-
-if (detailModal) {
-    detailModal.addEventListener('click', (e) => {
-        if (e.target === detailModal) closeDetailModal();
-    });
-}
-
-document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && detailModal && detailModal.classList.contains('active')) {
-        closeDetailModal();
-    }
-});
-
-function addReadMoreButtons() {
-    const isMobile = window.innerWidth <= 768;
-
-    // Experience timeline items
-    document.querySelectorAll('.timeline-item').forEach(item => {
-        const desc = item.querySelector('.timeline-description');
-        const titleEl = item.querySelector('.timeline-title');
-        const companyEl = item.querySelector('.timeline-company');
-        if (!desc || !titleEl) return;
-
-        const textLength = desc.textContent.trim().length;
-        if (!isMobile && textLength <= 180) return;
-
-        // Remove existing button to avoid duplicates
-        const existingBtn = item.querySelector('.read-more-btn');
-        if (existingBtn) existingBtn.remove();
-
-        const btn = document.createElement('button');
-        btn.className = 'read-more-btn';
-        btn.innerHTML = 'Lihat Selengkapnya <i class="fas fa-chevron-right"></i>';
-        btn.type = 'button';
-        btn.addEventListener('click', () => {
-            openDetailModal(titleEl.textContent, companyEl ? companyEl.textContent : '', desc.textContent.trim());
+            // Editorial section reveal batch
+            const revealEls = document.querySelectorAll('[data-reveal]');
+            if (revealEls.length) {
+                gsap.set(revealEls, { opacity: 0, y: 24 });
+                ScrollTrigger.batch(revealEls, {
+                    start: 'top 88%',
+                    once: true,
+                    onEnter: (batch) => {
+                        gsap.to(batch, {
+                            opacity: 1,
+                            y: 0,
+                            duration: 0.65,
+                            stagger: 0.07,
+                            ease: 'power3.out',
+                            clearProps: 'transform,opacity'
+                        });
+                    }
+                });
+            }
+
+            // Refresh ScrollTrigger after fonts and full layout settle
+            if (document.fonts && document.fonts.ready) {
+                document.fonts.ready.then(() => ScrollTrigger.refresh());
+            }
+            window.addEventListener('load', () => ScrollTrigger.refresh());
+        };
+
+        initGSAP();
+
+        // =====================================================================
+        // 5. Filterable Experience & Creative Archive (View Transitions API)
+        // =====================================================================
+        const expFilterBtns = document.querySelectorAll('[data-exp-filter]');
+        const expRows = document.querySelectorAll('.exp-row');
+
+        expFilterBtns.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const filter = btn.getAttribute('data-exp-filter');
+                runViewTransition(() => {
+                    expFilterBtns.forEach((b) => {
+                        const isActive = b === btn;
+                        b.classList.toggle('active', isActive);
+                        b.setAttribute('aria-selected', String(isActive));
+                    });
+                    expRows.forEach((row) => {
+                        const cat = row.getAttribute('data-exp-category');
+                        row.hidden = filter !== 'all' && cat !== filter;
+                    });
+                });
+                if (window.ScrollTrigger) {
+                    setTimeout(() => window.ScrollTrigger.refresh(), 280);
+                }
+            });
         });
 
-        desc.parentNode.insertBefore(btn, desc.nextSibling);
-    });
+        const creativeFilterBtns = document.querySelectorAll('[data-creative-filter]');
+        const creativeCards = document.querySelectorAll('.creative-card');
 
+        creativeFilterBtns.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const filter = btn.getAttribute('data-creative-filter');
+                runViewTransition(() => {
+                    creativeFilterBtns.forEach((b) => {
+                        const isActive = b === btn;
+                        b.classList.toggle('active', isActive);
+                        b.setAttribute('aria-selected', String(isActive));
+                    });
+                    creativeCards.forEach((card) => {
+                        const type = card.getAttribute('data-creative-type');
+                        card.hidden = filter !== 'all' && type !== filter;
+                    });
+                });
+                if (window.ScrollTrigger) {
+                    setTimeout(() => window.ScrollTrigger.refresh(), 280);
+                }
+            });
+        });
 
-}
+        // =====================================================================
+        // 6. Accessible Lightbox & Detail Modals (DOM createElement)
+        // =====================================================================
+        const mediaModal = document.getElementById('mediaModal');
+        const mediaModalClose = document.getElementById('mediaModalClose');
+        const mediaModalPrev = document.getElementById('mediaModalPrev');
+        const mediaModalNext = document.getElementById('mediaModalNext');
+        const mediaModalCounter = document.getElementById('mediaModalCounter');
+        const mediaModalTitle = document.getElementById('mediaModalTitle');
+        const mediaModalCaption = document.getElementById('mediaModalCaption');
+        const mediaModalStage = document.getElementById('mediaModalStage');
 
-addReadMoreButtons();
+        const detailModal = document.getElementById('detailModal');
+        const detailModalClose = document.getElementById('detailModalClose');
+        const detailModalDate = document.getElementById('detailModalDate');
+        const detailModalTitle = document.getElementById('detailModalTitle');
+        const detailModalSubtitle = document.getElementById('detailModalSubtitle');
+        const detailModalNotice = document.getElementById('detailModalNotice');
+        const detailModalNoticeText = document.getElementById('detailModalNoticeText');
+        const detailModalDescription = document.getElementById('detailModalDescription');
 
-// Re-evaluate buttons on resize
-let resizeTimer;
-window.addEventListener('resize', () => {
-    clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(addReadMoreButtons, 250);
-});
+        let activeModal = null;
+        let lastTriggerEl = null;
+        let activeTransitionSource = null;
+        let currentLightboxItems = [];
+        let currentLightboxIndex = -1;
 
-// Add click listeners to section titles to open gallery modals
-const photographyTitle = document.getElementById('photographyTitle');
-const videoTitle = document.getElementById('videoTitle');
+        const clearTransitionNames = () => {
+            if (activeTransitionSource) {
+                activeTransitionSource.style.viewTransitionName = '';
+                activeTransitionSource = null;
+            }
+            if (mediaModalStage) {
+                mediaModalStage.style.viewTransitionName = '';
+            }
+        };
 
-if (photographyTitle) {
-    photographyTitle.style.cursor = 'pointer';
-    photographyTitle.addEventListener('click', (e) => {
-        e.preventDefault();
-        openPhotoModal();
-    });
-}
+        const renderLightboxContent = (triggerBtn) => {
+            const type = triggerBtn.getAttribute('data-media-type');
+            const src = triggerBtn.getAttribute('data-media-src');
+            const title = triggerBtn.getAttribute('data-media-title') || '';
+            const caption = triggerBtn.getAttribute('data-media-caption') || '';
+            if (!src || !mediaModalStage) return;
 
-if (videoTitle) {
-    videoTitle.style.cursor = 'pointer';
-    videoTitle.addEventListener('click', (e) => {
-        e.preventDefault();
-        openVideoModal();
-    });
-}
+            const existingVideo = mediaModalStage.querySelector('video');
+            if (existingVideo) existingVideo.pause();
 
-// Add click listeners to photo cards to show individual fullscreen photos
-document.querySelectorAll('.photo-card').forEach((card, index) => {
-    card.style.cursor = 'pointer';
-    card.addEventListener('click', (e) => {
-        e.preventDefault();
-        // Stop auto-slide when user clicks on photo
-        pausePhotoAutoSlide();
-        // Get photo source from card
-        const img = card.querySelector('img');
-        if (img) {
-            const photoSrc = img.src;
-            const photoAlt = img.alt;
-            viewPhotoInFullscreen(photoSrc, photoAlt);
+            mediaModalTitle.textContent = title;
+            mediaModalCaption.textContent = caption;
+            if (mediaModalCounter) {
+                if (currentLightboxItems.length > 1) {
+                    const num = String(currentLightboxIndex + 1).padStart(2, '0');
+                    const total = String(currentLightboxItems.length).padStart(2, '0');
+                    mediaModalCounter.textContent = `${num} / ${total}`;
+                    mediaModalCounter.hidden = false;
+                } else {
+                    mediaModalCounter.textContent = '';
+                    mediaModalCounter.hidden = true;
+                }
+            }
+
+            const hasMultiple = currentLightboxItems.length > 1;
+            if (mediaModalPrev) mediaModalPrev.hidden = !hasMultiple;
+            if (mediaModalNext) mediaModalNext.hidden = !hasMultiple;
+
+            mediaModalStage.replaceChildren();
+
+            if (type === 'video') {
+                const videoEl = document.createElement('video');
+                videoEl.controls = true;
+                videoEl.autoplay = true;
+                videoEl.playsInline = true;
+                const sourceEl = document.createElement('source');
+                sourceEl.src = src;
+                sourceEl.type = 'video/mp4';
+                videoEl.appendChild(sourceEl);
+                mediaModalStage.appendChild(videoEl);
+            } else {
+                const imgEl = document.createElement('img');
+                imgEl.src = src;
+                imgEl.alt = title;
+                imgEl.decoding = 'async';
+                mediaModalStage.appendChild(imgEl);
+            }
+        };
+
+        const openMediaModal = (triggerBtn) => {
+            if (!mediaModal || !mediaModalStage) return;
+            const src = triggerBtn.getAttribute('data-media-src');
+            if (!src) return;
+
+            const group = triggerBtn.getAttribute('data-gallery-group');
+            if (group) {
+                currentLightboxItems = Array.from(
+                    document.querySelectorAll(`[data-gallery-group="${group}"]`)
+                ).filter((btn) => !btn.closest('[hidden]'));
+                currentLightboxIndex = Math.max(0, currentLightboxItems.indexOf(triggerBtn));
+            } else {
+                currentLightboxItems = [triggerBtn];
+                currentLightboxIndex = 0;
+            }
+
+            lastTriggerEl = triggerBtn;
+            const sourceVisual = triggerBtn.querySelector('img, video');
+
+            clearTransitionNames();
+            if (sourceVisual && !prefersReducedMotion()) {
+                activeTransitionSource = sourceVisual;
+                sourceVisual.style.viewTransitionName = 'active-media';
+            }
+
+            const renderModal = () => {
+                if (sourceVisual) {
+                    sourceVisual.style.viewTransitionName = '';
+                }
+                renderLightboxContent(triggerBtn);
+                if (!prefersReducedMotion()) {
+                    mediaModalStage.style.viewTransitionName = 'active-media';
+                }
+                mediaModal.hidden = false;
+                activeModal = mediaModal;
+                document.body.style.overflow = 'hidden';
+            };
+
+            const vt = runViewTransition(renderModal);
+            const onDone = () => {
+                if (mediaModalStage) mediaModalStage.style.viewTransitionName = '';
+                if (mediaModalClose) mediaModalClose.focus();
+            };
+
+            if (vt && vt.finished) {
+                vt.finished.finally(onDone);
+            } else {
+                onDone();
+            }
+        };
+
+        const stepMediaModal = (delta) => {
+            if (activeModal !== mediaModal || currentLightboxItems.length <= 1) return;
+            currentLightboxIndex =
+                (currentLightboxIndex + delta + currentLightboxItems.length) %
+                currentLightboxItems.length;
+            const nextTrigger = currentLightboxItems[currentLightboxIndex];
+            lastTriggerEl = nextTrigger;
+            runViewTransition(() => {
+                renderLightboxContent(nextTrigger);
+            });
+        };
+
+        const closeMediaModal = () => {
+            if (!mediaModal || mediaModal.hidden) return;
+            const videoEl = mediaModalStage ? mediaModalStage.querySelector('video') : null;
+            if (videoEl) {
+                videoEl.pause();
+            }
+
+            const sourceVisual = lastTriggerEl ? lastTriggerEl.querySelector('img, video') : null;
+            if (!prefersReducedMotion() && mediaModalStage) {
+                mediaModalStage.style.viewTransitionName = 'active-media';
+            }
+
+            const vt = runViewTransition(() => {
+                if (mediaModalStage) {
+                    mediaModalStage.style.viewTransitionName = '';
+                    mediaModalStage.replaceChildren();
+                }
+                mediaModal.hidden = true;
+                activeModal = null;
+                document.body.style.overflow = '';
+                if (sourceVisual && !prefersReducedMotion()) {
+                    sourceVisual.style.viewTransitionName = 'active-media';
+                    activeTransitionSource = sourceVisual;
+                }
+            });
+
+            const onDone = () => {
+                clearTransitionNames();
+                if (lastTriggerEl && typeof lastTriggerEl.focus === 'function') {
+                    lastTriggerEl.focus();
+                }
+                lastTriggerEl = null;
+            };
+
+            if (vt && vt.finished) {
+                vt.finished.finally(onDone);
+            } else {
+                onDone();
+            }
+        };
+
+        document.querySelectorAll('[data-media-src]').forEach((btn) => {
+            btn.addEventListener('click', () => openMediaModal(btn));
+        });
+
+        if (mediaModalPrev) {
+            mediaModalPrev.addEventListener('click', () => stepMediaModal(-1));
         }
-    });
-});
 
-// Add click listeners to video cards to show individual fullscreen videos
-document.querySelectorAll('.video-card').forEach((card, index) => {
-    card.style.cursor = 'pointer';
-    card.addEventListener('click', (e) => {
-        e.preventDefault();
-        // Stop auto-slide when user clicks on video
-        pauseVideoAutoSlide();
-        // Get video source from card
-        const video = card.querySelector('video');
-        if (video) {
-            const videoSrc = video.querySelector('source').src;
-            viewVideoInFullscreen(videoSrc, `Video ${index + 1}`);
+        if (mediaModalNext) {
+            mediaModalNext.addEventListener('click', () => stepMediaModal(1));
         }
-    });
-});
 
-// Update section IDs array for keyboard navigation
-const sectionIds = ['home', 'about', 'experience', 'skills', 'projects', 'creative-project', 'contact'];
+        if (mediaModalClose) {
+            mediaModalClose.addEventListener('click', closeMediaModal);
+        }
 
-// ========================================
-// Creative Project Sliders
-// ========================================
+        if (mediaModal) {
+            mediaModal.addEventListener('click', (e) => {
+                if (e.target === mediaModal) closeMediaModal();
+            });
+        }
 
-function setupCreativeSlider(config) {
-    const { sliderId, prevBtnId, nextBtnId, indicatorsId, itemSelector, type } = config;
+        // Detail Modal for Experience & Project Items
+        const openDetailModal = (keyPrefix, triggerBtn) => {
+            if (!detailModal) return;
+            lastTriggerEl = triggerBtn;
+            const noticeKey = triggerBtn ? triggerBtn.getAttribute('data-detail-notice') : '';
 
-    const slider = document.getElementById(sliderId);
-    const prevBtn = document.getElementById(prevBtnId);
-    const nextBtn = document.getElementById(nextBtnId);
-    const indicatorsContainer = document.getElementById(indicatorsId);
-    const items = document.querySelectorAll(itemSelector);
+            const vt = runViewTransition(() => {
+                detailModalDate.textContent = t(`${keyPrefix}-date`);
+                detailModalTitle.textContent = t(`${keyPrefix}-title`);
+                detailModalSubtitle.textContent = t(`${keyPrefix}-company`);
+                detailModalDescription.textContent = t(`${keyPrefix}-desc`);
 
-    const totalItems = items.length;
+                if (detailModalNotice && detailModalNoticeText) {
+                    if (noticeKey && t(noticeKey)) {
+                        detailModalNoticeText.textContent = t(noticeKey);
+                        detailModalNotice.hidden = false;
+                    } else {
+                        detailModalNoticeText.textContent = '';
+                        detailModalNotice.hidden = true;
+                    }
+                }
 
-    // Click individual item → fullscreen popup
-    items.forEach((item, index) => {
-        item.addEventListener('click', (e) => {
-            if (item.dataset.swiped === 'true') {
-                item.dataset.swiped = '';
+                detailModal.hidden = false;
+                activeModal = detailModal;
+                document.body.style.overflow = 'hidden';
+            });
+
+            const onDone = () => {
+                if (detailModalClose) detailModalClose.focus();
+            };
+            if (vt && vt.finished) {
+                vt.finished.finally(onDone);
+            } else {
+                onDone();
+            }
+        };
+
+        const closeDetailModal = () => {
+            if (!detailModal || detailModal.hidden) return;
+            const vt = runViewTransition(() => {
+                detailModal.hidden = true;
+                if (detailModalNotice) detailModalNotice.hidden = true;
+                activeModal = null;
+                document.body.style.overflow = '';
+            });
+            const onDone = () => {
+                if (lastTriggerEl && typeof lastTriggerEl.focus === 'function') {
+                    lastTriggerEl.focus();
+                }
+                lastTriggerEl = null;
+            };
+            if (vt && vt.finished) {
+                vt.finished.finally(onDone);
+            } else {
+                onDone();
+            }
+        };
+
+        document.querySelectorAll('[data-detail-trigger]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const keyPrefix = btn.getAttribute('data-detail-trigger');
+                if (keyPrefix) openDetailModal(keyPrefix, btn);
+            });
+        });
+
+        if (detailModalClose) {
+            detailModalClose.addEventListener('click', closeDetailModal);
+        }
+
+        if (detailModal) {
+            detailModal.addEventListener('click', (e) => {
+                if (e.target === detailModal) closeDetailModal();
+            });
+        }
+
+        // Global Keyboard Handling: Escape, Lightbox Arrows & Focus Trap inside Active Modal
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                if (activeModal === mediaModal) {
+                    closeMediaModal();
+                } else if (activeModal === detailModal) {
+                    closeDetailModal();
+                } else if (primaryNav && primaryNav.classList.contains('is-open')) {
+                    setMobileMenu(false);
+                    if (mobileToggle) mobileToggle.focus();
+                }
                 return;
             }
-            if (type === 'photo') {
-                const img = item.querySelector('img');
-                if (img) viewPhotoInFullscreen(img.src, img.alt);
-            } else if (type === 'video') {
-                const source = item.querySelector('video source');
-                const title = item.querySelector('h4')?.textContent || `Video ${index + 1}`;
-                if (source) viewVideoInFullscreen(source.src, title);
-            } else if (type === 'logo') {
-                const img = item.querySelector('img');
-                if (img) viewLogoInFullscreen(img.src, img.alt);
+
+            if (activeModal === mediaModal && currentLightboxItems.length > 1) {
+                if (e.key === 'ArrowLeft') {
+                    e.preventDefault();
+                    stepMediaModal(-1);
+                    return;
+                }
+                if (e.key === 'ArrowRight') {
+                    e.preventDefault();
+                    stepMediaModal(1);
+                    return;
+                }
+            }
+
+            if (e.key === 'Tab' && activeModal) {
+                const focusables = Array.from(
+                    activeModal.querySelectorAll('button:not([disabled]):not([hidden]), a[href], video[controls], [tabindex]:not([tabindex="-1"])')
+                );
+                if (!focusables.length) return;
+                const first = focusables[0];
+                const last = focusables[focusables.length - 1];
+                if (e.shiftKey && document.activeElement === first) {
+                    e.preventDefault();
+                    last.focus();
+                } else if (!e.shiftKey && document.activeElement === last) {
+                    e.preventDefault();
+                    first.focus();
+                }
             }
         });
-    });
 
-    const hasFewItems = totalItems <= 4;
-    if (hasFewItems) {
-        if (prevBtn) prevBtn.style.display = 'none';
-        if (nextBtn) nextBtn.style.display = 'none';
-        if (indicatorsContainer) indicatorsContainer.style.display = 'none';
-    }
+        // =====================================================================
+        // 7. Toast Helper & Hardened Web3Forms Contact Form
+        // =====================================================================
+        const contactToast = document.getElementById('contactToast');
+        const toastTitle = document.getElementById('toastTitle');
+        const toastMessage = document.getElementById('toastMessage');
+        const toastClose = document.getElementById('toastClose');
+        let toastTimer = null;
 
-    // Generate indicators only when more than 4 items
-    if (indicatorsContainer && !hasFewItems) {
-        indicatorsContainer.innerHTML = '';
-        for (let i = 0; i < totalItems; i++) {
-            const span = document.createElement('span');
-            span.className = 'indicator' + (i === 0 ? ' active' : '');
-            span.addEventListener('click', () => {
-                enterManualMode();
-                goToSlide(i);
-            });
-            indicatorsContainer.appendChild(span);
+        const hideToast = () => {
+            if (!contactToast) return;
+            contactToast.hidden = true;
+            contactToast.classList.remove('is-success', 'is-error');
+        };
+
+        const showToast = (title, message, isError) => {
+            if (!contactToast) return;
+            clearTimeout(toastTimer);
+            toastTitle.textContent = title;
+            toastMessage.textContent = message;
+            contactToast.classList.remove('is-success', 'is-error');
+            contactToast.classList.add(isError ? 'is-error' : 'is-success');
+            contactToast.hidden = false;
+            toastTimer = setTimeout(hideToast, 5500);
+        };
+
+        if (toastClose) {
+            toastClose.addEventListener('click', hideToast);
         }
-    }
 
-    let currentSlide = 0;
-    let autoSlideTimer;
-    let manualResumeTimer;
-    let isManualMode = false;
+        const contactForm = document.getElementById('contactForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const formStatus = document.getElementById('formStatus');
+        const messageInput = document.getElementById('message');
+        const messageCounter = document.getElementById('messageCounter');
 
-    function updateSlider() {
-        if (!items.length || !items[0]) return;
-        const computedGap = parseInt(window.getComputedStyle(slider).gap || window.getComputedStyle(slider).columnGap);
-        const gap = isNaN(computedGap) ? 30 : computedGap;
-        const itemWidth = items[0].offsetWidth + gap;
-        if (itemWidth === gap) return;
-        const offset = -currentSlide * itemWidth;
-        slider.style.transform = `translateX(${offset}px)`;
+        const COOLDOWN_MS = 15000;
+        const COOLDOWN_STORAGE_KEY = 'portfolio_last_submit_ts';
+        const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-        if (indicatorsContainer) {
-            indicatorsContainer.querySelectorAll('.indicator').forEach((ind, i) => {
-                ind.classList.toggle('active', i === currentSlide);
-            });
+        if (messageInput && messageCounter) {
+            const updateCounter = () => {
+                messageCounter.textContent = `${messageInput.value.length} / 2000`;
+            };
+            messageInput.addEventListener('input', updateCounter);
+            updateCounter();
         }
-    }
 
-    function nextSlide() {
-        currentSlide = (currentSlide + 1) % totalItems;
-        updateSlider();
-    }
-
-    function prevSlide() {
-        currentSlide = (currentSlide - 1 + totalItems) % totalItems;
-        updateSlider();
-    }
-
-    function goToSlide(index) {
-        currentSlide = index;
-        updateSlider();
-    }
-
-    function startAuto() {
-        stopAuto();
-        if (!isManualMode) {
-            autoSlideTimer = setInterval(nextSlide, 6000);
-        }
-    }
-
-    function stopAuto() {
-        clearInterval(autoSlideTimer);
-    }
-
-    function enterManualMode() {
-        isManualMode = true;
-        stopAuto();
-        clearTimeout(manualResumeTimer);
-        manualResumeTimer = setTimeout(() => {
-            isManualMode = false;
-            startAuto();
-        }, 4000);
-    }
-
-    if (prevBtn) {
-        prevBtn.addEventListener('click', () => {
-            enterManualMode();
-            prevSlide();
-        });
-    }
-
-    if (nextBtn) {
-        nextBtn.addEventListener('click', () => {
-            enterManualMode();
-            nextSlide();
-        });
-    }
-
-    // Touch/swipe
-    let touchStartX = 0;
-    if (slider) {
-        slider.addEventListener('touchstart', (e) => {
-            touchStartX = e.changedTouches[0].screenX;
-            enterManualMode();
-            items.forEach(item => item.dataset.swiped = '');
-        });
-
-        slider.addEventListener('touchmove', () => {
-            items.forEach(item => item.dataset.swiped = 'true');
-        });
-
-        slider.addEventListener('touchend', (e) => {
-            const diff = touchStartX - e.changedTouches[0].screenX;
-            if (Math.abs(diff) > 50) {
-                if (diff > 0) nextSlide(); else prevSlide();
-            }
-        });
-    }
-
-    // Hover also triggers manual mode
-    if (slider) {
-        slider.addEventListener('mouseenter', enterManualMode);
-    }
-
-    setTimeout(() => {
-        updateSlider();
-        if (!hasFewItems) {
-            startAuto();
-        }
-    }, 100);
-}
-
-// Initialize Logo Slider (3 items — no slide, no auto)
-setupCreativeSlider({
-    sliderId: 'creativeLogoSlider',
-    prevBtnId: 'creativeLogoPrevBtn',
-    nextBtnId: 'creativeLogoNextBtn',
-    indicatorsId: 'creativeLogoIndicators',
-    itemSelector: '.creative-item.creative-logo',
-    type: 'logo'
-});
-
-// Initialize Photo Slider (13 items — slide + auto)
-setupCreativeSlider({
-    sliderId: 'creativePhotoSlider',
-    prevBtnId: 'creativePhotoPrevBtn',
-    nextBtnId: 'creativePhotoNextBtn',
-    indicatorsId: 'creativePhotoIndicators',
-    itemSelector: '.creative-item.creative-photo',
-    type: 'photo'
-});
-
-// Initialize Video Slider (3 items — no slide, no auto)
-setupCreativeSlider({
-    sliderId: 'creativeVideoSlider',
-    prevBtnId: 'creativeVideoPrevBtn',
-    nextBtnId: 'creativeVideoNextBtn',
-    indicatorsId: 'creativeVideoIndicators',
-    itemSelector: '.creative-item.creative-video',
-    type: 'video'
-});
-
-    // ========================================
-    // Single Page Scroll Navigation
-    // ========================================
-
-    // Scroll to top button
-    const scrollToTopBtn = document.getElementById('scrollToTop');
-
-    if (scrollToTopBtn) {
-        scrollToTopBtn.addEventListener('click', () => {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
-    }
-
-    // Show/hide scroll to top button
-    function handleScrollToTop() {
-        if (scrollToTopBtn) {
-            if (window.scrollY > 500) {
-                scrollToTopBtn.classList.add('visible');
+        const setFieldError = (inputId, errorKey) => {
+            const inputEl = document.getElementById(inputId);
+            const errorEl = document.getElementById(`${inputId}Error`);
+            if (!inputEl || !errorEl) return;
+            if (errorKey) {
+                inputEl.setAttribute('aria-invalid', 'true');
+                errorEl.textContent = t(errorKey);
             } else {
-                scrollToTopBtn.classList.remove('visible');
+                inputEl.removeAttribute('aria-invalid');
+                errorEl.textContent = '';
             }
+        };
+
+        const validateContactForm = () => {
+            const nameVal = document.getElementById('name').value.trim();
+            const emailVal = document.getElementById('email').value.trim();
+            const subjectVal = document.getElementById('subject').value.trim();
+            const messageVal = document.getElementById('message').value.trim();
+
+            let firstInvalid = null;
+
+            if (nameVal.length < 2 || nameVal.length > 100) {
+                setFieldError('name', 'err-name');
+                firstInvalid = firstInvalid || document.getElementById('name');
+            } else {
+                setFieldError('name', '');
+            }
+
+            if (!EMAIL_REGEX.test(emailVal) || emailVal.length > 120) {
+                setFieldError('email', 'err-email');
+                firstInvalid = firstInvalid || document.getElementById('email');
+            } else {
+                setFieldError('email', '');
+            }
+
+            if (subjectVal.length < 3 || subjectVal.length > 150) {
+                setFieldError('subject', 'err-subject');
+                firstInvalid = firstInvalid || document.getElementById('subject');
+            } else {
+                setFieldError('subject', '');
+            }
+
+            if (messageVal.length < 10 || messageVal.length > 2000) {
+                setFieldError('message', 'err-message');
+                firstInvalid = firstInvalid || document.getElementById('message');
+            } else {
+                setFieldError('message', '');
+            }
+
+            if (firstInvalid) {
+                firstInvalid.focus();
+                return null;
+            }
+
+            return { nameVal, emailVal, subjectVal, messageVal };
+        };
+
+        const setFormStatus = (text, isError) => {
+            if (!formStatus) return;
+            formStatus.textContent = text;
+            formStatus.classList.remove('is-success', 'is-error');
+            formStatus.classList.add(isError ? 'is-error' : 'is-success');
+            formStatus.hidden = false;
+        };
+
+        if (contactForm) {
+            ['name', 'email', 'subject', 'message'].forEach((id) => {
+                const el = document.getElementById(id);
+                if (el) {
+                    el.addEventListener('input', () => setFieldError(id, ''));
+                }
+            });
+
+            contactForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                if (formStatus) formStatus.hidden = true;
+
+                // Honeypot check
+                const honeypot = contactForm.querySelector('input[name="botcheck"]');
+                if (honeypot && honeypot.checked) {
+                    contactForm.reset();
+                    return;
+                }
+
+                // Cooldown check
+                let lastSubmitTs = 0;
+                try {
+                    lastSubmitTs = Number(sessionStorage.getItem(COOLDOWN_STORAGE_KEY) || 0);
+                } catch (_err) {
+                    lastSubmitTs = 0;
+                }
+
+                if (Date.now() - lastSubmitTs < COOLDOWN_MS) {
+                    setFormStatus(t('err-cooldown'), true);
+                    showToast(t('toast-error-title'), t('err-cooldown'), true);
+                    return;
+                }
+
+                const validated = validateContactForm();
+                if (!validated) return;
+
+                const submitLabel = submitBtn ? submitBtn.querySelector('.btn-submit-label') : null;
+                if (submitBtn) submitBtn.disabled = true;
+                if (submitLabel) submitLabel.textContent = t('contact-sending');
+
+                const payload = new FormData();
+                const accessKeyInput = contactForm.querySelector('input[name="access_key"]');
+                payload.append('access_key', accessKeyInput ? accessKeyInput.value : '');
+                payload.append('name', validated.nameVal);
+                payload.append('email', validated.emailVal);
+                payload.append('subject', validated.subjectVal);
+                payload.append('message', validated.messageVal);
+                payload.append('botcheck', '');
+
+                try {
+                    const response = await fetch('https://api.web3forms.com/submit', {
+                        method: 'POST',
+                        headers: { Accept: 'application/json' },
+                        body: payload
+                    });
+
+                    const result = await response.json();
+                    if (response.ok && result.success) {
+                        try {
+                            sessionStorage.setItem(COOLDOWN_STORAGE_KEY, String(Date.now()));
+                        } catch (_err) {
+                            // Ignore storage restriction
+                        }
+                        contactForm.reset();
+                        if (messageCounter) messageCounter.textContent = '0 / 2000';
+                        setFormStatus(t('toast-success-message'), false);
+                        showToast(t('toast-success-title'), t('toast-success-message'), false);
+                    } else {
+                        throw new Error(result.message || 'Submission failed');
+                    }
+                } catch (_err) {
+                    setFormStatus(t('toast-error-message'), true);
+                    showToast(t('toast-error-title'), t('toast-error-message'), true);
+                } finally {
+                    if (submitBtn) submitBtn.disabled = false;
+                    if (submitLabel) submitLabel.textContent = t('contact-send');
+                }
+            });
         }
-    }
-
-    window.addEventListener('scroll', throttle(handleScrollToTop, 100));
-    handleScrollToTop();
-
-    // Active nav link highlighting on scroll
-    const sections = document.querySelectorAll('section[id]');
-
-    function updateActiveNavOnScroll() {
-        let current = '';
-        sections.forEach(section => {
-            const sectionTop = section.offsetTop;
-            const sectionHeight = section.clientHeight;
-            if (window.scrollY >= sectionTop - 150) {
-                current = section.getAttribute('id');
-            }
-        });
-
-        navLinks.forEach(link => {
-            link.classList.remove('active');
-            const linkSection = link.getAttribute('data-section');
-            if (linkSection === current) {
-                link.classList.add('active');
-            }
-        });
-    }
-
-    window.addEventListener('scroll', throttle(updateActiveNavOnScroll, 100));
-
-    // Smooth scroll for anchor links
-    navLinks.forEach(link => {
-        link.addEventListener('click', (e) => {
-            const href = link.getAttribute('href');
-            if (href && href.startsWith('#')) {
-                e.preventDefault();
-                const targetId = href.substring(1);
-                const targetSection = document.getElementById(targetId);
-                if (targetSection) {
-                    const navHeight = document.querySelector('.top-nav').offsetHeight;
-                    const targetPosition = targetSection.offsetTop - navHeight + 1;
-                    window.scrollTo({
-                        top: targetPosition,
-                        behavior: 'smooth'
-                    });
-                }
-            }
-        });
     });
-
-    // Smooth scroll for hero buttons and other anchor links
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function(e) {
-            const href = this.getAttribute('href');
-            if (href && href.startsWith('#') && href.length > 1) {
-                e.preventDefault();
-                const targetId = href.substring(1);
-                const targetSection = document.getElementById(targetId);
-                if (targetSection) {
-                    const navHeight = document.querySelector('.top-nav').offsetHeight;
-                    const targetPosition = targetSection.offsetTop - navHeight + 1;
-                    window.scrollTo({
-                        top: targetPosition,
-                        behavior: 'smooth'
-                    });
-                }
-            }
-        });
-    });
-
-    console.log('Portfolio scroll navigation initialized successfully!');
-});
+})();

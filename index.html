@@ -3,1017 +3,1379 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" href="galery/logo/mLogo.png" type="image/png">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com; style-src 'self' https://fonts.googleapis.com; style-src-attr 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self' https://api.web3forms.com; form-action 'self' https://api.web3forms.com; base-uri 'self'; object-src 'none'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="theme-color" content="#000000">
+
     <title>Mubdi Marfiki Ikhsan | Portfolio</title>
+    <meta name="description" content="Portfolio of Mubdi Marfiki Ikhsan, D4 Software Engineering graduate (GPA 3.65) specializing in Machine Learning, AI Development, Python, Laravel, Django, and visual media.">
+    <meta name="keywords" content="Mubdi Marfiki Ikhsan, Software Engineering, Machine Learning, AI Development, Python, Laravel, Django, HireVista, MyBengkel Center System, PAP Asist, Portfolio">
+    <meta name="author" content="Mubdi Marfiki Ikhsan">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://kira-marfiki.github.io/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Mubdi Marfiki Ikhsan">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:locale:alternate" content="id_ID">
+    <meta property="og:title" content="Mubdi Marfiki Ikhsan | Portfolio">
+    <meta property="og:description" content="D4 Software Engineering graduate (GPA 3.65) specializing in Machine Learning, AI Development, Python, Laravel, and Django.">
+    <meta property="og:image" content="assets/icons/me_icon.webp">
+    <meta property="og:image:alt" content="Mubdi Marfiki Ikhsan Emblem">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Mubdi Marfiki Ikhsan | Portfolio">
+    <meta name="twitter:description" content="D4 Software Engineering graduate (GPA 3.65) specializing in Machine Learning, AI Development, Python, Laravel, and Django.">
+    <meta name="twitter:image" content="assets/icons/me_icon.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" href="assets/icons/me_icon.webp" type="image/webp">
+    <link rel="apple-touch-icon" href="assets/icons/me_icon.webp">
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Person",
+          "@id": "https://kira-marfiki.github.io/#person",
+          "name": "Mubdi Marfiki Ikhsan",
+          "url": "https://kira-marfiki.github.io/",
+          "image": "assets/icons/me_icon.webp",
+          "jobTitle": "Software Engineer & AI Developer",
+          "email": "mailto:xeonfiki@gmail.com",
+          "alumniOf": {
+            "@type": "CollegeOrUniversity",
+            "name": "Politeknik Negeri Padang"
+          },
+          "worksFor": {
+            "@type": "Organization",
+            "name": "Menara Agung Padang Panjang"
+          },
+          "knowsAbout": [
+            "Software Engineering",
+            "Machine Learning",
+            "AI Development",
+            "Python",
+            "Laravel",
+            "Django",
+            "MySQL"
+          ],
+          "sameAs": [
+            "https://github.com/KIRA-MARFIKI?tab=repositories",
+            "https://www.linkedin.com/in/mubdi-marfiki-ikhsan-838397222/",
+            "https://www.instagram.com/mubdiikhsan/"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://kira-marfiki.github.io/#website",
+          "url": "https://kira-marfiki.github.io/",
+          "name": "Mubdi Marfiki Ikhsan | Portfolio",
+          "inLanguage": ["en", "id"],
+          "author": {
+            "@id": "https://kira-marfiki.github.io/#person"
+          }
+        },
+        {
+          "@type": "ItemList",
+          "name": "Selected Software Engineering Projects",
+          "itemListElement": [
+            {
+              "@type": "CreativeWork",
+              "position": 1,
+              "name": "HireVista",
+              "url": "https://github.com/KIRA-MARFIKI/hirevista",
+              "description": "Automated CV screening and candidate ranking platform using Python, OpenAI API, FastAPI, and React."
+            },
+            {
+              "@type": "CreativeWork",
+              "position": 2,
+              "name": "MyBengkel Center System",
+              "url": "https://github.com/KIRA-MARFIKI/MyBengkel",
+              "description": "Unified workshop platform covering customer service booking, Service Admin (SA) workflows, warehouse stock management, and spare parts and apparel sales."
+            },
+            {
+              "@type": "CreativeWork",
+              "position": 3,
+              "name": "PAP Asist",
+              "url": "https://github.com/KIRA-MARFIKI/PAP_ASIST_PROJECT",
+              "description": "Dedicated AI search system for Menara Agung Padang Panjang spare parts and apparel catalog converting local workshop terms into standard international names."
+            },
+            {
+              "@type": "CreativeWork",
+              "position": 4,
+              "name": "Warehouse Project",
+              "url": "https://github.com/mubdikhsan/WEREHOUSE-Project",
+              "description": "Warehouse management web application built with PHP, Laravel, MySQL, and JavaScript."
+            },
+            {
+              "@type": "CreativeWork",
+              "position": 5,
+              "name": "E-Gedung",
+              "url": "https://drive.google.com/drive/folders/14aSe64TDkWExXIkvv51HjRRiqMc6pw4k?usp=drive_link",
+              "description": "Facility booking and building management platform built with PHP, Laravel, MySQL, and JavaScript."
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Stylesheet -->
     <link rel="stylesheet" href="css/style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- GSAP Motion Stack (SRI verified) -->
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha512-7eHRwcbYkK4d9g/6tD/mhkf++eoTHwpNM9woBxtPUBWm67zeAfFC+HrdoE2GanKeocly/VxeLvIqwvCdk7qScg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" integrity="sha512-onMTRKJBKz8M1TnqqDuGBlowlH0ohFzMXYRNebz+yOcc5TQr/zAKsthzhuv0hiyUKEiQEQXEynnXCvNTOk50dg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js" integrity="sha512-1PKqXBz2ju2JcAerHKL0ldg0PT/1vr3LghYAtc59+9xy8e19QEtaNUyt1gprouyWnpOPqNJjL4gXMRMEpHYyLQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script defer src="js/main.js"></script>
 </head>
 <body>
-    <div class="app">
-        <!-- Top Navigation Bar -->
-        <nav class="top-nav">
+    <a href="#main-content" class="skip-link" data-lang="skip-link">Skip to main content</a>
 
-            <!-- Language Toggle -->
-            <div class="language-control">
-                <button class="language-toggle" id="languageToggle" title="Switch Language">
-                    <span id="currentLang">EN</span>
+    <!-- ==================== SITE HEADER ==================== -->
+    <header class="site-header" id="siteHeader">
+        <div class="header-inner">
+            <a href="#home" class="brand" aria-label="Mubdi Marfiki Ikhsan Home">
+                <img src="assets/icons/me_icon.webp" alt="Mubdi Marfiki Ikhsan Logo" width="40" height="40" class="brand-icon">
+                <span class="brand-name">MUBDI</span>
+            </a>
+
+            <nav class="primary-nav" id="primaryNav" aria-label="Primary Navigation">
+                <ul class="nav-list">
+                    <li><a href="#home" class="nav-link active" data-section="home" data-lang="nav-home">Home</a></li>
+                    <li><a href="#about" class="nav-link" data-section="about" data-lang="nav-about">About</a></li>
+                    <li><a href="#experience" class="nav-link" data-section="experience" data-lang="nav-experience">Experience</a></li>
+                    <li><a href="#skills" class="nav-link" data-section="skills" data-lang="nav-skills">Skills</a></li>
+                    <li><a href="#projects" class="nav-link" data-section="projects" data-lang="nav-projects">Projects</a></li>
+                    <li><a href="#photography" class="nav-link" data-section="photography" data-lang="nav-photography">Photography</a></li>
+                    <li><a href="#creative-project" class="nav-link" data-section="creative-project" data-lang="nav-creative">Creative</a></li>
+                    <li><a href="#contact" class="nav-link" data-section="contact" data-lang="nav-contact">Contact</a></li>
+                </ul>
+
+                <div class="mobile-nav-socials" aria-label="Social Links Mobile">
+                    <a href="https://github.com/KIRA-MARFIKI?tab=repositories" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="GitHub Profile">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.16c-3.2.7-3.87-1.35-3.87-1.35-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.9 10.9 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+                        <span>GitHub</span>
+                    </a>
+                    <a href="https://www.linkedin.com/in/mubdi-marfiki-ikhsan-838397222/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="LinkedIn Profile">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.48 2.48 0 1 1 0 4.96 2.48 2.48 0 0 1 0-4.96zM3 9h4v12H3V9zm7 0h3.8v1.64h.05c.53-1 1.82-2.06 3.75-2.06 4.01 0 4.75 2.64 4.75 6.07V21h-4v-5.64c0-1.35-.03-3.08-1.88-3.08-1.88 0-2.17 1.47-2.17 2.98V21h-4V9z"/></svg>
+                        <span>LinkedIn</span>
+                    </a>
+                    <a href="https://www.instagram.com/mubdiikhsan/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram Profile">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+                        <span>Instagram</span>
+                    </a>
+                </div>
+            </nav>
+
+            <div class="header-actions">
+                <button type="button" class="lang-toggle" id="languageToggle" aria-label="Switch language between English and Indonesian">
+                    <span id="currentLang">ID</span>
+                </button>
+
+                <div class="desktop-socials" aria-label="Social Links">
+                    <a href="https://github.com/KIRA-MARFIKI?tab=repositories" target="_blank" rel="noopener noreferrer" class="icon-link" aria-label="GitHub Profile">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.16c-3.2.7-3.87-1.35-3.87-1.35-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.9 10.9 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+                    </a>
+                    <a href="https://www.linkedin.com/in/mubdi-marfiki-ikhsan-838397222/" target="_blank" rel="noopener noreferrer" class="icon-link" aria-label="LinkedIn Profile">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.48 2.48 0 1 1 0 4.96 2.48 2.48 0 0 1 0-4.96zM3 9h4v12H3V9zm7 0h3.8v1.64h.05c.53-1 1.82-2.06 3.75-2.06 4.01 0 4.75 2.64 4.75 6.07V21h-4v-5.64c0-1.35-.03-3.08-1.88-3.08-1.88 0-2.17 1.47-2.17 2.98V21h-4V9z"/></svg>
+                    </a>
+                    <a href="https://www.instagram.com/mubdiikhsan/" target="_blank" rel="noopener noreferrer" class="icon-link" aria-label="Instagram Profile">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+                    </a>
+                </div>
+
+                <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primaryNav">
+                    <svg class="icon-menu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                    <svg class="icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
                 </button>
             </div>
+        </div>
+    </header>
 
-            <div class="nav-center">
-                <ul class="nav-menu">
-                    <li><a href="#home" class="nav-link active" data-section="home">
-                        <i class="fas fa-home"></i>
-                        <span data-lang="nav-home">Home</span>
-                    </a></li>
-                    <li><a href="#about" class="nav-link" data-section="about">
-                        <i class="fas fa-user"></i>
-                        <span data-lang="nav-about">About</span>
-                    </a></li>
-                    <li><a href="#experience" class="nav-link" data-section="experience">
-                        <i class="fas fa-briefcase"></i>
-                        <span data-lang="nav-experience">Experience</span>
-                    </a></li>
-                    <li><a href="#skills" class="nav-link" data-section="skills">
-                        <i class="fas fa-code"></i>
-                        <span data-lang="nav-skills">Skills</span>
-                    </a></li>
-                    <li><a href="#projects" class="nav-link" data-section="projects">
-                        <i class="fas fa-folder-open"></i>
-                        <span data-lang="nav-projects">Project-E</span>
-                    </a></li>
-                    <li><a href="#creative-project" class="nav-link" data-section="creative-project">
-                        <i class="fas fa-layer-group"></i>
-                        <span data-lang="nav-creative">Creative Project</span>
-                    </a></li>
-                    <li><a href="#contact" class="nav-link" data-section="contact">
-                        <i class="fas fa-envelope"></i>
-                        <span data-lang="nav-contact">Contact</span>
-                    </a></li>
-                </ul>
+    <main id="main-content" class="main-content">
+        <!-- ==================== HERO SECTION (ASYMMETRIC SPLIT + 3D EXPLODED VIEW) ==================== -->
+        <section id="home" class="section hero-section" aria-labelledby="heroHeading">
+            <div class="container hero-grid">
+                <div class="hero-copy">
+                    <h1 id="heroHeading" class="hero-title" data-gsap="hero">Mubdi Marfiki Ikhsan</h1>
+                    <p class="hero-subtitle" data-gsap="hero" data-lang="hero-subtitle">Graduate D4 Software Engineering | Machine Learning | AI Development</p>
+
+                    <div class="hero-actions" data-gsap="hero">
+                        <a href="#projects" class="btn btn-primary">
+                            <span data-lang="hero-btn-projects">View Projects</span>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        </a>
+                        <a href="#contact" class="btn btn-outline">
+                            <span data-lang="hero-btn-contact">Get In Touch</span>
+                        </a>
+                    </div>
+
+                    <dl class="hero-metrics" data-gsap="hero">
+                        <div class="metric-cell">
+                            <dt data-lang="metric-gpa-label">GPA</dt>
+                            <dd>3.65</dd>
+                        </div>
+                        <div class="metric-cell">
+                            <dt data-lang="metric-engagement-label">Engagement</dt>
+                            <dd>+20%</dd>
+                        </div>
+                        <div class="metric-cell">
+                            <dt data-lang="metric-workflow-label">Workflow</dt>
+                            <dd>+40%</dd>
+                        </div>
+                        <div class="metric-cell">
+                            <dt data-lang="metric-sales-label">Sales Growth</dt>
+                            <dd>+30%</dd>
+                        </div>
+                    </dl>
+                </div>
+
+                <!-- 3D Exploded View Identity Stack -->
+                <div class="hero-stage-wrap">
+                    <div class="exploded-stage" id="heroExplodedStage" data-exploded="false">
+                        <div class="exploded-scene" id="heroExplodedScene">
+                            <!-- Layer 0: Structural Base Frame -->
+                            <div class="exp-layer exp-layer-base" aria-hidden="true">
+                                <div class="exp-grid-lines"></div>
+                                <span class="exp-corner exp-tl"></span>
+                                <span class="exp-corner exp-tr"></span>
+                                <span class="exp-corner exp-bl"></span>
+                                <span class="exp-corner exp-br"></span>
+                                <span class="exp-coord">L0 / BASE_GRID</span>
+                            </div>
+
+                            <!-- Layer 1: Orange Accent Architecture Frame (focal glow #1) -->
+                            <div class="exp-layer exp-layer-accent" aria-hidden="true">
+                                <div class="exp-accent-border"></div>
+                                <span class="exp-coord exp-coord-orange">L1 / SIGNAL_CORE</span>
+                            </div>
+
+                            <!-- Layer 2: Core Identity Emblem -->
+                            <div class="exp-layer exp-layer-core">
+                                <div class="exp-core-card">
+                                    <img src="assets/icons/me_icon.webp" alt="Mubdi Marfiki Ikhsan Emblem" width="240" height="240" fetchpriority="high" decoding="sync" class="exp-core-img">
+                                </div>
+                            </div>
+
+                            <!-- Layer 3: Floating Domain & Metric Nodes -->
+                            <div class="exp-layer exp-layer-nodes">
+                                <div class="exp-node exp-node-tl">
+                                    <span class="exp-node-code">01</span>
+                                    <span class="exp-node-label" data-lang="node-data">Software Engineering</span>
+                                </div>
+                                <div class="exp-node exp-node-tr">
+                                    <span class="exp-node-code">02</span>
+                                    <span class="exp-node-label" data-lang="node-ml">Machine Learning</span>
+                                </div>
+                                <div class="exp-node exp-node-bl">
+                                    <span class="exp-node-code">03</span>
+                                    <span class="exp-node-label" data-lang="node-eng">Python, Laravel &amp; Django</span>
+                                </div>
+                                <div class="exp-node exp-node-br">
+                                    <span class="exp-node-code">GPA</span>
+                                    <span class="exp-node-label">3.65 / 4.00</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stage-controls">
+                        <button type="button" class="stage-toggle-btn" id="heroExplodeToggle" aria-pressed="false">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                            <span data-lang="btn-explode-toggle">Inspect Layers</span>
+                        </button>
+                        <span class="stage-hint" data-lang="stage-hint">Move cursor or scroll to separate layers</span>
+                    </div>
+                </div>
             </div>
+        </section>
 
-            <div class="nav-social">
-                <a href="https://github.com/ZATAATA" class="social-circle" title="GitHub"><i class="fab fa-github"></i></a>
-                <a href="#" class="social-circle" title="Google Drive"><i class="fab fa-google-drive"></i></a>
-                <a href="https://www.linkedin.com/in/mubdi-marfiki-ikhsan-838397222/" class="social-circle" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                <a href="https://www.instagram.com/mubdiikhsan?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" class="social-circle" title="Instagram"><i class="fab fa-instagram"></i></a>
+        <!-- ==================== ABOUT SECTION (STICKY PORTRAIT + EDITORIAL LEDGER) ==================== -->
+        <section id="about" class="section about-section" aria-labelledby="aboutHeading">
+            <div class="container">
+                <div class="section-head" data-reveal>
+                    <span class="section-index">01</span>
+                    <div class="section-head-copy">
+                        <p class="section-kicker" data-lang="section-about-tag">About Me</p>
+                        <h2 id="aboutHeading" class="section-title" data-lang="section-about-title">Passionate About Creative &amp; Technology</h2>
+                    </div>
+                </div>
+
+                <div class="about-layout">
+                    <figure class="about-portrait" data-reveal>
+                        <div class="portrait-frame">
+                            <picture>
+                                <source srcset="assets/images/profile/1.webp" type="image/webp">
+                                <img src="assets/images/profile/1.jpg" alt="Portrait of Mubdi Marfiki Ikhsan" width="480" height="720" loading="lazy" decoding="async" class="portrait-img">
+                            </picture>
+                        </div>
+                        <figcaption class="portrait-caption">
+                            <span class="caption-key">POLITEKNIK NEGERI PADANG</span>
+                            <span class="caption-val">D4 TRPL | 2021 - 2025</span>
+                        </figcaption>
+                    </figure>
+
+                    <div class="about-body" data-reveal>
+                        <p class="about-lead" data-lang="about-para-1">Graduate D4 Software Engineering (GPA 3.65) with expertise in machine learning and AI-based application development using Python, Laravel, and Django.</p>
+                        <p class="about-paragraph" data-lang="about-para-2">Experienced in analyzing business performance metrics from TikTok Analytics and Shopee Seller Center which contribute to increasing audience engagement by 20%, as well as building digitization solutions that increase workflow efficiency by up to 40%.</p>
+
+                        <div class="impact-ledger" aria-label="Key Performance Metrics">
+                            <div class="ledger-item">
+                                <span class="ledger-value">3.65</span>
+                                <span class="ledger-label" data-lang="ledger-gpa">D4 Software Engineering GPA</span>
+                            </div>
+                            <div class="ledger-item">
+                                <span class="ledger-value">+20%</span>
+                                <span class="ledger-label" data-lang="ledger-engagement">Audience Engagement (TikTok &amp; Shopee)</span>
+                            </div>
+                            <div class="ledger-item">
+                                <span class="ledger-value">+40%</span>
+                                <span class="ledger-label" data-lang="ledger-workflow">Workflow Efficiency via Digitization</span>
+                            </div>
+                            <div class="ledger-item">
+                                <span class="ledger-value">+30%</span>
+                                <span class="ledger-label" data-lang="ledger-sales">Sales Growth</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
+        </section>
 
-            <!-- Mobile Menu Toggle -->
-            <button class="mobile-toggle" id="mobileToggle">
-                <i class="fas fa-bars"></i>
-            </button>
-        </nav>
+        <!-- ==================== EXPERIENCE SECTION (FILTERABLE EDITORIAL LEDGER) ==================== -->
+        <section id="experience" class="section experience-section" aria-labelledby="experienceHeading">
+            <div class="container">
+                <div class="section-head section-head-split" data-reveal>
+                    <div class="section-head-left">
+                        <span class="section-index">02</span>
+                        <div class="section-head-copy">
+                            <p class="section-kicker" data-lang="section-experience-tag">My Journey</p>
+                            <h2 id="experienceHeading" class="section-title" data-lang="section-experience-title">Experience &amp; Education</h2>
+                        </div>
+                    </div>
 
-        <!-- Main Content Area -->
-        <main class="main-content">
-            <!-- ==================== HOME SECTION ==================== -->
-            <section id="home" class="section">
-                <div class="hero-content">
-                    <div class="hero-text">
-                        <p class="hero-greeting" data-lang="hero-greeting">Hello, I'm</p>
-                        <h1 class="hero-name">Mubdi Marfiki Ikhsan</h1>
-                        <p class="hero-subtitle" data-lang="hero-subtitle">Fresh Graduate D4 Software Engineering | Data Analytics | Machine Learning | AI Development</p>
-                        <p class="hero-description" data-lang="hero-description">
-                            Transforming data into insights and building intelligent solutions
-                            that drive innovation and business growth.
-                        </p>
-                        <div class="hero-buttons">
-                            <a href="#projects" class="btn btn-primary">
-                                <span data-lang="hero-btn-projects">View Projects</span>
-                                <i class="fas fa-arrow-right"></i>
+                    <div class="filter-bar" role="tablist" aria-label="Experience Categories">
+                        <button type="button" class="filter-btn active" role="tab" aria-selected="true" data-exp-filter="all" data-lang="exp-filter-all">All</button>
+                        <button type="button" class="filter-btn" role="tab" aria-selected="false" data-exp-filter="work" data-lang="subsection-work">Work</button>
+                        <button type="button" class="filter-btn" role="tab" aria-selected="false" data-exp-filter="education" data-lang="subsection-education">Education</button>
+                        <button type="button" class="filter-btn" role="tab" aria-selected="false" data-exp-filter="nonformal" data-lang="subsection-nonformal">Training</button>
+                    </div>
+                </div>
+
+                <div class="exp-ledger" id="experienceList">
+                    <!-- Work 0 (Most Recent) -->
+                    <article class="exp-row" data-exp-category="work" data-reveal>
+                        <div class="exp-meta">
+                            <span class="exp-badge" data-lang="badge-work">WORK</span>
+                            <time class="exp-date" data-lang="work-0-date">July 2026 - Present</time>
+                            <p class="exp-org" data-lang="work-0-company">Menara Agung Padang Panjang</p>
+                        </div>
+                        <div class="exp-detail">
+                            <h3 class="exp-role" data-lang="work-0-title">Warehouse Admin, Spare Parts &amp; Apparel Sales</h3>
+                            <p class="exp-summary" data-lang="work-0-desc">Managing warehouse stock control as well as spare parts and apparel sales operations at Menara Agung Padang Panjang.</p>
+                            <button type="button" class="text-action-btn" data-detail-trigger="work-0">
+                                <span data-lang="btn-read-detail">Read Full Details</span>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Work 1 -->
+                    <article class="exp-row" data-exp-category="work" data-reveal>
+                        <div class="exp-meta">
+                            <span class="exp-badge" data-lang="badge-work">WORK</span>
+                            <time class="exp-date" data-lang="work-1-date">March 2026 - May 2026</time>
+                            <p class="exp-org" data-lang="work-1-company">Yayasan Alam Bakti Utama (SPPG)</p>
+                        </div>
+                        <div class="exp-detail">
+                            <h3 class="exp-role" data-lang="work-1-title">Warehouse Admin</h3>
+                            <p class="exp-summary" data-lang="work-1-desc">Data Recording &amp; Stock Control (Precision Data Entry), ensures that every movement of physical goods is recorded precisely into the system (Excel/ERP) in real-time. Difference &amp; Stock Opname Analysis (Data Reconciliation &amp; Problem Solving), physically counts items with a team, and uses analytical skills to trace any anomalies or differences between system records and real stocks. Operational Reporting &amp; Insight (Data Reporting &amp; Storytelling), accustomed to converting raw data on goods mutations into reports that tell management about the real condition of the warehouse.</p>
+                            <button type="button" class="text-action-btn" data-detail-trigger="work-1">
+                                <span data-lang="btn-read-detail">Read Full Details</span>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Work 4 (Chronologically next: Aug 2025 - Mar 2026) -->
+                    <article class="exp-row" data-exp-category="work" data-reveal>
+                        <div class="exp-meta">
+                            <span class="exp-badge" data-lang="badge-work">WORK</span>
+                            <time class="exp-date" data-lang="work-4-date">August 2025 - March 2026</time>
+                            <p class="exp-org" data-lang="work-4-company">Muth Studio</p>
+                        </div>
+                        <div class="exp-detail">
+                            <h3 class="exp-role" data-lang="work-4-title">Social Media Specialist &amp; Content Creator</h3>
+                            <p class="exp-summary" data-lang="work-4-desc">Independently managed and grew Muth Studio's digital presence across TikTok and Instagram, building a consistent "Modern &amp; Aesthetic" brand identity from scratch. Produced conversion-driven visual content that consistently reached TikTok's For You Page (FYP) and Instagram trending feed, contributing to 30% sales growth since the studio's opening. Designed visual assets using Canva and CapCut, maintaining brand consistency across all platforms.</p>
+                            <button type="button" class="text-action-btn" data-detail-trigger="work-4">
+                                <span data-lang="btn-read-detail">Read Full Details</span>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Work 2 -->
+                    <article class="exp-row" data-exp-category="work" data-reveal>
+                        <div class="exp-meta">
+                            <span class="exp-badge" data-lang="badge-work">WORK</span>
+                            <time class="exp-date" data-lang="work-2-date">August 2024 - January 2025</time>
+                            <p class="exp-org" data-lang="work-2-company">Abbauf Tech, TMSC</p>
+                        </div>
+                        <div class="exp-detail">
+                            <h3 class="exp-role" data-lang="work-2-title">Project Management and Social Media Specialist Division Lead (Internship)</h3>
+                            <p class="exp-summary" data-lang="work-2-desc">Exported and analyzed performance data from TikTok Analytics and Shopee Seller Center to identify engagement patterns and affiliate product conversion trends. Compiled and presented metric-based reports (reach, CTR, conversion rate, GMV) to management, directly informing strategic decisions on content and product portfolio. Proposed and successfully convinced management to reconfigure live streaming setup and affiliate product selection based on historical data analysis - recommendation was approved and implemented. Achieved 20% increase in audience engagement across TikTok, Instagram, and Shopee. Led and directed a social media team in executing data-validated content plans.</p>
+                            <button type="button" class="text-action-btn" data-detail-trigger="work-2">
+                                <span data-lang="btn-read-detail">Read Full Details</span>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Work 3 -->
+                    <article class="exp-row" data-exp-category="work" data-reveal>
+                        <div class="exp-meta">
+                            <span class="exp-badge" data-lang="badge-work">WORK</span>
+                            <time class="exp-date" data-lang="work-3-date">March 2022 - August 2025</time>
+                            <p class="exp-org" data-lang="work-3-company">Politeknik Negeri Padang</p>
+                        </div>
+                        <div class="exp-detail">
+                            <h3 class="exp-role" data-lang="work-3-title">Information Technology Laboratory Assistant</h3>
+                            <p class="exp-summary" data-lang="work-3-desc">Managed and maintained technical infrastructure of the IT Laboratory for 3+ years, covering hardware, software, and network systems supporting daily academic operations. Performed systematic troubleshooting and technical documentation, reducing recurring issues through structured problem solving logs. Assisted 100+ students per semester in operating lab systems, demonstrating strong communication and technical support skills.</p>
+                            <button type="button" class="text-action-btn" data-detail-trigger="work-3">
+                                <span data-lang="btn-read-detail">Read Full Details</span>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Education 1 -->
+                    <article class="exp-row" data-exp-category="education" data-reveal>
+                        <div class="exp-meta">
+                            <span class="exp-badge" data-lang="badge-education">EDUCATION</span>
+                            <time class="exp-date" data-lang="edu-1-date">August 2021 - August 2025</time>
+                            <p class="exp-org" data-lang="edu-1-company">Politeknik Negeri Padang | GPA: 3.65/4.00</p>
+                        </div>
+                        <div class="exp-detail">
+                            <h3 class="exp-role" data-lang="edu-1-title">Sarjana Terapan (D4) Teknologi Rekayasa Perangkat Lunak</h3>
+                            <p class="exp-summary" data-lang="edu-1-desc">This major equips students with skills in software development, digital project management, and the application of data-driven and AI-driven technologies to support modern business solutions. Developed HireVista, a CV screening platform using NLP as final year project. Completed internship at PT TMSC (GLU Agency) as Division Lead, Social Media &amp; Data Analytics. Participated in Pertukaran Mahasiswa Merdeka Batch 4 student exchange program at Politeknik Negeri Manado, Sulawesi Utara (selected nationally by KEMENDIKBUDRISTEK). Built E-Gedung, a Laravel-based facility booking system adopted for administrative use. Managed university student press organization (UKM Pers Jempol) as active member.</p>
+                            <button type="button" class="text-action-btn" data-detail-trigger="edu-1">
+                                <span data-lang="btn-read-detail">Read Full Details</span>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Non-formal 1 -->
+                    <article class="exp-row" data-exp-category="nonformal" data-reveal>
+                        <div class="exp-meta">
+                            <span class="exp-badge" data-lang="badge-training">TRAINING</span>
+                            <time class="exp-date" data-lang="nonformal-1-date">22-26 April 2024</time>
+                            <p class="exp-org" data-lang="nonformal-1-company">KOMINFO</p>
+                        </div>
+                        <div class="exp-detail">
+                            <h3 class="exp-role" data-lang="nonformal-1-title">Operator Komputer Madya</h3>
+                            <p class="exp-summary" data-lang="nonformal-1-desc">Achieved proficiency in Microsoft Office (Word, Excel, PowerPoint), improving productivity by 30%. Produced reports, official correspondence, data management, data visualization, and presentations.</p>
+                            <button type="button" class="text-action-btn" data-detail-trigger="nonformal-1">
+                                <span data-lang="btn-read-detail">Read Full Details</span>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Non-formal 2 -->
+                    <article class="exp-row" data-exp-category="nonformal" data-reveal>
+                        <div class="exp-meta">
+                            <span class="exp-badge" data-lang="badge-training">TRAINING</span>
+                            <time class="exp-date" data-lang="nonformal-2-date">August 2023 - December 2023</time>
+                            <p class="exp-org" data-lang="nonformal-2-company">PT. Hacktivate Teknologi Indonesia</p>
+                        </div>
+                        <div class="exp-detail">
+                            <h3 class="exp-role" data-lang="nonformal-2-title">MSIB at Hacktiv8</h3>
+                            <p class="exp-summary" data-lang="nonformal-2-desc">Certified Independent Study and Internship program (MSIB) focused on software engineering and modern web development.</p>
+                            <button type="button" class="text-action-btn" data-detail-trigger="nonformal-2">
+                                <span data-lang="btn-read-detail">Read Full Details</span>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Non-formal 3 -->
+                    <article class="exp-row" data-exp-category="nonformal" data-reveal>
+                        <div class="exp-meta">
+                            <span class="exp-badge" data-lang="badge-training">TRAINING</span>
+                            <time class="exp-date" data-lang="nonformal-3-date">August 2023 - October 2023</time>
+                            <p class="exp-org" data-lang="nonformal-3-company">BPVP KOTA PADANG</p>
+                        </div>
+                        <div class="exp-detail">
+                            <h3 class="exp-role" data-lang="nonformal-3-title">Work-Ready Coffee Roasting Training</h3>
+                            <p class="exp-summary" data-lang="nonformal-3-desc">Completed professional coffee roasting training with a 90% success rate over 3 months, roasting green coffee beans into aromatic, brew-ready batches within 12 minutes.</p>
+                            <button type="button" class="text-action-btn" data-detail-trigger="nonformal-3">
+                                <span data-lang="btn-read-detail">Read Full Details</span>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+                            </button>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SKILLS SECTION (ARCHITECTURAL MATRIX ROWS) ==================== -->
+        <section id="skills" class="section skills-section" aria-labelledby="skillsHeading">
+            <div class="container">
+                <div class="section-head" data-reveal>
+                    <span class="section-index">03</span>
+                    <div class="section-head-copy">
+                        <p class="section-kicker" data-lang="section-skills-tag">My Skills</p>
+                        <h2 id="skillsHeading" class="section-title" data-lang="section-skills-title">Technologies &amp; Expertise</h2>
+                    </div>
+                </div>
+
+                <div class="skills-matrix">
+                    <div class="skill-row" data-reveal>
+                        <div class="skill-row-head">
+                            <span class="skill-num">01</span>
+                            <h3 class="skill-cat-title">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                                <span data-lang="skill-cat-data">Data Analysis</span>
+                            </h3>
+                        </div>
+                        <ul class="skill-tags">
+                            <li>Python (Pandas, NumPy)</li>
+                            <li>Visualisasi Data</li>
+                            <li>Analisis Statistik Deskriptif</li>
+                            <li>TikTok Analytics</li>
+                            <li>Shopee Analytics</li>
+                        </ul>
+                    </div>
+
+                    <div class="skill-row" data-reveal>
+                        <div class="skill-row-head">
+                            <span class="skill-num">02</span>
+                            <h3 class="skill-cat-title">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48 2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48 2.83-2.83"/></svg>
+                                <span data-lang="skill-cat-ml">Machine Learning</span>
+                            </h3>
+                        </div>
+                        <ul class="skill-tags">
+                            <li>Scikit-learn</li>
+                            <li>Modeling</li>
+                            <li>Prediksi Data</li>
+                            <li>Jupyter Notebook</li>
+                        </ul>
+                    </div>
+
+                    <div class="skill-row" data-reveal>
+                        <div class="skill-row-head">
+                            <span class="skill-num">03</span>
+                            <h3 class="skill-cat-title">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                                <span data-lang="skill-cat-prog">Programming</span>
+                            </h3>
+                        </div>
+                        <ul class="skill-tags">
+                            <li>Python</li>
+                            <li>PHP</li>
+                            <li>HTML</li>
+                            <li>CSS</li>
+                            <li>JavaScript</li>
+                            <li data-lang="skill-vibe-coding">Vibe Coding Enthusiast</li>
+                        </ul>
+                    </div>
+
+                    <div class="skill-row" data-reveal>
+                        <div class="skill-row-head">
+                            <span class="skill-num">04</span>
+                            <h3 class="skill-cat-title">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+                                <span data-lang="skill-cat-db">Database &amp; Version Control</span>
+                            </h3>
+                        </div>
+                        <ul class="skill-tags">
+                            <li>MySQL</li>
+                            <li>Git / Version Control</li>
+                        </ul>
+                    </div>
+
+                    <div class="skill-row" data-reveal>
+                        <div class="skill-row-head">
+                            <span class="skill-num">05</span>
+                            <h3 class="skill-cat-title">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg>
+                                <span data-lang="skill-cat-design">Design &amp; Creative</span>
+                            </h3>
+                        </div>
+                        <ul class="skill-tags">
+                            <li>Figma</li>
+                            <li>Canva</li>
+                            <li>CapCut</li>
+                            <li>Fotografi</li>
+                            <li>Videografi</li>
+                        </ul>
+                    </div>
+
+                    <div class="skill-row" data-reveal>
+                        <div class="skill-row-head">
+                            <span class="skill-num">06</span>
+                            <h3 class="skill-cat-title">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                                <span data-lang="skill-cat-tools">Project Tools</span>
+                            </h3>
+                        </div>
+                        <ul class="skill-tags">
+                            <li>Trello (Agile/Scrum)</li>
+                            <li>Visual Studio Code</li>
+                            <li>Microsoft Office</li>
+                        </ul>
+                    </div>
+
+                    <div class="skill-row" data-reveal>
+                        <div class="skill-row-head">
+                            <span class="skill-num">07</span>
+                            <h3 class="skill-cat-title">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                                <span data-lang="skill-cat-soft">Soft Skills</span>
+                            </h3>
+                        </div>
+                        <ul class="skill-tags">
+                            <li>Analytical Thinking</li>
+                            <li>Data Storytelling</li>
+                            <li>Kepemimpinan</li>
+                            <li>Komunikasi</li>
+                            <li>Problem Solving</li>
+                            <li>Adaptif</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PROJECTS SECTION (3D EXPLODED MULTI-LAYER CARDS) ==================== -->
+        <section id="projects" class="section projects-section" aria-labelledby="projectsHeading">
+            <div class="container">
+                <div class="section-head" data-reveal>
+                    <span class="section-index">04</span>
+                    <div class="section-head-copy">
+                        <p class="section-kicker" data-lang="section-projects-tag">Selected Engineering</p>
+                        <h2 id="projectsHeading" class="section-title" data-lang="section-projects-title">Project KIRA</h2>
+                    </div>
+                </div>
+
+                <div class="projects-grid">
+                    <!-- Project 01: HireVista -->
+                    <article class="project-exploded-card" data-project-card data-reveal>
+                        <div class="proj-stage">
+                            <div class="proj-scene">
+                                <div class="proj-layer proj-layer-stack" aria-hidden="true">
+                                    <span class="layer-tag">ARCHITECTURE</span>
+                                    <div class="arch-nodes">
+                                        <span>React UI</span>
+                                        <span>FastAPI</span>
+                                        <span>OpenAI NLP</span>
+                                    </div>
+                                </div>
+                                <div class="proj-layer proj-layer-brand">
+                                    <img src="assets/images/logos/hirevista.png" alt="HireVista Platform Logo" width="320" height="180" loading="lazy" decoding="async" class="proj-logo-img">
+                                </div>
+                                <div class="proj-layer proj-layer-badge" aria-hidden="true">
+                                    <span class="proj-index">01</span>
+                                    <span class="proj-domain">NLP / AI</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="proj-content">
+                            <div class="proj-header">
+                                <h3 class="proj-title">HireVista</h3>
+                                <p class="proj-subtitle" data-lang="hirevista-sub">Automated CV Analyzer</p>
+                            </div>
+                            <div class="status-notice" id="hirevistaDemoHint" role="note">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                                <span data-lang="hirevista-demo-notice">Not yet compatible for live demo</span>
+                            </div>
+                            <p class="proj-desc" data-lang="hirevista-desc">An intelligent application that analyzes CVs and resumes using NLP, delivering automated screening, candidate ranking, skill extraction, and structured recruiter insights.</p>
+                            <ul class="proj-tech-list">
+                                <li>Python</li>
+                                <li>OpenAI API</li>
+                                <li>FastAPI</li>
+                                <li>React</li>
+                            </ul>
+                            <div class="proj-links">
+                                <span class="demo-btn-wrap">
+                                    <a href="https://interim-licenses-tired-bias.trycloudflare.com/dashboard/" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary" aria-describedby="hirevistaDemoHint hirevistaTunnelTip">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                                        <span data-lang="btn-live-demo">Live Demo</span>
+                                    </a>
+                                    <span class="demo-tooltip" id="hirevistaTunnelTip" role="tooltip" data-lang="hirevista-demo-tooltip">Temporary tunnel URL: demo may be offline or incompatible.</span>
+                                </span>
+                                <a href="https://github.com/KIRA-MARFIKI/hirevista" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.16c-3.2.7-3.87-1.35-3.87-1.35-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.9 10.9 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+                                    <span>GitHub</span>
+                                </a>
+                                <button type="button" class="text-action-btn" data-detail-trigger="proj-hirevista" data-detail-notice="hirevista-demo-notice">
+                                    <span data-lang="btn-read-detail">Read Full Details</span>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+                                </button>
+                            </div>
+                            <p class="demo-inline-hint" data-lang="hirevista-demo-tooltip">Temporary tunnel URL: demo may be offline or incompatible.</p>
+                        </div>
+                    </article>
+
+                    <!-- Project 02: MyBengkel Center System -->
+                    <article class="project-exploded-card" data-project-card data-reveal>
+                        <div class="proj-stage">
+                            <div class="proj-scene">
+                                <div class="proj-layer proj-layer-stack" aria-hidden="true">
+                                    <span class="layer-tag">MODULES</span>
+                                    <div class="arch-nodes">
+                                        <span>Booking</span>
+                                        <span>Service Admin (SA)</span>
+                                        <span>Warehouse</span>
+                                    </div>
+                                </div>
+                                <div class="proj-layer proj-layer-brand">
+                                    <svg class="proj-svg-diagram" viewBox="0 0 240 135" fill="none" aria-label="MyBengkel Center System Scope Diagram" role="img">
+                                        <rect x="18" y="20" width="90" height="40" rx="4" stroke="#FACC15" stroke-width="1.6"/>
+                                        <rect x="132" y="20" width="90" height="40" rx="4" stroke="#FFFFFF" stroke-width="1.4"/>
+                                        <rect x="18" y="76" width="90" height="40" rx="4" stroke="#FFFFFF" stroke-width="1.4"/>
+                                        <rect x="132" y="76" width="90" height="40" rx="4" stroke="#FF6B00" stroke-width="1.8"/>
+                                        <line x1="108" y1="40" x2="132" y2="40" stroke="#FF6B00" stroke-width="1.8"/>
+                                        <line x1="63" y1="60" x2="63" y2="76" stroke="#FACC15" stroke-width="1.6"/>
+                                        <line x1="177" y1="60" x2="177" y2="76" stroke="#FF6B00" stroke-width="1.8"/>
+                                        <line x1="108" y1="96" x2="132" y2="96" stroke="#FACC15" stroke-width="1.6"/>
+                                        <circle cx="120" cy="68" r="10" fill="#121212" stroke="#FF6B00" stroke-width="2"/>
+                                        <circle cx="120" cy="68" r="3" fill="#FACC15"/>
+                                    </svg>
+                                </div>
+                                <div class="proj-layer proj-layer-badge" aria-hidden="true">
+                                    <span class="proj-index">02</span>
+                                    <span class="proj-domain">WORKSHOP</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="proj-content">
+                            <div class="proj-header">
+                                <h3 class="proj-title">MyBengkel Center System</h3>
+                                <p class="proj-subtitle" data-lang="mybengkel-sub">Workshop Booking, Warehouse &amp; Parts Sales Platform</p>
+                            </div>
+                            <p class="proj-desc" data-lang="mybengkel-desc">A unified workshop platform covering customer service booking, Service Admin (SA) workflows, warehouse stock management, and spare parts and apparel sales.</p>
+                            <ul class="proj-tech-list">
+                                <li>Booking System</li>
+                                <li>Service Admin (SA)</li>
+                                <li>Warehouse</li>
+                                <li>Parts &amp; Apparel</li>
+                            </ul>
+                            <div class="proj-links">
+                                <a href="https://mybengkel.kismenata12.workers.dev/" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                                    <span data-lang="btn-live-demo">Live Demo</span>
+                                </a>
+                                <a href="https://github.com/KIRA-MARFIKI/MyBengkel" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.16c-3.2.7-3.87-1.35-3.87-1.35-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.9 10.9 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+                                    <span>GitHub</span>
+                                </a>
+                                <button type="button" class="text-action-btn" data-detail-trigger="proj-mybengkel">
+                                    <span data-lang="btn-read-detail">Read Full Details</span>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 03: PAP Asist -->
+                    <article class="project-exploded-card" data-project-card data-reveal>
+                        <div class="proj-stage">
+                            <div class="proj-scene">
+                                <div class="proj-layer proj-layer-stack" aria-hidden="true">
+                                    <span class="layer-tag">CATALOG SEARCH</span>
+                                    <div class="arch-nodes">
+                                        <span>Local Terms</span>
+                                        <span>AI Search</span>
+                                        <span>Standard Parts</span>
+                                    </div>
+                                </div>
+                                <div class="proj-layer proj-layer-brand">
+                                    <svg class="proj-svg-diagram" viewBox="0 0 240 135" fill="none" aria-label="PAP Asist AI Search Diagram" role="img">
+                                        <rect x="18" y="42" width="62" height="50" rx="4" stroke="#FFFFFF" stroke-width="1.4"/>
+                                        <circle cx="120" cy="67" r="24" stroke="#FF6B00" stroke-width="2.2"/>
+                                        <line x1="138" y1="85" x2="150" y2="97" stroke="#FACC15" stroke-width="2.6" stroke-linecap="round"/>
+                                        <rect x="160" y="42" width="62" height="50" rx="4" stroke="#FACC15" stroke-width="1.8"/>
+                                        <line x1="80" y1="67" x2="96" y2="67" stroke="#FF6B00" stroke-width="2"/>
+                                        <line x1="144" y1="67" x2="160" y2="67" stroke="#FACC15" stroke-width="2"/>
+                                        <line x1="28" y1="58" x2="70" y2="58" stroke="#B8B8B8" stroke-width="1.4"/>
+                                        <line x1="28" y1="74" x2="60" y2="74" stroke="#B8B8B8" stroke-width="1.4"/>
+                                        <line x1="170" y1="58" x2="212" y2="58" stroke="#FACC15" stroke-width="1.6"/>
+                                        <line x1="170" y1="74" x2="204" y2="74" stroke="#FFFFFF" stroke-width="1.4"/>
+                                    </svg>
+                                </div>
+                                <div class="proj-layer proj-layer-badge" aria-hidden="true">
+                                    <span class="proj-index">03</span>
+                                    <span class="proj-domain">AI SEARCH</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="proj-content">
+                            <div class="proj-header">
+                                <h3 class="proj-title">PAP Asist</h3>
+                                <p class="proj-subtitle" data-lang="papasist-sub">Spare Parts &amp; Apparel Search System (Menara Agung Padang Panjang)</p>
+                            </div>
+                            <p class="proj-desc" data-lang="papasist-desc">A dedicated AI search system for Menara Agung Padang Panjang's spare parts and apparel catalog that converts local workshop terms into standard international part names for sales staff.</p>
+                            <ul class="proj-tech-list">
+                                <li>AI Search</li>
+                                <li>Spare Parts &amp; Apparel</li>
+                                <li>Menara Agung Padang Panjang</li>
+                            </ul>
+                            <div class="proj-links">
+                                <a href="https://pap-asist-project.pap-asist.workers.dev/" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                                    <span data-lang="btn-live-demo">Live Demo</span>
+                                </a>
+                                <a href="https://github.com/KIRA-MARFIKI/PAP_ASIST_PROJECT" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.16c-3.2.7-3.87-1.35-3.87-1.35-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.9 10.9 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+                                    <span>GitHub</span>
+                                </a>
+                                <button type="button" class="text-action-btn" data-detail-trigger="proj-papasist">
+                                    <span data-lang="btn-read-detail">Read Full Details</span>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 04: Warehouse Project -->
+                    <article class="project-exploded-card" data-project-card data-reveal>
+                        <div class="proj-stage">
+                            <div class="proj-scene">
+                                <div class="proj-layer proj-layer-stack" aria-hidden="true">
+                                    <span class="layer-tag">ARCHITECTURE</span>
+                                    <div class="arch-nodes">
+                                        <span>Laravel MVC</span>
+                                        <span>MySQL DB</span>
+                                        <span>Stock Ledger</span>
+                                    </div>
+                                </div>
+                                <div class="proj-layer proj-layer-brand">
+                                    <svg class="proj-svg-diagram" viewBox="0 0 240 135" fill="none" aria-label="Warehouse Management System Diagram" role="img">
+                                        <rect x="20" y="22" width="200" height="90" rx="6" stroke="#222222" stroke-width="1.5"/>
+                                        <path d="M36 52 L120 28 L204 52" stroke="#FF6B00" stroke-width="2.5"/>
+                                        <rect x="44" y="64" width="42" height="34" stroke="#FACC15" stroke-width="1.8"/>
+                                        <rect x="99" y="64" width="42" height="34" stroke="#FFFFFF" stroke-width="1.5"/>
+                                        <rect x="154" y="64" width="42" height="34" stroke="#FACC15" stroke-width="1.8"/>
+                                        <line x1="65" y1="64" x2="65" y2="98" stroke="#222222" stroke-width="1.2"/>
+                                        <line x1="120" y1="64" x2="120" y2="98" stroke="#222222" stroke-width="1.2"/>
+                                        <line x1="175" y1="64" x2="175" y2="98" stroke="#222222" stroke-width="1.2"/>
+                                    </svg>
+                                </div>
+                                <div class="proj-layer proj-layer-badge" aria-hidden="true">
+                                    <span class="proj-index">04</span>
+                                    <span class="proj-domain">WEB ERP</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="proj-content">
+                            <div class="proj-header">
+                                <h3 class="proj-title">Warehouse Project</h3>
+                                <p class="proj-subtitle" data-lang="warehouse-sub">Warehouse Management System</p>
+                            </div>
+                            <p class="proj-desc" data-lang="warehouse-desc">Web application for fast, structured warehouse storage operations. Includes inventory tracking, real-time stock control, and operational reporting.</p>
+                            <ul class="proj-tech-list">
+                                <li>PHP</li>
+                                <li>Laravel</li>
+                                <li>MySQL</li>
+                                <li>JavaScript</li>
+                            </ul>
+                            <div class="proj-links">
+                                <a href="https://github.com/mubdikhsan/WEREHOUSE-Project" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.16c-3.2.7-3.87-1.35-3.87-1.35-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.9 10.9 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+                                    <span>GitHub</span>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 05: E-Gedung -->
+                    <article class="project-exploded-card" data-project-card data-reveal>
+                        <div class="proj-stage">
+                            <div class="proj-scene">
+                                <div class="proj-layer proj-layer-stack" aria-hidden="true">
+                                    <span class="layer-tag">ARCHITECTURE</span>
+                                    <div class="arch-nodes">
+                                        <span>Booking Engine</span>
+                                        <span>Laravel API</span>
+                                        <span>MySQL</span>
+                                    </div>
+                                </div>
+                                <div class="proj-layer proj-layer-brand">
+                                    <img src="assets/images/logos/e-gedung.png" alt="E-Gedung System Logo" width="220" height="220" loading="lazy" decoding="async" class="proj-logo-img proj-logo-square">
+                                </div>
+                                <div class="proj-layer proj-layer-badge" aria-hidden="true">
+                                    <span class="proj-index">05</span>
+                                    <span class="proj-domain">FACILITY</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="proj-content">
+                            <div class="proj-header">
+                                <h3 class="proj-title">E-Gedung</h3>
+                                <p class="proj-subtitle" data-lang="egedung-sub">Building Management System</p>
+                            </div>
+                            <p class="proj-desc" data-lang="egedung-desc">Facility booking and building management platform covering maintenance schedules, tenant records, utility tracking, and automated administrative reporting.</p>
+                            <ul class="proj-tech-list">
+                                <li>PHP</li>
+                                <li>Laravel</li>
+                                <li>MySQL</li>
+                                <li>JavaScript</li>
+                            </ul>
+                            <div class="proj-links">
+                                <a href="https://drive.google.com/drive/folders/14aSe64TDkWExXIkvv51HjRRiqMc6pw4k?usp=drive_link" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                                    <span>Google Drive</span>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PHOTOGRAPHY (COMPACT LIGHTBOX GALLERY) ==================== -->
+        <section id="photography" class="section photography-section" aria-labelledby="photographyHeading">
+            <div class="container">
+                <div class="section-head section-head-split" data-reveal>
+                    <div class="section-head-left">
+                        <span class="section-index">05</span>
+                        <div class="section-head-copy">
+                            <p class="section-kicker" data-lang="section-photo-tag">Visual Studies</p>
+                            <h2 id="photographyHeading" class="section-title" data-lang="section-photo-title">Selected Photography</h2>
+                        </div>
+                    </div>
+                    <p class="gallery-hint" data-lang="photo-gallery-hint">Select any frame to open fullscreen lightbox</p>
+                </div>
+
+                <div class="lightbox-gallery-grid" id="photoGalleryGrid">
+                    <article class="gallery-card" data-reveal>
+                        <button type="button" class="gallery-tile" data-gallery-group="photography" data-media-type="photo" data-media-src="assets/images/photos/1foto.jpg" data-media-title="Portrait Session" data-media-caption="Professional Portrait Photography">
+                            <div class="gallery-thumb">
+                                <img src="assets/images/photos/1foto.jpg" alt="Portrait Session Photography" width="600" height="450" loading="lazy" decoding="async">
+                            </div>
+                            <div class="gallery-meta">
+                                <span class="gallery-num">01</span>
+                                <span class="gallery-title">Portrait Session</span>
+                                <span class="gallery-sub">Portrait</span>
+                            </div>
+                        </button>
+                    </article>
+
+                    <article class="gallery-card" data-reveal>
+                        <button type="button" class="gallery-tile" data-gallery-group="photography" data-media-type="photo" data-media-src="assets/images/photos/2foto.jpg" data-media-title="Nature Landscape" data-media-caption="Outdoor &amp; Nature Photography">
+                            <div class="gallery-thumb">
+                                <img src="assets/images/photos/2foto.jpg" alt="Nature Landscape Photography" width="600" height="450" loading="lazy" decoding="async">
+                            </div>
+                            <div class="gallery-meta">
+                                <span class="gallery-num">02</span>
+                                <span class="gallery-title">Nature Landscape</span>
+                                <span class="gallery-sub">Nature</span>
+                            </div>
+                        </button>
+                    </article>
+
+                    <article class="gallery-card" data-reveal>
+                        <button type="button" class="gallery-tile" data-gallery-group="photography" data-media-type="photo" data-media-src="assets/images/photos/3foto.jpg" data-media-title="Urban Explorer" data-media-caption="City &amp; Street Photography">
+                            <div class="gallery-thumb">
+                                <img src="assets/images/photos/3foto.jpg" alt="Urban Explorer Street Photography" width="600" height="450" loading="lazy" decoding="async">
+                            </div>
+                            <div class="gallery-meta">
+                                <span class="gallery-num">03</span>
+                                <span class="gallery-title">Urban Explorer</span>
+                                <span class="gallery-sub">Street</span>
+                            </div>
+                        </button>
+                    </article>
+
+                    <article class="gallery-card" data-reveal>
+                        <button type="button" class="gallery-tile" data-gallery-group="photography" data-media-type="photo" data-media-src="assets/images/photos/4foto.jpg" data-media-title="Event Coverage" data-media-caption="Event &amp; Ceremony Photography">
+                            <div class="gallery-thumb">
+                                <img src="assets/images/photos/4foto.jpg" alt="Event Coverage Photography" width="600" height="450" loading="lazy" decoding="async">
+                            </div>
+                            <div class="gallery-meta">
+                                <span class="gallery-num">04</span>
+                                <span class="gallery-title">Event Coverage</span>
+                                <span class="gallery-sub">Event</span>
+                            </div>
+                        </button>
+                    </article>
+
+                    <article class="gallery-card" data-reveal>
+                        <button type="button" class="gallery-tile" data-gallery-group="photography" data-media-type="photo" data-media-src="assets/images/photos/7foto.jpg" data-media-title="Architecture" data-media-caption="Building &amp; Structure Photography">
+                            <div class="gallery-thumb">
+                                <img src="assets/images/photos/7foto.jpg" alt="Architecture Structure Photography" width="600" height="450" loading="lazy" decoding="async">
+                            </div>
+                            <div class="gallery-meta">
+                                <span class="gallery-num">05</span>
+                                <span class="gallery-title">Architecture</span>
+                                <span class="gallery-sub">Structure</span>
+                            </div>
+                        </button>
+                    </article>
+
+                    <article class="gallery-card" data-reveal>
+                        <button type="button" class="gallery-tile" data-gallery-group="photography" data-media-type="photo" data-media-src="assets/images/photos/8foto.jpg" data-media-title="Culinary Art" data-media-caption="Food &amp; Beverage Photography">
+                            <div class="gallery-thumb">
+                                <img src="assets/images/photos/8foto.jpg" alt="Culinary Art Food Photography" width="600" height="450" loading="lazy" decoding="async">
+                            </div>
+                            <div class="gallery-meta">
+                                <span class="gallery-num">06</span>
+                                <span class="gallery-title">Culinary Art</span>
+                                <span class="gallery-sub">Culinary</span>
+                            </div>
+                        </button>
+                    </article>
+
+                    <article class="gallery-card" data-reveal>
+                        <button type="button" class="gallery-tile" data-gallery-group="photography" data-media-type="photo" data-media-src="assets/images/photos/9foto.jpg" data-media-title="Wildlife Moment" data-media-caption="Nature &amp; Wildlife Photography">
+                            <div class="gallery-thumb">
+                                <img src="assets/images/photos/9foto.jpg" alt="Wildlife Moment Nature Photography" width="600" height="450" loading="lazy" decoding="async">
+                            </div>
+                            <div class="gallery-meta">
+                                <span class="gallery-num">07</span>
+                                <span class="gallery-title">Wildlife Moment</span>
+                                <span class="gallery-sub">Wildlife</span>
+                            </div>
+                        </button>
+                    </article>
+
+                    <article class="gallery-card" data-reveal>
+                        <button type="button" class="gallery-tile" data-gallery-group="photography" data-media-type="photo" data-media-src="assets/images/photos/11foto.jpeg" data-media-title="Night Lights" data-media-caption="Night &amp; Low Light Photography">
+                            <div class="gallery-thumb">
+                                <img src="assets/images/photos/11foto.jpeg" alt="Night Lights Low Light Photography" width="600" height="450" loading="lazy" decoding="async">
+                            </div>
+                            <div class="gallery-meta">
+                                <span class="gallery-num">08</span>
+                                <span class="gallery-title">Night Lights</span>
+                                <span class="gallery-sub">Low Light</span>
+                            </div>
+                        </button>
+                    </article>
+
+                    <article class="gallery-card" data-reveal>
+                        <button type="button" class="gallery-tile" data-gallery-group="photography" data-media-type="photo" data-media-src="assets/images/photos/12foto.jpg" data-media-title="Macro Detail" data-media-caption="Close-up &amp; Macro Photography">
+                            <div class="gallery-thumb">
+                                <img src="assets/images/photos/12foto.jpg" alt="Macro Detail Close-up Photography" width="600" height="450" loading="lazy" decoding="async">
+                            </div>
+                            <div class="gallery-meta">
+                                <span class="gallery-num">09</span>
+                                <span class="gallery-title">Macro Detail</span>
+                                <span class="gallery-sub">Macro</span>
+                            </div>
+                        </button>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== CREATIVE ARCHIVE (LOGOS & VIDEO WITH VIEW TRANSITIONS) ==================== -->
+        <section id="creative-project" class="section creative-section" aria-labelledby="creativeHeading">
+            <div class="container">
+                <div class="section-head section-head-split" data-reveal>
+                    <div class="section-head-left">
+                        <span class="section-index">06</span>
+                        <div class="section-head-copy">
+                            <p class="section-kicker" data-lang="section-creative-tag">Visual &amp; Motion</p>
+                            <h2 id="creativeHeading" class="section-title" data-lang="section-creative-title">Creative Archive</h2>
+                        </div>
+                    </div>
+
+                    <div class="filter-bar" role="tablist" aria-label="Creative Categories">
+                        <button type="button" class="filter-btn active" role="tab" aria-selected="true" data-creative-filter="all" data-lang="creative-filter-all">All</button>
+                        <button type="button" class="filter-btn" role="tab" aria-selected="false" data-creative-filter="logo" data-lang="creative-logo">Logo Design</button>
+                        <button type="button" class="filter-btn" role="tab" aria-selected="false" data-creative-filter="video" data-lang="creative-video">Video Creative</button>
+                    </div>
+                </div>
+
+                <div class="creative-grid" id="creativeGrid">
+                    <!-- Logo Items -->
+                    <article class="creative-card" data-creative-type="logo" data-reveal>
+                        <button type="button" class="creative-trigger" data-gallery-group="logo" data-media-type="logo" data-media-src="assets/images/logos/marfiki.jpg" data-media-title="Marfiki" data-media-caption="Personal Branding">
+                            <div class="creative-media creative-media-square">
+                                <img src="assets/images/logos/marfiki.jpg" alt="Marfiki Personal Branding Logo" width="400" height="400" loading="lazy" decoding="async">
+                            </div>
+                            <div class="creative-meta">
+                                <span class="creative-kind">LOGO</span>
+                                <h3>Marfiki</h3>
+                                <p>Personal Branding</p>
+                            </div>
+                        </button>
+                    </article>
+
+                    <article class="creative-card" data-creative-type="logo" data-reveal>
+                        <button type="button" class="creative-trigger" data-gallery-group="logo" data-media-type="logo" data-media-src="assets/images/logos/hirevista.png" data-media-title="HireVista" data-media-caption="CV Analyzer Platform">
+                            <div class="creative-media creative-media-square">
+                                <img src="assets/images/logos/hirevista.png" alt="HireVista Brand Logo" width="400" height="225" loading="lazy" decoding="async">
+                            </div>
+                            <div class="creative-meta">
+                                <span class="creative-kind">LOGO</span>
+                                <h3>HireVista</h3>
+                                <p>CV Analyzer Platform</p>
+                            </div>
+                        </button>
+                    </article>
+
+                    <article class="creative-card" data-creative-type="logo" data-reveal>
+                        <button type="button" class="creative-trigger" data-gallery-group="logo" data-media-type="logo" data-media-src="assets/images/logos/e-gedung.png" data-media-title="E-Gedung" data-media-caption="Building Management System">
+                            <div class="creative-media creative-media-square">
+                                <img src="assets/images/logos/e-gedung.png" alt="E-Gedung Brand Logo" width="400" height="400" loading="lazy" decoding="async">
+                            </div>
+                            <div class="creative-meta">
+                                <span class="creative-kind">LOGO</span>
+                                <h3>E-Gedung</h3>
+                                <p>Building Management System</p>
+                            </div>
+                        </button>
+                    </article>
+
+                    <article class="creative-card" data-creative-type="logo" data-reveal>
+                        <button type="button" class="creative-trigger" data-gallery-group="logo" data-media-type="logo" data-media-src="assets/images/logos/speranzs.jpg" data-media-title="Speranzs" data-media-caption="Brand Identity Design">
+                            <div class="creative-media creative-media-square">
+                                <img src="assets/images/logos/speranzs.jpg" alt="Speranzs Brand Identity Logo" width="400" height="400" loading="lazy" decoding="async">
+                            </div>
+                            <div class="creative-meta">
+                                <span class="creative-kind">LOGO</span>
+                                <h3>Speranzs</h3>
+                                <p>Brand Identity Design</p>
+                            </div>
+                        </button>
+                    </article>
+
+                    <!-- Video Items -->
+                    <article class="creative-card creative-card-video" data-creative-type="video" data-reveal>
+                        <button type="button" class="creative-trigger" data-gallery-group="video" data-media-type="video" data-media-src="assets/videos/video1.mp4" data-media-title="Cinematic Story" data-media-caption="Cinematic Video Production">
+                            <div class="creative-media creative-media-video">
+                                <video preload="metadata" muted playsinline width="640" height="360">
+                                    <source src="assets/videos/video1.mp4" type="video/mp4">
+                                </video>
+                                <span class="video-play-indicator" aria-hidden="true">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                                </span>
+                            </div>
+                            <div class="creative-meta">
+                                <span class="creative-kind">VIDEO</span>
+                                <h3>Cinematic Story</h3>
+                                <p>Cinematic Video Production</p>
+                            </div>
+                        </button>
+                    </article>
+
+                    <article class="creative-card creative-card-video" data-creative-type="video" data-reveal>
+                        <button type="button" class="creative-trigger" data-gallery-group="video" data-media-type="video" data-media-src="assets/videos/video2.mp4" data-media-title="Brand Commercial" data-media-caption="Commercial Video Production">
+                            <div class="creative-media creative-media-video">
+                                <video preload="metadata" muted playsinline width="640" height="360">
+                                    <source src="assets/videos/video2.mp4" type="video/mp4">
+                                </video>
+                                <span class="video-play-indicator" aria-hidden="true">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                                </span>
+                            </div>
+                            <div class="creative-meta">
+                                <span class="creative-kind">VIDEO</span>
+                                <h3>Brand Commercial</h3>
+                                <p>Commercial Video Production</p>
+                            </div>
+                        </button>
+                    </article>
+
+                    <article class="creative-card creative-card-video" data-creative-type="video" data-reveal>
+                        <button type="button" class="creative-trigger" data-gallery-group="video" data-media-type="video" data-media-src="assets/videos/video3.mp4" data-media-title="Event Highlight" data-media-caption="Event Video Production">
+                            <div class="creative-media creative-media-video">
+                                <video preload="metadata" muted playsinline width="640" height="360">
+                                    <source src="assets/videos/video3.mp4" type="video/mp4">
+                                </video>
+                                <span class="video-play-indicator" aria-hidden="true">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                                </span>
+                            </div>
+                            <div class="creative-meta">
+                                <span class="creative-kind">VIDEO</span>
+                                <h3>Event Highlight</h3>
+                                <p>Event Video Production</p>
+                            </div>
+                        </button>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== CONTACT SECTION ==================== -->
+        <section id="contact" class="section contact-section" aria-labelledby="contactHeading">
+            <div class="container">
+                <div class="section-head" data-reveal>
+                    <span class="section-index">07</span>
+                    <div class="section-head-copy">
+                        <p class="section-kicker" data-lang="section-contact">Get In Touch</p>
+                        <h2 id="contactHeading" class="section-title" data-lang="contact-title">Let's Work Together</h2>
+                    </div>
+                </div>
+
+                <div class="contact-layout">
+                    <div class="contact-direct" data-reveal>
+                        <p class="contact-lead" data-lang="contact-description">Open to software engineering, machine learning, AI development, and creative collaboration. Send a message directly or reach out through the channels below.</p>
+
+                        <div class="contact-cards">
+                            <a href="mailto:xeonfiki@gmail.com" class="contact-channel">
+                                <span class="channel-icon" aria-hidden="true">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                                </span>
+                                <span class="channel-text">
+                                    <span class="channel-label" data-lang="contact-label-email">Email</span>
+                                    <span class="channel-value">xeonfiki@gmail.com</span>
+                                </span>
                             </a>
-                            <a href="#contact" class="btn btn-outline">
-                                <span data-lang="hero-btn-contact">Get In Touch</span>
-                            </a>
-                        </div>
-                    </div>
-                    <div class="hero-visual">
-                        <div class="hero-blob"></div>
-                        <div class="floating-icons">
-                            <i class="fas fa-chart-line" data-float="1"></i>
-                            <i class="fas fa-code" data-float="2"></i>
-                            <i class="fas fa-brain" data-float="3"></i>
-                            <i class="fas fa-database" data-float="4"></i>
-                        </div>
-                    </div>
-                </div>
-            </section>
 
-            <!-- ==================== ABOUT SECTION ==================== -->
-            <section id="about" class="section">
-                <div class="section-header">
-                    <span class="section-tag" data-lang="section-about-tag">About Me</span>
-                    <h2 class="section-title" data-lang="section-about-title">Passionate About Data & Technology</h2>
-                </div>
-                <div class="about-content">
-                    <div class="about-text">
-                        <p class="about-paragraph" data-lang="about-para-1">
-                            Fresh graduate <strong>D4 Software Engineering (GPA 3.65)</strong> with expertise in
-                            data analytics, machine learning, and AI-based application development using Python and Laravel.
-                        </p>
-                        <p class="about-paragraph" data-lang="about-para-2">
-                            Experienced in analyzing business performance metrics from TikTok Analytics and Shopee Seller Center
-                            which contribute to increasing audience engagement by 20%, as well as building digitization solutions
-                            that increase workflow efficiency by up to 40%.
-                        </p>
-                        <p class="about-paragraph" data-lang="about-para-3">
-                            Able to turn raw data into concrete and measurable business decisions, creating intelligent solutions
-                            that drive innovation and business growth.
-                        </p>
-                        <div class="about-stats">
-                            <div class="stat-item">
-                                <span class="stat-number">1+</span>
-                                <span class="stat-label" data-lang="stat-years">Years Experience</span>
-                            </div>
-                            <div class="stat-item">
-                                <span class="stat-number">3+</span>
-                                <span class="stat-label" data-lang="stat-projects">Projects Completed</span>
-                            </div>
-                            <div class="stat-item">
-                                <span class="stat-number">NONE</span>
-                                <span class="stat-label" data-lang="stat-clients">Happy Clients</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="about-image">
-                        <div class="image-frame">
-                            <div class="image-placeholder">
-                                <img src="galery/profile/1.jpg" alt="Profile Photo" class="flexible-profile-image">
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- ==================== EXPERIENCE SECTION ==================== -->
-            <section id="experience" class="section">
-                <div class="section-header">
-                    <span class="section-tag" data-lang="section-experience-tag">My Journey</span>
-                    <h2 class="section-title" data-lang="section-experience-title">Experience</h2>
-                </div>
-
-                <!-- EDUCATION Subsection -->
-                <div class="experience-subsection">
-                    <h3 class="subsection-title" data-lang="subsection-education">
-                        <i class="fas fa-graduation-cap"></i>
-                        EDUCATION
-                    </h3>
-                    <div class="timeline">
-                        <div class="timeline-item">
-                            <div class="timeline-marker">
-                                <i class="fas fa-university"></i>
-                            </div>
-                            <div class="timeline-content">
-                                <span class="timeline-date" data-lang="edu-1-date">August 2021 – August 2025</span>
-                                <h3 class="timeline-title" data-lang="edu-1-title">Sarjana Terapan (D4) Teknologi Rekayasa Perangkat Lunak</h3>
-                                <p class="timeline-company" data-lang="edu-1-company">Politeknik Negeri Padang | GPA: 3.65/4.00</p>
-                                <p class="timeline-description" data-lang="edu-1-desc">
-                                    This major equips students with skills in software development, digital project management,
-                                    and the application of data-driven and AI-driven technologies to support modern business solutions.
-                                    Developed HireVista, an AI-powered CV screening platform as final year project.
-                                    Completed internship at PT TMSC (GLU Agency) as Division Lead, Social Media & Data Analytics.
-                                    Participated in Pertukaran Mahasiswa Merdeka Batch 4 student exchange program at
-                                    Politeknik Negeri Manado, Sulawesi Utara (selected nationally by KEMENDIKBUDRISTEK).
-                                    Built E-Gedung, a Laravel-based facility booking system adopted for administrative use.
-                                    Managed university student press organization (UKM Pers Jempol) as active member.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- NON-FORMAL EDUCATION Subsection -->
-                <div class="experience-subsection">
-                    <h3 class="subsection-title" data-lang="subsection-nonformal">
-                        <i class="fas fa-certificate"></i>
-                        NON-FORMAL EDUCATION
-                    </h3>
-                    <div class="timeline">
-                        <div class="timeline-item">
-                            <div class="timeline-marker">
-                                <i class="fas fa-laptop"></i>
-                            </div>
-                            <div class="timeline-content">
-                                <span class="timeline-date" data-lang="nonformal-1-date">22-26 April 2024</span>
-                                <h3 class="timeline-title" data-lang="nonformal-1-title">Operator Komputer Madya</h3>
-                                <p class="timeline-company" data-lang="nonformal-1-company">KOMINFO</p>
-                                <p class="timeline-description" data-lang="nonformal-1-desc">
-                                    Mencapai keahlian Microsoft Office (Word, Excel, PowerPoint), meningkatkan produktivitas 30%.
-                                    Membuat laporan, Surat menyurat, mengelola data, Visualisasi data, dan membuat presentasi.
-                                </p>
-                            </div>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="timeline-marker">
-                                <i class="fas fa-code"></i>
-                            </div>
-                            <div class="timeline-content">
-                                <span class="timeline-date" data-lang="nonformal-2-date">Agustus 2023 – Desember 2023</span>
-                                <h3 class="timeline-title" data-lang="nonformal-2-title">MSIB di Hacktiv8</h3>
-                                <p class="timeline-company" data-lang="nonformal-2-company">PT. Hacktivate Teknologi Indonesia</p>
-                                <p class="timeline-description" data-lang="nonformal-2-desc">
-                                    Program Magang Studi Independen Bersertifikat dengan fokus pada pengembangan perangkat lunak dan teknologi web modern.
-                                </p>
-                            </div>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="timeline-marker">
-                                <i class="fas fa-coffee"></i>
-                            </div>
-                            <div class="timeline-content">
-                                <span class="timeline-date" data-lang="nonformal-3-date">Agustus 2023 - Oktober 2023</span>
-                                <h3 class="timeline-title" data-lang="nonformal-3-title">Pelatihan Siap Kerja Coffee Roasting</h3>
-                                <p class="timeline-company" data-lang="nonformal-3-company">BPVP KOTA PADANG</p>
-                                <p class="timeline-description" data-lang="nonformal-3-desc">
-                                    Menjadi roaster profesional dengan tingkat keberhasilan 90% selama 3 bulan.
-                                    Mengolah biji hijau kopi menjadi biji kopi harum, enak dan aman diseduh dalam 12 menit.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- WORK EXPERIENCE Subsection -->
-                <div class="experience-subsection">
-                    <h3 class="subsection-title" data-lang="subsection-work">
-                        <i class="fas fa-briefcase"></i>
-                        WORK EXPERIENCE
-                    </h3>
-                    <div class="timeline">
-                        <div class="timeline-item">
-                            <div class="timeline-marker">
-                                <i class="fas fa-warehouse"></i>
-                            </div>
-                            <div class="timeline-content">
-                                <span class="timeline-date" data-lang="work-1-date">March 2026 – May 2026</span>
-                                <h3 class="timeline-title" data-lang="work-1-title">Warehouse Admin</h3>
-                                <p class="timeline-company" data-lang="work-1-company">Yayasan Alam Bakti Utama (SPPG)</p>
-                                <p class="timeline-description" data-lang="work-1-desc">
-                                    Data Recording & Stock Control (Precision Data Entry), ensures that every movement of physical goods
-                                    is recorded precisely into the system (Excel/ERP) in real-time.
-                                    Difference & Stock Opname Analysis (Data Reconciliation & Problem Solving), physically counts items
-                                    with a team, and uses analytical skills to trace any anomalies or differences between system records
-                                    and real stocks.
-                                    Operational Reporting & Insight (Data Reporting & Storytelling), accustomed to converting raw data on
-                                    goods mutations into reports that tell management about the real condition of the warehouse.
-                                </p>
-                            </div>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="timeline-marker">
-                                <i class="fas fa-chart-line"></i>
-                            </div>
-                            <div class="timeline-content">
-                                <span class="timeline-date" data-lang="work-2-date">August 2024 – January 2025</span>
-                                <h3 class="timeline-title" data-lang="work-2-title">Project Management and Social Media Specialist Division Lead (Internship)</h3>
-                                <p class="timeline-company" data-lang="work-2-company">Abbauf Tech, TMSC</p>
-                                <p class="timeline-description" data-lang="work-2-desc">
-                                    Exported and analyzed performance data from TikTok Analytics and Shopee Seller Center to identify
-                                    engagement patterns and affiliate product conversion trends.
-                                    Compiled and presented metric-based reports (reach, CTR, conversion rate, GMV) to management,
-                                    directly informing strategic decisions on content and product portfolio.
-                                    Proposed and successfully convinced management to reconfigure live streaming setup and affiliate
-                                    product selection based on historical data analysis - recommendation was approved and implemented.
-                                    Achieved 20% increase in audience engagement across TikTok, Instagram, and Shopee.
-                                    Led and directed a social media team in executing data-validated content plans.
-                                </p>
-                            </div>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="timeline-marker">
-                                <i class="fas fa-laptop-code"></i>
-                            </div>
-                            <div class="timeline-content">
-                                <span class="timeline-date" data-lang="work-3-date">March 2022 – August 2025</span>
-                                <h3 class="timeline-title" data-lang="work-3-title">Information Technology Laboratory Assistant</h3>
-                                <p class="timeline-company" data-lang="work-3-company">Politeknik Negeri Padang</p>
-                                <p class="timeline-description" data-lang="work-3-desc">
-                                    Managed and maintained technical infrastructure of the IT Laboratory for 3+ years, covering hardware,
-                                    software, and network systems supporting daily academic operations.
-                                    Performed systematic troubleshooting and technical documentation, reducing recurring issues through
-                                    structured problem solving logs.
-                                    Assisted 100+ students per semester in operating lab systems, demonstrating strong communication
-                                    and technical support skills.
-                                </p>
-                            </div>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="timeline-marker">
-                                <i class="fas fa-video"></i>
-                            </div>
-                            <div class="timeline-content">
-                                <span class="timeline-date" data-lang="work-4-date">August 2025 – March 2026</span>
-                                <h3 class="timeline-title" data-lang="work-4-title">Social Media Specialist & Content Creator</h3>
-                                <p class="timeline-company" data-lang="work-4-company">Muth Studio</p>
-                                <p class="timeline-description" data-lang="work-4-desc">
-                                    Independently managed and grew Muth Studio's digital presence across TikTok and Instagram, building a
-                                    consistent "Modern & Aesthetic" brand identity from scratch.
-                                    Produced conversion-driven visual content that consistently reached TikTok's For You Page (FYP) and
-                                    Instagram trending feed, contributing to 60% sales growth since the studio's opening.
-                                    Designed all visual assets using Adobe Illustrator, Canva, and CapCut, maintaining brand consistency
-                                    across all platforms.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- ==================== SKILLS SECTION ==================== -->
-            <section id="skills" class="section">
-                <div class="section-header">
-                    <span class="section-tag" data-lang="section-skills-tag">My Skills</span>
-                    <h2 class="section-title" data-lang="section-skills-title">Technologies & Expertise</h2>
-                </div>
-
-                <!-- Skills Slider Container -->
-                <div class="skills-slider-container">
-                    <button class="slider-btn prev-btn" id="skillsPrevBtn">
-                        <i class="fas fa-chevron-left"></i>
-                    </button>
-
-                    <div class="skills-slider" id="skillsSlider">
-                        <div class="skill-category">
-                            <h3 class="category-title">
-                                <i class="fas fa-chart-line"></i>
-                                Data Analysis
-                            </h3>
-                            <div class="skills-list">
-                                <span class="skill-item">Python (Pandas, NumPy)</span>
-                                <span class="skill-item">Visualisasi Data</span>
-                                <span class="skill-item">Analisis Statistik Deskriptif</span>
-                                <span class="skill-item">TikTok Analytics</span>
-                                <span class="skill-item">Shopee Analytics</span>
-                            </div>
-                        </div>
-                        <div class="skill-category">
-                            <h3 class="category-title">
-                                <i class="fas fa-brain"></i>
-                                Machine Learning
-                            </h3>
-                            <div class="skills-list">
-                                <span class="skill-item">Scikit-learn</span>
-                                <span class="skill-item">Modeling</span>
-                                <span class="skill-item">Prediksi Data</span>
-                                <span class="skill-item">Jupyter Notebook</span>
-                            </div>
-                        </div>
-                        <div class="skill-category">
-                            <h3 class="category-title">
-                                <i class="fas fa-code"></i>
-                                Programming
-                            </h3>
-                            <div class="skills-list">
-                                <span class="skill-item">Python</span>
-                                <span class="skill-item">PHP</span>
-                                <span class="skill-item">Java</span>
-                                <span class="skill-item">HTML</span>
-                                <span class="skill-item">CSS</span>
-                                <span class="skill-item">JavaScript</span>
-                            </div>
-                        </div>
-                        <div class="skill-category">
-                            <h3 class="category-title">
-                                <i class="fas fa-database"></i>
-                                Database
-                            </h3>
-                            <div class="skills-list">
-                                <span class="skill-item">MySQL</span>
-                                <span class="skill-item">Git / Version Control</span>
-                            </div>
-                        </div>
-                        <div class="skill-category">
-                            <h3 class="category-title">
-                                <i class="fas fa-palette"></i>
-                                Design & Creative
-                            </h3>
-                            <div class="skills-list">
-                                <span class="skill-item">Figma</span>
-                                <span class="skill-item">Canva</span>
-                                <span class="skill-item">Adobe Illustrator</span>
-                                <span class="skill-item">CapCut</span>
-                                <span class="skill-item">After Effects</span>
-                                <span class="skill-item">Fotografi</span>
-                                <span class="skill-item">Videografi</span>
-                            </div>
-                        </div>
-                        <div class="skill-category">
-                            <h3 class="category-title">
-                                <i class="fas fa-tools"></i>
-                                Project Tools
-                            </h3>
-                            <div class="skills-list">
-                                <span class="skill-item">Trello (Agile/Scrum)</span>
-                                <span class="skill-item">Visual Studio Code</span>
-                                <span class="skill-item">Microsoft Office</span>
-                            </div>
-                        </div>
-                        <div class="skill-category">
-                            <h3 class="category-title">
-                                <i class="fas fa-users"></i>
-                                Soft Skills
-                            </h3>
-                            <div class="skills-list">
-                                <span class="skill-item">Analytical Thinking</span>
-                                <span class="skill-item">Data Storytelling</span>
-                                <span class="skill-item">Kepemimpinan</span>
-                                <span class="skill-item">Komunikasi</span>
-                                <span class="skill-item">Problem Solving</span>
-                                <span class="skill-item">Adaptif</span>
+                            <div class="contact-channel contact-channel-static">
+                                <span class="channel-icon" aria-hidden="true">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                                </span>
+                                <span class="channel-text">
+                                    <span class="channel-label" data-lang="contact-label-location">Location</span>
+                                    <span class="channel-value">Indonesia</span>
+                                </span>
                             </div>
                         </div>
                     </div>
 
-                    <button class="slider-btn next-btn" id="skillsNextBtn">
-                        <i class="fas fa-chevron-right"></i>
-                    </button>
-                </div>
+                    <form class="contact-form" id="contactForm" name="contact" method="POST" action="https://api.web3forms.com/submit" novalidate data-reveal>
+                        <input type="hidden" name="access_key" value="f27982c9-3145-41d4-8df2-40a64be66158">
+                        <input type="checkbox" name="botcheck" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
 
-                <!-- Skills Indicators -->
-                <div class="skills-indicators">
-                    <span class="indicator active" data-skills-slide="0"></span>
-                    <span class="indicator" data-skills-slide="1"></span>
-                    <span class="indicator" data-skills-slide="2"></span>
-                    <span class="indicator" data-skills-slide="3"></span>
-                    <span class="indicator" data-skills-slide="4"></span>
-                    <span class="indicator" data-skills-slide="5"></span>
-                    <span class="indicator" data-skills-slide="6"></span>
-                </div>
-            </section>
-
-            <!-- ==================== PROJECTS SECTION ==================== -->
-            <section id="projects" class="section">
-                <div class="section-header">
-                    <span class="section-tag" data-lang="section-projects-tag">My Projects</span>
-                    <h2 class="section-title" data-lang="section-projects-title">Project KIRA</h2>
-                </div>
-
-                <!-- Project Slider Container -->
-                <div class="projects-slider-container">
-                    <button class="slider-btn prev-btn" id="prevBtn">
-                        <i class="fas fa-chevron-left"></i>
-                    </button>
-
-                    <div class="projects-slider" id="projectsSlider">
-                        <!-- HireVista Project -->
-                        <div class="project-card">
-                            <div class="project-image">
-                                <div class="project-logo">
-                                    <i class="fas fa-brain"></i>
-                                </div>
-                                <div class="project-overlay">
-                                    <a href="https://github.com/mubdikhsan/HIREVISTA" target="_blank" class="project-link">
-                                        <i class="fas fa-external-link-alt"></i>
-                                    </a>
-                                </div>
-                            </div>
-                            <div class="project-info">
-                                <h3 class="project-title">HireVista</h3>
-                                <p class="project-subtitle">AI CV Analyzer</p>
-                                <p class="project-description" data-lang="hirevista-desc">
-                                    Aplikasi cerdas yang menggunakan AI untuk menganalisis CV dan resume,
-                                    menyediakan screening otomatis, peringkat kandidat, dan insight
-                                    mendalam untuk recruiter. Fitur parsing NLP dan ekstraksi skill.
-                                </p>
-                                <div class="project-links">
-                                    <a href="https://github.com/mubdikhsan/HIREVISTA" target="_blank" class="project-view-more">
-                                        <i class="fab fa-github"></i> GitHub
-                                    </a>
-                                    <a href="https://drive.google.com/drive/folders/1evJhrb2SoRQjMZ6H_QXNAsx2cp_6LCJw?usp=drive_link" target="_blank" class="project-view-more">
-                                        <i class="fab fa-google-drive"></i> Google Drive
-                                    </a>
-                                </div>
-                                <div class="project-tech">
-                                    <span class="tech-tag">Python</span>
-                                    <span class="tech-tag">OpenAI API</span>
-                                    <span class="tech-tag">FastAPI</span>
-                                    <span class="tech-tag">React</span>
-                                </div>
-                            </div>
+                        <div class="field-group">
+                            <label for="name" class="field-label" data-lang="contact-name">Your Name</label>
+                            <input type="text" id="name" name="name" autocomplete="name" minlength="2" maxlength="100" required aria-describedby="nameError" placeholder="Mubdi Marfiki" data-placeholder-lang="contact-name-placeholder">
+                            <span class="field-error" id="nameError" role="alert"></span>
                         </div>
 
-                        <!-- Warehouse Project -->
-                        <div class="project-card">
-                            <div class="project-image">
-                                <div class="project-logo">
-                                    <i class="fas fa-warehouse"></i>
-                                </div>
-                                <div class="project-overlay">
-                                    <a href="https://github.com/mubdikhsan/WEREHOUSE-Project" target="_blank" class="project-link">
-                                        <i class="fas fa-external-link-alt"></i>
-                                    </a>
-                                </div>
-                            </div>
-                            <div class="project-info">
-                                <h3 class="project-title">Warehouse Project</h3>
-                                <p class="project-subtitle">Warehouse Management System</p>
-                                <p class="project-description" data-lang="warehouse-desc">
-                                    Web application for easy and fast warehouse data storage management.
-                                    Features include inventory tracking, stock control, and operational reporting.
-                                </p>
-                                <div class="project-links">
-                                    <a href="https://github.com/mubdikhsan/WEREHOUSE-Project" target="_blank" class="project-view-more">
-                                        <i class="fab fa-github"></i> GitHub
-                                    </a>
-                                    <a href="https://drive.google.com/drive/folders/1ksHleLIX0CdRjD1wYvgWggIur43rNwDl?usp=drive_link" target="_blank" class="project-view-more">
-                                        <i class="fab fa-google-drive"></i> Google Drive
-                                    </a>
-                                </div>
-                                <div class="project-tech">
-                                    <span class="tech-tag">PHP</span>
-                                    <span class="tech-tag">Laravel</span>
-                                    <span class="tech-tag">MySQL</span>
-                                    <span class="tech-tag">JavaScript</span>
-                                </div>
-                            </div>
+                        <div class="field-group">
+                            <label for="email" class="field-label" data-lang="contact-email">Your Email</label>
+                            <input type="email" id="email" name="email" autocomplete="email" maxlength="120" required aria-describedby="emailError" placeholder="name@example.com" data-placeholder-lang="contact-email-placeholder">
+                            <span class="field-error" id="emailError" role="alert"></span>
                         </div>
 
-                        <!-- Data Analytics Project -->
-                        <div class="project-card">
-                            <div class="project-image">
-                                <div class="project-logo">
-                                    <i class="fas fa-chart-bar"></i>
-                                </div>
-                                <div class="project-overlay">
-                                    <a href="https://github.com/mubdikhsan/DATA-ANALISIS" target="_blank" class="project-link">
-                                        <i class="fas fa-external-link-alt"></i>
-                                    </a>
-                                </div>
-                            </div>
-                            <div class="project-info">
-                                <h3 class="project-title">Data Analytics</h3>
-                                <p class="project-subtitle">Business Intelligence & Analytics</p>
-                                <p class="project-description" data-lang="analytics-desc">
-                                    Data analysis project for business performance metrics from TikTok Analytics
-                                    and Shopee Seller Center. Includes data visualization and reporting.
-                                </p>
-                                <div class="project-links">
-                                    <a href="https://github.com/mubdikhsan/DATA-ANALISIS" target="_blank" class="project-view-more">
-                                        <i class="fab fa-github"></i> GitHub
-                                    </a>
-                                    <a href="https://drive.google.com/drive/folders/1Iy75RCxrU0266QIe8rUBYII_PzxrMa1H?usp=drive_link" target="_blank" class="project-view-more">
-                                        <i class="fab fa-google-drive"></i> Google Drive
-                                    </a>
-                                </div>
-                                <div class="project-tech">
-                                    <span class="tech-tag">Python</span>
-                                    <span class="tech-tag">Pandas</span>
-                                    <span class="tech-tag">NumPy</span>
-                                    <span class="tech-tag">Jupyter</span>
-                                </div>
-                            </div>
+                        <div class="field-group">
+                            <label for="subject" class="field-label" data-lang="contact-subject">Subject</label>
+                            <input type="text" id="subject" name="subject" minlength="3" maxlength="150" required aria-describedby="subjectError" placeholder="Project inquiry" data-placeholder-lang="contact-subject-placeholder">
+                            <span class="field-error" id="subjectError" role="alert"></span>
                         </div>
 
-                        <!-- E-Gedung Project -->
-                        <div class="project-card">
-                            <div class="project-image">
-                                <div class="project-logo">
-                                    <i class="fas fa-building"></i>
-                                </div>
-                                <div class="project-overlay">
-                                    <a href="#" class="project-link">
-                                        <i class="fas fa-external-link-alt"></i>
-                                    </a>
-                                </div>
+                        <div class="field-group">
+                            <div class="field-label-row">
+                                <label for="message" class="field-label" data-lang="contact-message">Your Message</label>
+                                <span class="char-counter" id="messageCounter">0 / 2000</span>
                             </div>
-                            <div class="project-info">
-                                <h3 class="project-title">E-Gedung</h3>
-                                <p class="project-subtitle">Building Management System</p>
-                                <p class="project-description" data-lang="egedung-desc">
-                                    Platform manajemen gedung komprehensif untuk mengelola fasilitas,
-                                    jadwal maintenance, informasi tenant, dan tracking utilitas.
-                                    Termasuk monitoring real-time dan reporting otomatis.
-                                </p>
-                                <div class="project-links">
-                                    <a href="#" class="project-view-more">
-                                        <i class="fab fa-github"></i> GitHub
-                                    </a>
-                                    <a href="https://drive.google.com/drive/folders/14aSe64TDkWExXIkvv51HjRRiqMc6pw4k?usp=drive_link" target="_blank" class="project-view-more">
-                                        <i class="fab fa-google-drive"></i> Google Drive
-                                    </a>
-                                </div>
-                                <div class="project-tech">
-                                    <span class="tech-tag">PHP</span>
-                                    <span class="tech-tag">Laravel</span>
-                                    <span class="tech-tag">MySQL</span>
-                                    <span class="tech-tag">JavaScript</span>
-                                </div>
-                            </div>
+                            <textarea id="message" name="message" rows="5" minlength="10" maxlength="2000" required aria-describedby="messageError" placeholder="Share project details or questions..." data-placeholder-lang="contact-message-placeholder"></textarea>
+                            <span class="field-error" id="messageError" role="alert"></span>
                         </div>
-                    </div>
 
-                    <button class="slider-btn next-btn" id="nextBtn">
-                        <i class="fas fa-chevron-right"></i>
-                    </button>
-                </div>
+                        <div class="form-status" id="formStatus" role="status" aria-live="polite" hidden></div>
 
-
-            </section>
-
-            <!-- ==================== CREATIVE PROJECT SECTION ==================== -->
-            <section id="creative-project" class="section">
-                <div class="section-header">
-                    <span class="section-tag" data-lang="section-creative-tag">Portfolio</span>
-                    <h2 class="section-title" data-lang="section-creative-title">Creative Project</h2>
-                </div>
-
-                <!-- Logo Design Row (1:1 aspect ratio) -->
-                <div class="creative-row">
-                    <h3 class="creative-row-title" onclick="openLogoModal()" style="cursor:pointer;">
-                        <i class="fas fa-palette"></i>
-                        <span data-lang="creative-logo">Logo Design</span>
-                    </h3>
-                    <div class="creative-slider-container">
-                        <button class="slider-btn prev-btn" id="creativeLogoPrevBtn">
-                            <i class="fas fa-chevron-left"></i>
-                        </button>
-                        <div class="creative-slider" id="creativeLogoSlider">
-                            <div class="creative-item creative-logo" data-modal="logo">
-                                <div class="creative-image-wrapper">
-                                    <img src="galery/logo/marfiki.jpg" alt="Marfiki Personal Branding" loading="lazy">
-                                </div>
-                                <div class="creative-info">
-                                    <h4>Marfiki</h4>
-                                    <p>Personal Branding</p>
-                                </div>
-                            </div>
-                            <div class="creative-item creative-logo" data-modal="logo">
-                                <div class="creative-image-wrapper">
-                                    <img src="galery/logo/hirevista.png" alt="HireVista Logo" loading="lazy">
-                                </div>
-                                <div class="creative-info">
-                                    <h4>HireVista</h4>
-                                    <p>AI CV Analyzer Platform</p>
-                                </div>
-                            </div>
-                            <div class="creative-item creative-logo" data-modal="logo">
-                                <div class="creative-image-wrapper">
-                                    <img src="galery/logo/e-gedung.png" alt="E-Gedung Logo" loading="lazy">
-                                </div>
-                                <div class="creative-info">
-                                    <h4>E-Gedung</h4>
-                                    <p>Building Management System</p>
-                                </div>
-                            </div>
-                            <div class="creative-item creative-logo" data-modal="logo">
-                                <div class="creative-image-wrapper">
-                                    <img src="galery/logo/speranzs.jpg" alt="Speranzs Logo" loading="lazy">
-                                </div>
-                                <div class="creative-info">
-                                    <h4>Speranzs</h4>
-                                    <p>Brand Identity Design</p>
-                                </div>
-                            </div>
-                        </div>
-                        <button class="slider-btn next-btn" id="creativeLogoNextBtn">
-                            <i class="fas fa-chevron-right"></i>
-                        </button>
-                    </div>
-                    <div class="creative-indicators" id="creativeLogoIndicators"></div>
-                </div>
-
-                <!-- Photography Row (2:3 aspect ratio) -->
-                <div class="creative-row">
-                    <h3 class="creative-row-title" onclick="openPhotoModal()" style="cursor:pointer;">
-                        <i class="fas fa-camera"></i>
-                        <span data-lang="creative-photo">Photography</span>
-                    </h3>
-                    <div class="creative-slider-container">
-                        <button class="slider-btn prev-btn" id="creativePhotoPrevBtn">
-                            <i class="fas fa-chevron-left"></i>
-                        </button>
-                        <div class="creative-slider" id="creativePhotoSlider">
-                            <div class="creative-item creative-photo" data-modal="photo">
-                                <div class="creative-image-wrapper">
-                                    <img src="galery/photo/1foto.jpg" alt="Portrait Photography" loading="lazy">
-                                </div>
-                                <div class="creative-info">
-                                    <h4>Portrait Session</h4>
-                                    <p>Professional Portrait Photography</p>
-                                </div>
-                            </div>
-                            <div class="creative-item creative-photo" data-modal="photo">
-                                <div class="creative-image-wrapper">
-                                    <img src="galery/photo/2foto.jpg" alt="Landscape Photography" loading="lazy">
-                                </div>
-                                <div class="creative-info">
-                                    <h4>Nature Landscape</h4>
-                                    <p>Outdoor & Nature Photography</p>
-                                </div>
-                            </div>
-                            <div class="creative-item creative-photo" data-modal="photo">
-                                <div class="creative-image-wrapper">
-                                    <img src="galery/photo/3foto.jpg" alt="Urban Photography" loading="lazy">
-                                </div>
-                                <div class="creative-info">
-                                    <h4>Urban Explorer</h4>
-                                    <p>City & Street Photography</p>
-                                </div>
-                            </div>
-                            <div class="creative-item creative-photo" data-modal="photo">
-                                <div class="creative-image-wrapper">
-                                    <img src="galery/photo/4foto.jpg" alt="Event Photography" loading="lazy">
-                                </div>
-                                <div class="creative-info">
-                                    <h4>Event Coverage</h4>
-                                    <p>Event & Ceremony Photography</p>
-                                </div>
-                            </div>
-                            <div class="creative-item creative-photo" data-modal="photo">
-                                <div class="creative-image-wrapper">
-                                    <img src="galery/photo/5foto.jpg" alt="Product Photography" loading="lazy">
-                                </div>
-                                <div class="creative-info">
-                                    <h4>Product Showcase</h4>
-                                    <p>Commercial Product Photography</p>
-                                </div>
-                            </div>
-                            <div class="creative-item creative-photo" data-modal="photo">
-                                <div class="creative-image-wrapper">
-                                    <img src="galery/photo/6foto.jpg" alt="Fashion Photography" loading="lazy">
-                                </div>
-                                <div class="creative-info">
-                                    <h4>Fashion Editorial</h4>
-                                    <p>Fashion & Style Photography</p>
-                                </div>
-                            </div>
-                            <div class="creative-item creative-photo" data-modal="photo">
-                                <div class="creative-image-wrapper">
-                                    <img src="galery/photo/7foto.jpg" alt="Architecture Photography" loading="lazy">
-                                </div>
-                                <div class="creative-info">
-                                    <h4>Architecture</h4>
-                                    <p>Building & Structure Photography</p>
-                                </div>
-                            </div>
-                            <div class="creative-item creative-photo" data-modal="photo">
-                                <div class="creative-image-wrapper">
-                                    <img src="galery/photo/8foto.jpg" alt="Food Photography" loading="lazy">
-                                </div>
-                                <div class="creative-info">
-                                    <h4>Culinary Art</h4>
-                                    <p>Food & Beverage Photography</p>
-                                </div>
-                            </div>
-                            <div class="creative-item creative-photo" data-modal="photo">
-                                <div class="creative-image-wrapper">
-                                    <img src="galery/photo/9foto.jpg" alt="Wildlife Photography" loading="lazy">
-                                </div>
-                                <div class="creative-info">
-                                    <h4>Wildlife Moment</h4>
-                                    <p>Nature & Wildlife Photography</p>
-                                </div>
-                            </div>
-                            <div class="creative-item creative-photo" data-modal="photo">
-                                <div class="creative-image-wrapper">
-                                    <img src="galery/photo/10foto.jpg" alt="Abstract Photography" loading="lazy">
-                                </div>
-                                <div class="creative-info">
-                                    <h4>Abstract Art</h4>
-                                    <p>Creative & Abstract Photography</p>
-                                </div>
-                            </div>
-                            <div class="creative-item creative-photo" data-modal="photo">
-                                <div class="creative-image-wrapper">
-                                    <img src="galery/photo/11foto.jpeg" alt="Night Photography" loading="lazy">
-                                </div>
-                                <div class="creative-info">
-                                    <h4>Night Lights</h4>
-                                    <p>Night & Low Light Photography</p>
-                                </div>
-                            </div>
-                            <div class="creative-item creative-photo" data-modal="photo">
-                                <div class="creative-image-wrapper">
-                                    <img src="galery/photo/12foto.jpg" alt="Macro Photography" loading="lazy">
-                                </div>
-                                <div class="creative-info">
-                                    <h4>Macro Detail</h4>
-                                    <p>Close-up & Macro Photography</p>
-                                </div>
-                            </div>
-                            <div class="creative-item creative-photo" data-modal="photo">
-                                <div class="creative-image-wrapper">
-                                    <img src="galery/photo/13foto.jpg" alt="Travel Photography" loading="lazy">
-                                </div>
-                                <div class="creative-info">
-                                    <h4>Travel Diary</h4>
-                                    <p>Travel & Adventure Photography</p>
-                                </div>
-                            </div>
-                        </div>
-                        <button class="slider-btn next-btn" id="creativePhotoNextBtn">
-                            <i class="fas fa-chevron-right"></i>
-                        </button>
-                    </div>
-                    <div class="creative-indicators" id="creativePhotoIndicators"></div>
-                </div>
-
-                <!-- Video Creative Row (4:3 aspect ratio) -->
-                <div class="creative-row">
-                    <h3 class="creative-row-title" onclick="openVideoModal()" style="cursor:pointer;">
-                        <i class="fas fa-video"></i>
-                        <span data-lang="creative-video">Video Creative</span>
-                    </h3>
-                    <div class="creative-slider-container">
-                        <button class="slider-btn prev-btn" id="creativeVideoPrevBtn">
-                            <i class="fas fa-chevron-left"></i>
-                        </button>
-                        <div class="creative-slider" id="creativeVideoSlider">
-                            <div class="creative-item creative-video" data-modal="video">
-                                <div class="creative-image-wrapper">
-                                    <video preload="metadata" muted loop>
-                                        <source src="galery/video/video1.mp4" type="video/mp4">
-                                    </video>
-                                </div>
-                                <div class="creative-info">
-                                    <h4>Cinematic Story</h4>
-                                    <p>Cinematic Video Production</p>
-                                </div>
-                            </div>
-                            <div class="creative-item creative-video" data-modal="video">
-                                <div class="creative-image-wrapper">
-                                    <video preload="metadata" muted loop>
-                                        <source src="galery/video/video2.mp4" type="video/mp4">
-                                    </video>
-                                </div>
-                                <div class="creative-info">
-                                    <h4>Brand Commercial</h4>
-                                    <p>Commercial Video Production</p>
-                                </div>
-                            </div>
-                            <div class="creative-item creative-video" data-modal="video">
-                                <div class="creative-image-wrapper">
-                                    <video preload="metadata" muted loop>
-                                        <source src="galery/video/video3.mp4" type="video/mp4">
-                                    </video>
-                                </div>
-                                <div class="creative-info">
-                                    <h4>Event Highlight</h4>
-                                    <p>Event Video Production</p>
-                                </div>
-                            </div>
-                        </div>
-                        <button class="slider-btn next-btn" id="creativeVideoNextBtn">
-                            <i class="fas fa-chevron-right"></i>
-                        </button>
-                    </div>
-                    <div class="creative-indicators" id="creativeVideoIndicators"></div>
-                </div>
-            </section>
-
-            <!-- ==================== CONTACT SECTION ==================== -->
-            <section id="contact" class="section">
-                <div class="section-header">
-                    <span class="section-tag" data-lang="section-contact">Get In Touch</span>
-                    <h2 class="section-title" data-lang="contact-title">Let's Work Together</h2>
-                </div>
-                <div class="contact-content">
-                    <div class="contact-info">
-                        <p class="contact-description" data-lang="contact-description">
-                            I'm always interested in hearing about new projects and opportunities.
-                            Whether you have a question or just want to say hi, feel free to reach out!
-                        </p>
-                        <div class="contact-links">
-                            <a href="mailto:xeonfiki@gmail.com" class="contact-link">
-                                <div class="contact-icon">
-                                    <i class="fas fa-envelope"></i>
-                                </div>
-                                <div class="contact-detail">
-                                    <span class="contact-label" data-lang="contact-label-email">Email</span>
-                                    <span class="contact-value">xeonfiki@gmail.com</span>
-                                </div>
-                            </a>
-                            <a href="tel:+6281234567890" class="contact-link">
-                                <div class="contact-icon">
-                                    <i class="fas fa-phone"></i>
-                                </div>
-                                <div class="contact-detail">
-                                    <span class="contact-label" data-lang="contact-label-phone">Phone</span>
-                                    <span class="contact-value">+62 812 3456 7890</span>
-                                </div>
-                            </a>
-                            <a href="#" class="contact-link">
-                                <div class="contact-icon">
-                                    <i class="fas fa-map-marker-alt"></i>
-                                </div>
-                                <div class="contact-detail">
-                                    <span class="contact-label" data-lang="contact-label-location">Location</span>
-                                    <span class="contact-value">Indonesia</span>
-                                </div>
-                            </a>
-                        </div>
-                    </div>
-                    <form class="contact-form" id="contactForm" name="contact" method="POST" action="https://api.web3forms.com/submit">
-                        <input type="hidden" name="access_key" value="f27982c9-3145-41d4-8df2-40a64be66158" />
-                        <div class="form-group">
-                            <input type="text" id="name" name="name" placeholder="Your Name" data-placeholder-lang="contact-name-placeholder" required>
-                            <label for="name" data-lang="contact-name">Your Name</label>
-                        </div>
-                        <div class="form-group">
-                            <input type="email" id="email" name="email" placeholder="Your Email" data-placeholder-lang="contact-email-placeholder" required>
-                            <label for="email" data-lang="contact-email">Your Email</label>
-                        </div>
-                        <div class="form-group">
-                            <input type="text" id="subject" name="subject" placeholder="Subject" data-placeholder-lang="contact-subject-placeholder" required>
-                            <label for="subject" data-lang="contact-subject">Subject</label>
-                        </div>
-                        <div class="form-group">
-                            <textarea id="message" name="message" placeholder="Your Message" rows="4" data-placeholder-lang="contact-message-placeholder" required></textarea>
-                            <label for="message" data-lang="contact-message">Your Message</label>
-                        </div>
-                        <button type="submit" class="btn btn-primary btn-submit">
-                            <span data-lang="contact-send">Send Message</span>
-                            <i class="fas fa-paper-plane"></i>
+                        <button type="submit" class="btn btn-primary btn-submit" id="submitBtn">
+                            <span class="btn-submit-label" data-lang="contact-send">Send Message</span>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
                         </button>
                     </form>
                 </div>
-            </section>
-        </main>
-    </div>
-
-    <!-- Contact Success Toast -->
-    <div class="toast-notification" id="contactToast">
-        <div class="toast-content">
-            <i class="fas fa-check-circle"></i>
-            <div class="toast-text">
-                <h4 data-lang="toast-success-title">Message Sent!</h4>
-                <p data-lang="toast-success-message">Thank you for reaching out. We'll get back to you soon.</p>
             </div>
-            <button class="toast-close" id="toastClose">
-                <i class="fas fa-times"></i>
+        </section>
+    </main>
+
+    <!-- ==================== SITE FOOTER ==================== -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <img src="assets/icons/me_icon.webp" alt="Mubdi Marfiki Ikhsan Logo" width="32" height="32" loading="lazy" decoding="async" class="footer-icon">
+                <div>
+                    <p class="footer-name">Mubdi Marfiki Ikhsan</p>
+                    <p class="footer-meta" data-lang="footer-meta">Software Engineering | Machine Learning | AI Development</p>
+                </div>
+            </div>
+
+            <nav class="footer-socials" aria-label="Footer Social Links">
+                <a href="https://github.com/KIRA-MARFIKI?tab=repositories" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub</a>
+                <a href="https://www.linkedin.com/in/mubdi-marfiki-ikhsan-838397222/" target="_blank" rel="noopener noreferrer" class="footer-link">LinkedIn</a>
+                <a href="https://www.instagram.com/mubdiikhsan/" target="_blank" rel="noopener noreferrer" class="footer-link">Instagram</a>
+                <a href="mailto:xeonfiki@gmail.com" class="footer-link">Email</a>
+            </nav>
+
+            <button type="button" class="back-top-btn" id="scrollToTop" aria-label="Scroll back to top">
+                <span data-lang="btn-top">Top</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
             </button>
         </div>
+    </footer>
+
+    <!-- ==================== ACCESSIBLE MEDIA LIGHTBOX MODAL ==================== -->
+    <div class="modal-backdrop" id="mediaModal" role="dialog" aria-modal="true" aria-labelledby="mediaModalTitle" hidden>
+        <div class="modal-dialog modal-dialog-media">
+            <div class="modal-header">
+                <div>
+                    <p id="mediaModalCounter" class="modal-date"></p>
+                    <h3 id="mediaModalTitle" class="modal-title">Media Preview</h3>
+                    <p id="mediaModalCaption" class="modal-caption"></p>
+                </div>
+                <div class="modal-header-actions">
+                    <button type="button" class="modal-nav-btn" id="mediaModalPrev" aria-label="Previous media item">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+                    </button>
+                    <button type="button" class="modal-nav-btn" id="mediaModalNext" aria-label="Next media item">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+                    </button>
+                    <button type="button" class="modal-close" id="mediaModalClose" aria-label="Close media dialog">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                    </button>
+                </div>
+            </div>
+            <div class="modal-media-stage" id="mediaModalStage"></div>
+        </div>
     </div>
 
-    <!-- Scroll to Top Button -->
-    <button class="scroll-to-top" id="scrollToTop" title="Scroll to top">
-        <i class="fas fa-arrow-up"></i>
-    </button>
-
-    <!-- Photo Gallery Modal -->
-    <div class="modal" id="photoModal">
-        <div class="modal-content">
+    <!-- ==================== ACCESSIBLE DETAIL MODAL ==================== -->
+    <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailModalTitle" hidden>
+        <div class="modal-dialog modal-dialog-text">
             <div class="modal-header">
-                <h3 data-lang="modal-photo-title">Photo Gallery</h3>
-                <button class="modal-close" id="photoModalClose">
-                    <i class="fas fa-times"></i>
+                <div>
+                    <p id="detailModalDate" class="modal-date"></p>
+                    <h3 id="detailModalTitle" class="modal-title">Details</h3>
+                    <p id="detailModalSubtitle" class="modal-caption"></p>
+                </div>
+                <button type="button" class="modal-close" id="detailModalClose" aria-label="Close detail dialog">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
                 </button>
             </div>
-            <div class="modal-body">
-                <div class="gallery-grid" id="photoGalleryGrid"></div>
+            <div class="modal-body-text">
+                <div class="status-notice modal-status-notice" id="detailModalNotice" role="note" hidden>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                    <span id="detailModalNoticeText"></span>
+                </div>
+                <p id="detailModalDescription"></p>
             </div>
         </div>
     </div>
 
-    <!-- Video Gallery Modal -->
-    <div class="modal" id="videoModal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h3 data-lang="modal-video-title">Video Gallery</h3>
-                <button class="modal-close" id="videoModalClose">
-                    <i class="fas fa-times"></i>
-                </button>
-            </div>
-            <div class="modal-body">
-                <div class="video-gallery-grid" id="videoGalleryGrid"></div>
-            </div>
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div class="toast" id="contactToast" role="status" aria-live="polite" hidden>
+        <div class="toast-body">
+            <strong id="toastTitle">Status</strong>
+            <p id="toastMessage"></p>
         </div>
+        <button type="button" class="toast-close" id="toastClose" aria-label="Dismiss notification">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
     </div>
-
-    <!-- Logo Gallery Modal -->
-    <div class="modal" id="logoModal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h3 data-lang="modal-logo-title">Logo Gallery</h3>
-                <button class="modal-close" id="logoModalClose">
-                    <i class="fas fa-times"></i>
-                </button>
-            </div>
-            <div class="modal-body">
-                <div class="gallery-grid" id="logoGalleryGrid"></div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Detail Modal -->
-    <div class="modal" id="detailModal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h3 id="detailModalTitle" data-lang="modal-detail-title">Detail</h3>
-                <button class="modal-close" id="detailModalClose">
-                    <i class="fas fa-times"></i>
-                </button>
-            </div>
-            <div class="modal-body">
-                <h4 id="detailModalSubtitle" class="detail-subtitle"></h4>
-                <p id="detailModalDescription" class="detail-description"></p>
-            </div>
-        </div>
-    </div>
-
-    <script src="js/main.js"></script>
 </body>
 </html>
