@@ -500,24 +500,105 @@
         };
 
         // =====================================================================
-        // 3. Hero 3D Exploded View (Pointer Tilt + Toggle + GSAP ScrollTrigger)
+        // 2b. Universal Tactile Button Pop (Zero Inline Styles - Strict CSP)
+        // =====================================================================
+        const tactileSelector =
+            '.btn, .lang-toggle, .mobile-toggle, .stage-toggle-btn, .filter-btn, .text-action-btn, .back-top-btn, .modal-nav-btn, .modal-close, .toast-close, .icon-link';
+
+        const triggerTactilePop = (el) => {
+            if (!el || prefersReducedMotion() || el.disabled) return;
+            el.classList.remove('is-popping');
+            // Force reflow so rapid repeated clicks re-trigger keyframe cleanly
+            void el.offsetWidth;
+            el.classList.add('is-popping');
+            clearTimeout(el._popTimer);
+            el._popTimer = setTimeout(() => {
+                el.classList.remove('is-popping');
+            }, 460);
+        };
+
+        document.querySelectorAll(tactileSelector).forEach((el) => {
+            el.addEventListener('pointerdown', () => {
+                if (prefersReducedMotion() || el.disabled) return;
+                el.classList.remove('is-popping');
+                el.classList.add('is-pressing');
+            });
+
+            el.addEventListener('pointerup', () => {
+                el.classList.remove('is-pressing');
+                triggerTactilePop(el);
+            });
+
+            el.addEventListener('pointercancel', () => {
+                el.classList.remove('is-pressing');
+            });
+
+            el.addEventListener('pointerleave', () => {
+                el.classList.remove('is-pressing');
+            });
+
+            el.addEventListener('click', (e) => {
+                // Keyboard activation (Enter / Space) triggers click with detail === 0
+                if (e.detail === 0) {
+                    triggerTactilePop(el);
+                }
+            });
+
+            el.addEventListener('animationend', (e) => {
+                if (e.animationName === 'tactilePop') {
+                    el.classList.remove('is-popping');
+                }
+            });
+        });
+
+        // =====================================================================
+        // 3. Hero 3D Exploded View (Silky gsap.quickTo Tilt + Toggle + Damped Scrub)
         // =====================================================================
         const heroStage = document.getElementById('heroExplodedStage');
         const heroExplodeToggle = document.getElementById('heroExplodeToggle');
+        const heroWatermark = document.getElementById('heroWatermark');
         let isHeroExplodeLocked = false;
+
+        const tiltState = { rx: 8, ry: -12, exp: 0.25 };
+        const applyTiltState = () => {
+            if (!heroStage) return;
+            heroStage.style.setProperty('--rx', `${tiltState.rx.toFixed(2)}deg`);
+            heroStage.style.setProperty('--ry', `${tiltState.ry.toFixed(2)}deg`);
+            heroStage.style.setProperty('--exp', tiltState.exp.toFixed(3));
+        };
+
+        let quickRx = null;
+        let quickRy = null;
+        let quickExp = null;
+
+        const animateHeroStageTo = (rx, ry, exp) => {
+            if (!heroStage) return;
+            if (window.gsap && !prefersReducedMotion()) {
+                window.gsap.to(tiltState, {
+                    rx,
+                    ry,
+                    exp,
+                    duration: 0.72,
+                    ease: 'expo.out',
+                    overwrite: 'auto',
+                    onUpdate: applyTiltState
+                });
+            } else {
+                tiltState.rx = rx;
+                tiltState.ry = ry;
+                tiltState.exp = exp;
+                applyTiltState();
+            }
+        };
 
         const updateHeroExplodeState = (locked) => {
             isHeroExplodeLocked = locked;
             if (heroStage) {
                 heroStage.setAttribute('data-exploded', String(locked));
                 if (locked) {
-                    heroStage.style.setProperty('--exp', '1');
-                    heroStage.style.setProperty('--rx', '18deg');
-                    heroStage.style.setProperty('--ry', '-24deg');
+                    animateHeroStageTo(17, -22, 1);
                 } else {
-                    heroStage.style.setProperty('--exp', '0.25');
-                    heroStage.style.setProperty('--rx', '10deg');
-                    heroStage.style.setProperty('--ry', '-14deg');
+                    animateHeroStageTo(8, -12, 0.25);
                 }
             }
             if (heroExplodeToggle) {
@@ -541,29 +622,45 @@
                 const rect = heroStage.getBoundingClientRect();
                 const normX = ((e.clientX - rect.left) / rect.width) * 2 - 1;
                 const normY = ((e.clientY - rect.top) / rect.height) * 2 - 1;
-                const rx = (-normY * 16).toFixed(2);
-                const ry = (normX * 18).toFixed(2);
-                heroStage.style.setProperty('--rx', `${rx}deg`);
-                heroStage.style.setProperty('--ry', `${ry}deg`);
-                if (!isHeroExplodeLocked) {
-                    heroStage.style.setProperty('--exp', '0.88');
+                const targetRx = -normY * 15;
+                const targetRy = normX * 17;
+
+                if (quickRx && quickRy) {
+                    quickRx(targetRx);
+                    quickRy(targetRy);
+                    if (!isHeroExplodeLocked && quickExp) {
+                        quickExp(0.86);
+                    }
+                } else {
+                    tiltState.rx = targetRx;
+                    tiltState.ry = targetRy;
+                    if (!isHeroExplodeLocked) tiltState.exp = 0.86;
+                    applyTiltState();
                 }
             });
 
             heroStage.addEventListener('pointerleave', () => {
-                if (isHeroExplodeLocked) {
-                    heroStage.style.setProperty('--rx', '18deg');
-                    heroStage.style.setProperty('--ry', '-24deg');
+                const restRx = isHeroExplodeLocked ? 17 : 8;
+                const restRy = isHeroExplodeLocked ? -22 : -12;
+                const restExp = isHeroExplodeLocked ? 1 : 0.25;
+
+                if (quickRx && quickRy) {
+                    quickRx(restRx);
+                    quickRy(restRy);
+                    if (!isHeroExplodeLocked && quickExp) {
+                        quickExp(restExp);
+                    }
                 } else {
-                    heroStage.style.setProperty('--rx', '10deg');
-                    heroStage.style.setProperty('--ry', '-14deg');
-                    heroStage.style.setProperty('--exp', '0.25');
+                    tiltState.rx = restRx;
+                    tiltState.ry = restRy;
+                    tiltState.exp = restExp;
+                    applyTiltState();
                 }
             });
         }
 
         // =====================================================================
-        // 4. GSAP Motion, ScrollTrigger & Scroll-driven Image Expansion Fallback
+        // 4. Silky GSAP Choreography (MOTION 3: quickTo + Damped Scrub)
         // =====================================================================
         const initGSAP = () => {
             if (!window.gsap || !window.ScrollTrigger) return;
@@ -588,35 +685,73 @@
 
             if (prefersReducedMotion()) return;
 
-            // Hero entrance
+            // Smooth gsap.quickTo drivers for Hero 3D Exploded View pointer tilt
+            if (heroStage) {
+                quickRx = gsap.quickTo(tiltState, 'rx', {
+                    duration: 0.65,
+                    ease: 'power3.out',
+                    onUpdate: applyTiltState
+                });
+                quickRy = gsap.quickTo(tiltState, 'ry', {
+                    duration: 0.65,
+                    ease: 'power3.out',
+                    onUpdate: applyTiltState
+                });
+                quickExp = gsap.quickTo(tiltState, 'exp', {
+                    duration: 0.65,
+                    ease: 'power3.out',
+                    onUpdate: applyTiltState
+                });
+            }
+
+            // Hero entrance with fluid expo.out stagger
             gsap.from('[data-gsap="hero"]', {
-                y: 22,
+                y: 26,
                 opacity: 0,
-                duration: 0.7,
-                stagger: 0.08,
-                ease: 'power3.out',
+                duration: 0.9,
+                stagger: 0.09,
+                ease: 'expo.out',
                 clearProps: 'transform,opacity'
             });
 
-            // Hero Exploded View scroll-driven Z-axis separation
-            if (heroStage) {
-                ScrollTrigger.create({
-                    trigger: '#home',
-                    start: 'top top',
-                    end: 'bottom 30%',
-                    scrub: true,
-                    onUpdate: (self) => {
-                        if (isHeroExplodeLocked) return;
-                        const expVal = (0.25 + self.progress * 0.85).toFixed(3);
-                        heroStage.style.setProperty('--exp', expVal);
+            // Background watermark subtle damped parallax (scrub: 0.9)
+            if (heroWatermark) {
+                gsap.to(heroWatermark, {
+                    y: 72,
+                    ease: 'none',
+                    scrollTrigger: {
+                        trigger: '#home',
+                        start: 'top top',
+                        end: 'bottom top',
+                        scrub: 0.9
                     }
                 });
             }
 
-            // Editorial section reveal batch
+            // Hero Exploded View damped scroll-driven Z-axis separation (scrub: 0.9)
+            if (heroStage) {
+                const scrollExpProxy = { val: 0.25 };
+                gsap.to(scrollExpProxy, {
+                    val: 1.05,
+                    ease: 'none',
+                    scrollTrigger: {
+                        trigger: '#home',
+                        start: 'top top',
+                        end: 'bottom 30%',
+                        scrub: 0.9
+                    },
+                    onUpdate: () => {
+                        if (isHeroExplodeLocked) return;
+                        tiltState.exp = scrollExpProxy.val;
+                        applyTiltState();
+                    }
+                });
+            }
+
+            // Soft editorial section reveal batch with gentle overlapping staggers
             const revealEls = document.querySelectorAll('[data-reveal]');
             if (revealEls.length) {
-                gsap.set(revealEls, { opacity: 0, y: 24 });
+                gsap.set(revealEls, { opacity: 0, y: 28 });
                 ScrollTrigger.batch(revealEls, {
                     start: 'top 88%',
                     once: true,
@@ -624,8 +759,8 @@
                         gsap.to(batch, {
                             opacity: 1,
                             y: 0,
-                            duration: 0.65,
-                            stagger: 0.07,
+                            duration: 0.8,
+                            stagger: 0.08,
                             ease: 'power3.out',
                             clearProps: 'transform,opacity'
                         });

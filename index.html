@@ -205,8 +205,10 @@
     </header>
 
     <main id="main-content" class="main-content">
-        <!-- ==================== HERO SECTION (ASYMMETRIC SPLIT + 3D EXPLODED VIEW) ==================== -->
+        <!-- ==================== HERO SECTION (FULL-VIEWPORT EDITORIAL SPLIT-TONE + 3D EXPLODED VIEW) ==================== -->
         <section id="home" class="section hero-section" aria-labelledby="heroHeading">
+            <div class="hero-watermark" id="heroWatermark" aria-hidden="true">MUBDI</div>
+
             <div class="container hero-grid">
                 <div class="hero-copy">
                     <h1 id="heroHeading" class="hero-title" data-gsap="hero">Mubdi Marfiki Ikhsan</h1>
@@ -242,27 +244,23 @@
                     </dl>
                 </div>
 
-                <!-- 3D Exploded View Identity Stack -->
+                <!-- 3D Exploded View Identity Stack anchored by crisp #FF6B00 geometric ring -->
                 <div class="hero-stage-wrap">
                     <div class="exploded-stage" id="heroExplodedStage" data-exploded="false">
                         <div class="exploded-scene" id="heroExplodedScene">
-                            <!-- Layer 0: Structural Base Frame -->
+                            <!-- Layer 0: Soft Split-Tone Base Disc -->
                             <div class="exp-layer exp-layer-base" aria-hidden="true">
                                 <div class="exp-grid-lines"></div>
-                                <span class="exp-corner exp-tl"></span>
-                                <span class="exp-corner exp-tr"></span>
-                                <span class="exp-corner exp-bl"></span>
-                                <span class="exp-corner exp-br"></span>
-                                <span class="exp-coord">L0 / BASE_GRID</span>
+                                <span class="exp-coord">L0 / CANVAS</span>
                             </div>
 
-                            <!-- Layer 1: Orange Accent Architecture Frame (focal glow #1) -->
+                            <!-- Layer 1: Crisp Solid Orange Geometric Ring Motif (Zero blurry glow) -->
                             <div class="exp-layer exp-layer-accent" aria-hidden="true">
-                                <div class="exp-accent-border"></div>
-                                <span class="exp-coord exp-coord-orange">L1 / SIGNAL_CORE</span>
+                                <div class="exp-orange-ring"></div>
+                                <span class="exp-coord exp-coord-ring">L1 / AXIS_RING</span>
                             </div>
 
-                            <!-- Layer 2: Core Identity Emblem -->
+                            <!-- Layer 2: Core Identity Emblem (fetchpriority=high, never lazy) -->
                             <div class="exp-layer exp-layer-core">
                                 <div class="exp-core-card">
                                     <img src="assets/icons/me_icon.webp" alt="Mubdi Marfiki Ikhsan Emblem" width="240" height="240" fetchpriority="high" decoding="sync" class="exp-core-img">
@@ -284,8 +282,8 @@
                                     <span class="exp-node-label" data-lang="node-eng">Python, Laravel &amp; Django</span>
                                 </div>
                                 <div class="exp-node exp-node-br">
-                                    <span class="exp-node-code">GPA</span>
-                                    <span class="exp-node-label">3.65 / 4.00</span>
+                                    <span class="exp-node-code exp-node-highlight">GPA</span>
+                                    <span class="exp-node-label exp-node-highlight">3.65 / 4.00</span>
                                 </div>
                             </div>
                         </div>
@@ -673,8 +671,8 @@
                 </div>
 
                 <div class="projects-grid">
-                    <!-- Project 01: HireVista -->
-                    <article class="project-exploded-card" data-project-card data-reveal>
+                    <!-- Project 01: HireVista (Featured Lead Editorial Card) -->
+                    <article class="project-exploded-card project-featured" data-project-card data-reveal>
                         <div class="proj-stage">
                             <div class="proj-scene">
                                 <div class="proj-layer proj-layer-stack" aria-hidden="true">
