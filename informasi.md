@@ -64,17 +64,20 @@ POTOFOLIO/
 │   ├── images/
 │   │   ├── profile/
 │   │   │   ├── 1.webp                # (37.98 KB  | 960x1440)    Foto profil WebP teroptimasi (utama di <picture>)
-│   │   │   └── 1.jpg                 # (743.76 KB | 2165x3248)   Foto profil JPG fallback
+│   │   │   └── 1.jpg                 # (84.50 KB  | 960x1440)    Foto profil JPG progressive fallback
 │   │   ├── logos/
-│   │   │   ├── e-gedung.png          # (5.24 KB)                 Logo E-Gedung (kartu proyek & Creative Archive)
-│   │   │   ├── hirevista.png         # (42.29 KB)                Logo HireVista (kartu proyek & Creative Archive)
-│   │   │   ├── marfiki.jpg           # (131.80 KB)               Logo Marfiki Personal Branding (referensi rusak marfiki_1.png sudah diperbaiki)
-│   │   │   └── speranzs.jpg          # (354.98 KB)               Logo Speranzs Brand Identity
-│   │   └── photos/                   # 12 file foto (1foto.jpg .. 12foto.jpg; duplikat 13foto.jpg sudah dihapus)
+│   │   │   ├── e-gedung.webp         # (3.20 KB   | 500x500)     Logo E-Gedung teroptimasi WebP
+│   │   │   ├── hirevista.webp        # (11.10 KB  | 800x450)     Logo HireVista teroptimasi WebP
+│   │   │   ├── marfiki.webp          # (9.30 KB   | 800x800)     Logo Marfiki teroptimasi WebP
+│   │   │   └── speranzs.webp         # (8.70 KB   | 800x800)     Logo Speranzs teroptimasi WebP
+│   │   └── photos/                   # 9 foto WebP teroptimasi (1foto.webp .. 12foto.webp, total 1.99 MB, semua < 350 KB)
 │   └── videos/
-│       ├── video1.mp4                # (21.80 MB)                Cinematic Story
-│       ├── video2.mp4                # (32.17 MB)                Brand Commercial
-│       └── video3.mp4                # (1.55 MB)                 Event Highlight
+│       ├── video1.mp4                # (2.13 MB)                 Cinematic Story (H.264 CRF 28, faststart, max 1280px)
+│       ├── video1-poster.webp        # (12.50 KB)                Thumbnail poster video1
+│       ├── video2.mp4                # (1.30 MB)                 Brand Commercial (H.264 CRF 28, faststart, max 1280px)
+│       ├── video2-poster.webp        # (13.10 KB)                Thumbnail poster video2
+│       ├── video3.mp4                # (0.76 MB)                 Event Highlight (H.264 CRF 28, faststart, max 1280px)
+│       └── video3-poster.webp        # (18.00 KB)                Thumbnail poster video3
 ├── css/
 │   └── style.css                     # (46.53 KB  | 2.157 baris) Design system Hitam/Putih/Kuning/Oranye, 3D Exploded, Lightbox, responsif
 ├── js/
@@ -154,9 +157,9 @@ Seluruh teks di `index.html` dan kamus `translations` (`en` & `id`) pada `js/mai
 | 05 | **E-Gedung** | Building Management System | PHP, Laravel, MySQL, JavaScript | Drive: `https://drive.google.com/drive/folders/14aSe64TDkWExXIkvv51HjRRiqMc6pw4k?usp=drive_link` | Satu-satunya proyek yang mempertahankan link Google Drive |
 
 ### Fotografi & Arsip Kreatif
-- **Compact Lightbox Gallery (`#photography`, 9 foto resolusi tinggi):** `1foto.jpg`, `2foto.jpg`, `3foto.jpg`, `4foto.jpg`, `7foto.jpg`, `8foto.jpg`, `9foto.jpg`, `11foto.jpeg`, `12foto.jpg` *(foto resolusi rendah `5foto.jpg`, `6foto.jpg`, `10foto.jpg` tidak ditampilkan di grid utama; `13foto.jpg` duplikat sudah dihapus dari disk)*.
-- **Logo Design (4 item):** `marfiki.jpg`, `hirevista.png`, `e-gedung.png`, `speranzs.jpg`.
-- **Video Creative (3 item):** `video1.mp4` (Cinematic Story), `video2.mp4` (Brand Commercial), `video3.mp4` (Event Highlight).
+- **Compact Lightbox Gallery (`#photography`, 9 foto WebP teroptimasi, total 1.99 MB):** `1foto.webp`, `2foto.webp`, `3foto.webp`, `4foto.webp`, `7foto.webp`, `8foto.webp`, `9foto.webp`, `11foto.webp`, `12foto.webp` *(semua file raw `.jpg`/`.jpeg` dan foto tidak terpakai `5foto`, `6foto`, `10foto`, `13foto` sudah dibersihkan)*.
+- **Logo Design (4 item WebP, total 32.3 KB):** `marfiki.webp`, `hirevista.webp`, `e-gedung.webp`, `speranzs.webp`.
+- **Video Creative (3 item MP4 H.264 + poster WebP, total 4.23 MB):** `video1.mp4` (`2.13 MB`), `video2.mp4` (`1.30 MB`), `video3.mp4` (`0.76 MB`).
 
 ---
 
@@ -209,6 +212,6 @@ Seluruh teks di `index.html` dan kamus `translations` (`en` & `id`) pada `js/mai
 - **Compact Lightbox Gallery:** **PASS** (`9` tile foto, counter `01 / 09` -> Next `02 / 09` -> `ArrowLeft` `01 / 09` -> `Escape` tutup bersih).
 - **Bilingual Toggle, Form Validation & Responsif:** **PASS** (`en` <-> `id` sinkron, nol `+60%` / `Data Analytics` project, validasi form aktif tanpa kirim spam, desktop `overflowX: false`, mobile `375x812` `scrollWidth === 375`).
 
-### Rekomendasi Optimasi Media Opsional (Sebelum Deploy Publik)
-- Foto profil sudah dioptimasi menjadi `assets/images/profile/1.webp` (`37.98 KB`), namun koleksi foto mentah di `assets/images/photos/` (`1foto.jpg`–`12foto.jpg`, total ~40.5 MB dengan `8foto.jpg` 10.29 MB) dan video di `assets/videos/` (`video1.mp4` 21.80 MB, `video2.mp4` 32.17 MB) masih berukuran besar. Disarankan mengompresi foto galeri ke WebP (lebar ~1600px) dan mengompresi video MP4/WebM sebelum deploy ke hosting produksi agar waktu muat di jaringan seluler tetap cepat.
-- Perbarui URL domain di `index.html` (`canonical`, `@id` JSON-LD) dan `sitemap.xml` jika kelak menggunakan custom domain selain `https://kira-marfiki.github.io/`.
+### Status Optimasi Media & Domain Produksi (Cloudflare Pages)
+- Seluruh media telah dioptimasi penuh (**~97.7 MB -> ~6.4 MB**, penurunan **~93.5%**): semua 9 foto galeri `< 350 KB`, semua 4 logo WebP `<= 11.1 KB`, semua 3 video MP4 H.264 `<= 2.13 MB` (jauh di bawah batas 25 MB/file Cloudflare Pages) dengan poster `.webp` dan `preload="none"`.
+- Seluruh URL produksi (`canonical`, `og:url`, `og:image`, `twitter:image`, JSON-LD `@id`/`url`, `sitemap.xml`, `robots.txt`) sudah diarahkan ke **`https://mubdi-marfiki-ikhsan.pages.dev/`**.
