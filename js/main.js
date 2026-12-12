@@ -408,7 +408,6 @@
     document.addEventListener('DOMContentLoaded', () => {
         const header = document.getElementById('siteHeader');
         const primaryNav = document.getElementById('primaryNav');
-        const mobileToggle = document.getElementById('mobileToggle');
         const languageToggle = document.getElementById('languageToggle');
         const navLinks = Array.from(document.querySelectorAll('.nav-link'));
         const sections = Array.from(document.querySelectorAll('main section[id]'));
@@ -428,21 +427,36 @@
         }
 
         // =====================================================================
-        // 2. Navigation, Mobile Drawer & GSAP ScrollTo
+        // 2. Navigation, Mobile Scrollable Strip Auto-Center & GSAP ScrollTo
         // =====================================================================
-        const setMobileMenu = (open) => {
-            if (!primaryNav || !mobileToggle) return;
-            primaryNav.classList.toggle('is-open', open);
-            mobileToggle.setAttribute('aria-expanded', String(open));
-            document.body.style.overflow = open ? 'hidden' : '';
+        const centerActiveNavInStrip = (activeLink) => {
+            if (!primaryNav || !activeLink || window.innerWidth >= 1024) return;
+            const targetLeft =
+                activeLink.offsetLeft -
+                primaryNav.clientWidth / 2 +
+                activeLink.offsetWidth / 2;
+            primaryNav.scrollTo({
+                left: Math.max(0, targetLeft),
+                behavior: prefersReducedMotion() ? 'auto' : 'smooth'
+            });
         };
 
-        if (mobileToggle) {
-            mobileToggle.addEventListener('click', () => {
-                const isOpen = mobileToggle.getAttribute('aria-expanded') === 'true';
-                setMobileMenu(!isOpen);
+        const setActiveNav = (sectionId) => {
+            let activeLink = null;
+            navLinks.forEach((link) => {
+                const isMatch = link.getAttribute('data-section') === sectionId;
+                link.classList.toggle('active', isMatch);
+                if (isMatch) {
+                    link.setAttribute('aria-current', 'location');
+                    activeLink = link;
+                } else {
+                    link.removeAttribute('aria-current');
+                }
             });
-        }
+            if (activeLink) {
+                centerActiveNavInStrip(activeLink);
+            }
+        };
 
         const scrollToSection = (targetSelector) => {
             const targetEl = document.querySelector(targetSelector);
@@ -467,7 +481,8 @@
                 if (!href || href.length <= 1) return;
                 if (document.querySelector(href)) {
                     e.preventDefault();
-                    setMobileMenu(false);
+                    const sectionId = anchor.getAttribute('data-section') || href.slice(1);
+                    setActiveNav(sectionId);
                     scrollToSection(href);
                 }
             });
@@ -475,6 +490,7 @@
 
         if (scrollToTopBtn) {
             scrollToTopBtn.addEventListener('click', () => {
+                setActiveNav('home');
                 if (window.gsap && window.ScrollToPlugin && !prefersReducedMotion()) {
                     window.gsap.to(window, {
                         duration: 0.65,
@@ -487,23 +503,11 @@
             });
         }
 
-        const setActiveNav = (sectionId) => {
-            navLinks.forEach((link) => {
-                const isMatch = link.getAttribute('data-section') === sectionId;
-                link.classList.toggle('active', isMatch);
-                if (isMatch) {
-                    link.setAttribute('aria-current', 'location');
-                } else {
-                    link.removeAttribute('aria-current');
-                }
-            });
-        };
-
         // =====================================================================
         // 2b. Universal Tactile Button Pop (Zero Inline Styles - Strict CSP)
         // =====================================================================
         const tactileSelector =
-            '.btn, .lang-toggle, .mobile-toggle, .stage-toggle-btn, .filter-btn, .text-action-btn, .back-top-btn, .modal-nav-btn, .modal-close, .toast-close, .icon-link';
+            '.btn, .lang-toggle, .stage-toggle-btn, .filter-btn, .text-action-btn, .back-top-btn, .modal-nav-btn, .modal-close, .toast-close, .icon-link';
 
         const triggerTactilePop = (el) => {
             if (!el || prefersReducedMotion() || el.disabled) return;
@@ -1122,9 +1126,6 @@
                     closeMediaModal();
                 } else if (activeModal === detailModal) {
                     closeDetailModal();
-                } else if (primaryNav && primaryNav.classList.contains('is-open')) {
-                    setMobileMenu(false);
-                    if (mobileToggle) mobileToggle.focus();
                 }
                 return;
             }
