@@ -51,10 +51,8 @@
             'node-eng': 'Python, Laravel & Django',
             'btn-explode-toggle': 'Inspect Layers',
             'btn-explode-active': 'Reset Layers',
-            'stage-hint': 'Move cursor or scroll to separate layers',
 
             'section-about-tag': 'About Me',
-            'section-about-title': 'Passionate About Creative & Technology',
             'about-para-1': 'Graduate D4 Software Engineering (GPA 3.65) with expertise in machine learning and AI-based application development using Python, Laravel, and Django.',
             'about-para-2': 'Experienced in analyzing business performance metrics from TikTok Analytics and Shopee Seller Center which contribute to increasing audience engagement by 20%, as well as building digitization solutions that increase workflow efficiency by up to 40%.',
             'ledger-gpa': 'D4 Software Engineering GPA',
@@ -63,7 +61,6 @@
             'ledger-sales': 'Sales Growth',
 
             'section-experience-tag': 'My Journey',
-            'section-experience-title': 'Experience & Education',
             'exp-filter-all': 'All',
             'subsection-work': 'Work',
             'subsection-education': 'Education',
@@ -119,7 +116,6 @@
             'nonformal-3-desc': 'Completed professional coffee roasting training with a 90% success rate over 3 months, roasting green coffee beans into aromatic, brew-ready batches within 12 minutes.',
 
             'section-skills-tag': 'My Skills',
-            'section-skills-title': 'Technologies & Expertise',
             'skill-cat-data': 'Data Analysis',
             'skill-cat-ml': 'Machine Learning',
             'skill-cat-prog': 'Programming',
@@ -130,7 +126,6 @@
             'skill-vibe-coding': 'Vibe Coding Enthusiast',
 
             'section-projects-tag': 'Selected Engineering',
-            'section-projects-title': 'Project KIRA',
             'btn-live-demo': 'Live Demo',
             'hirevista-sub': 'Automated CV Analyzer',
             'hirevista-demo-notice': 'Not yet compatible for live demo',
@@ -158,18 +153,13 @@
             'egedung-desc': 'Facility booking and building management platform covering maintenance schedules, tenant records, utility tracking, and automated administrative reporting.',
 
             'section-photo-tag': 'Visual Studies',
-            'section-photo-title': 'Selected Photography',
-            'photo-gallery-hint': 'Select any frame to open fullscreen lightbox',
 
             'section-creative-tag': 'Visual & Motion',
-            'section-creative-title': 'Creative Archive',
             'creative-filter-all': 'All',
             'creative-logo': 'Logo Design',
             'creative-video': 'Video Creative',
 
             'section-contact': 'Get In Touch',
-            'contact-title': 'Let\'s Work Together',
-            'contact-description': 'Open to software engineering, machine learning, AI development, and creative collaboration. Send a message directly or reach out through the channels below.',
             'contact-label-email': 'Email',
             'contact-label-location': 'Location',
             'contact-name': 'Your Name',
@@ -218,10 +208,8 @@
             'node-eng': 'Python, Laravel & Django',
             'btn-explode-toggle': 'Bedah Layer',
             'btn-explode-active': 'Reset Layer',
-            'stage-hint': 'Gerakkan kursor atau scroll untuk memisahkan layer',
 
             'section-about-tag': 'Tentang Saya',
-            'section-about-title': 'Fokus pada Kreatif & Teknologi',
             'about-para-1': 'Lulusan D4 Teknologi Rekayasa Perangkat Lunak (IPK 3.65) dengan keahlian di machine learning dan pengembangan aplikasi berbasis AI menggunakan Python, Laravel, dan Django.',
             'about-para-2': 'Berpengalaman menganalisis metrik performa bisnis dari TikTok Analytics dan Shopee Seller Center yang berkontribusi meningkatkan engagement audiens sebesar 20%, serta membangun solusi digitalisasi yang meningkatkan efisiensi alur kerja hingga 40%.',
             'ledger-gpa': 'IPK D4 Rekayasa Perangkat Lunak',
@@ -230,7 +218,6 @@
             'ledger-sales': 'Pertumbuhan Penjualan',
 
             'section-experience-tag': 'Perjalanan Saya',
-            'section-experience-title': 'Pengalaman & Pendidikan',
             'exp-filter-all': 'Semua',
             'subsection-work': 'Kerja',
             'subsection-education': 'Pendidikan',
@@ -286,7 +273,6 @@
             'nonformal-3-desc': 'Menjadi roaster profesional dengan tingkat keberhasilan 90% selama 3 bulan. Mengolah biji kopi hijau menjadi biji kopi siap seduh dalam 12 menit.',
 
             'section-skills-tag': 'Keahlian Saya',
-            'section-skills-title': 'Teknologi & Keahlian',
             'skill-cat-data': 'Analisis Data',
             'skill-cat-ml': 'Machine Learning',
             'skill-cat-prog': 'Pemrograman',
@@ -297,7 +283,6 @@
             'skill-vibe-coding': 'Vibe Coding Enthusiast',
 
             'section-projects-tag': 'Rekayasa Terpilih',
-            'section-projects-title': 'Project KIRA',
             'btn-live-demo': 'Live Demo',
             'hirevista-sub': 'Penganalisis CV Otomatis',
             'hirevista-demo-notice': 'Belum kompatibel untuk live demo',
@@ -325,18 +310,13 @@
             'egedung-desc': 'Platform pemesanan fasilitas dan manajemen gedung mencakup jadwal perawatan, data tenant, pelacakan utilitas, dan pelaporan administratif otomatis.',
 
             'section-photo-tag': 'Studi Visual',
-            'section-photo-title': 'Fotografi Pilihan',
-            'photo-gallery-hint': 'Pilih foto untuk membuka lightbox layar penuh',
 
             'section-creative-tag': 'Visual & Gerak',
-            'section-creative-title': 'Arsip Kreatif',
             'creative-filter-all': 'Semua',
             'creative-logo': 'Desain Logo',
             'creative-video': 'Video Kreatif',
 
             'section-contact': 'Hubungi Saya',
-            'contact-title': 'Mari Bekerja Sama',
-            'contact-description': 'Terbuka untuk kolaborasi rekayasa perangkat lunak, machine learning, pengembangan AI, dan produksi kreatif. Kirim pesan langsung atau hubungi melalui kanal berikut.',
             'contact-label-email': 'Email',
             'contact-label-location': 'Lokasi',
             'contact-name': 'Nama Anda',
