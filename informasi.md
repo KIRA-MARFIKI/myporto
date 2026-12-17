@@ -161,6 +161,11 @@ Seluruh teks di `index.html` dan kamus `translations` (`en` & `id`) pada `js/mai
 - **Logo Design (4 item WebP, total 32.3 KB):** `marfiki.webp`, `hirevista.webp`, `e-gedung.webp`, `speranzs.webp`.
 - **Video Creative (3 item MP4 H.264 + poster WebP, total 4.23 MB):** `video1.mp4` (`2.13 MB`), `video2.mp4` (`1.30 MB`), `video3.mp4` (`0.76 MB`).
 
+### Publikasi & Dokumen (`#publications`)
+1. **Jurnal:** Jurnal RESTI (IAII) — `https://jurnal.iaii.or.id/index.php/RESTI/issue/view/80`
+2. **Makalah:** Laporan Pemasangan Kabel LAN — `https://laporanpemasangankabellanmubdi.blogspot.com/`
+3. **Proposal:** Dokumen Proyek Transformasi Digital AI di MOR TECH — `https://www.scribd.com/document/916508743/MOR-Company`
+
 ---
 
 ## 4. Sistem Desain UI/UX, Motion & Aksesibilitas

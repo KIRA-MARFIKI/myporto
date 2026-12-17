@@ -1694,11 +1694,87 @@ a {
 }
 
 /* ==========================================================================
+   PUBLICATIONS & DOCUMENTS SECTION
+   ========================================================================== */
+
+.publications-section {
+    background-color: var(--bg-surface);
+}
+
+.pub-list {
+    border-top: 1px solid var(--border-hairline);
+}
+
+.pub-row {
+    display: grid;
+    grid-template-columns: minmax(140px, 190px) minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 20px 36px;
+    padding: 28px 18px;
+    border-bottom: 1px solid var(--border-hairline);
+    border-radius: var(--radius-panel);
+    transition: background-color 260ms var(--ease-fluid);
+}
+
+.pub-row:hover {
+    background-color: var(--bg-elevated);
+}
+
+.pub-meta {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.pub-num {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--highlight);
+}
+
+.pub-badge {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: var(--text-primary);
+    background-color: var(--bg-base);
+    border: 1px solid var(--border-subtle);
+    padding: 4px 10px;
+    border-radius: var(--radius-control);
+}
+
+.pub-body {
+    min-width: 0;
+}
+
+.pub-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.08rem, 1.6vw, 1.32rem);
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.35;
+    margin-bottom: 4px;
+}
+
+.pub-source {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+    word-break: break-word;
+}
+
+.pub-action {
+    flex-shrink: 0;
+}
+
+/* ==========================================================================
    CONTACT SECTION & HARDENED WEB3FORMS
    ========================================================================== */
 
 .contact-section {
-    background-color: var(--bg-surface);
+    background-color: var(--bg-base);
 }
 
 .contact-layout {
@@ -1882,7 +1958,7 @@ a.contact-channel:hover {
    ========================================================================== */
 
 .site-footer {
-    background-color: var(--bg-base);
+    background-color: var(--bg-surface);
     padding-block: 40px;
 }
 
@@ -2279,12 +2355,14 @@ a.contact-channel:hover {
 
     .exp-row,
     .skill-row,
+    .pub-row,
     .projects-grid,
     .contact-layout {
         grid-template-columns: 1fr;
     }
 
-    .exp-row {
+    .exp-row,
+    .pub-row {
         padding-inline: 0;
     }
 
@@ -2481,9 +2559,14 @@ a.contact-channel:hover {
         line-height: 1.4;
     }
 
-    .exp-row {
+    .exp-row,
+    .pub-row {
         padding-block: 24px;
         gap: 14px;
+    }
+
+    .pub-action .btn {
+        width: 100%;
     }
 
     .exp-role {

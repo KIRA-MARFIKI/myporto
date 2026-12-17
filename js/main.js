@@ -37,6 +37,7 @@
             'nav-projects': 'Projects',
             'nav-photography': 'Photography',
             'nav-creative': 'Creative',
+            'nav-publications': 'Publications',
             'nav-contact': 'Contact',
 
             'hero-subtitle': 'Graduate D4 Software Engineering | Machine Learning | AI Development',
@@ -159,6 +160,15 @@
             'creative-logo': 'Logo Design',
             'creative-video': 'Video Creative',
 
+            'section-publications-tag': 'Publications & Documents',
+            'pub-1-badge': 'JOURNAL',
+            'pub-1-title': 'RESTI Journal (IAII)',
+            'pub-2-badge': 'PAPER',
+            'pub-2-title': 'LAN Cable Installation Paper',
+            'pub-3-badge': 'PROPOSAL',
+            'pub-3-title': 'AI Digital Transformation Project Document at MOR TECH',
+            'btn-open-document': 'Open Document',
+
             'section-contact': 'Get In Touch',
             'contact-label-email': 'Email',
             'contact-label-location': 'Location',
@@ -194,6 +204,7 @@
             'nav-projects': 'Proyek',
             'nav-photography': 'Fotografi',
             'nav-creative': 'Kreatif',
+            'nav-publications': 'Publikasi',
             'nav-contact': 'Kontak',
 
             'hero-subtitle': 'Lulusan D4 Rekayasa Perangkat Lunak | Machine Learning | Pengembangan AI',
@@ -315,6 +326,15 @@
             'creative-filter-all': 'Semua',
             'creative-logo': 'Desain Logo',
             'creative-video': 'Video Kreatif',
+
+            'section-publications-tag': 'Publikasi & Dokumen',
+            'pub-1-badge': 'JURNAL',
+            'pub-1-title': 'Jurnal RESTI (IAII)',
+            'pub-2-badge': 'MAKALAH',
+            'pub-2-title': 'Laporan Pemasangan Kabel LAN',
+            'pub-3-badge': 'PROPOSAL',
+            'pub-3-title': 'Dokumen Proyek Transformasi Digital AI di MOR TECH',
+            'btn-open-document': 'Buka Dokumen',
 
             'section-contact': 'Hubungi Saya',
             'contact-label-email': 'Email',
