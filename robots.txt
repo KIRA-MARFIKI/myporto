@@ -3,4 +3,4 @@ Allow: /
 Disallow: /dev/
 Disallow: /informasi.md
 
-Sitemap: https://mubdi-marfiki-ikhsan.pages.dev/sitemap.xml
+Sitemap: https://kira-marfiki.github.io/myporto/sitemap.xml

@@ -219,4 +219,4 @@ Seluruh teks di `index.html` dan kamus `translations` (`en` & `id`) pada `js/mai
 
 ### Status Optimasi Media & Domain Produksi (Cloudflare Pages)
 - Seluruh media telah dioptimasi penuh (**~97.7 MB -> ~6.4 MB**, penurunan **~93.5%**): semua 9 foto galeri `< 350 KB`, semua 4 logo WebP `<= 11.1 KB`, semua 3 video MP4 H.264 `<= 2.13 MB` (jauh di bawah batas 25 MB/file Cloudflare Pages) dengan poster `.webp` dan `preload="none"`.
-- Seluruh URL produksi (`canonical`, `og:url`, `og:image`, `twitter:image`, JSON-LD `@id`/`url`, `sitemap.xml`, `robots.txt`) sudah diarahkan ke **`https://mubdi-marfiki-ikhsan.pages.dev/`**.
+- Seluruh URL produksi (`canonical`, `og:url`, `og:image`, `twitter:image`, JSON-LD `Person`/`WebSite`/`ProfilePage`, `sitemap.xml`, `robots.txt`) sudah diarahkan ke **`https://kira-marfiki.github.io/myporto/`**.
